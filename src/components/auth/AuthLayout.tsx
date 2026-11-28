@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Moon, Pill, ShieldCheck, Store, Sun } from 'lucide-react'
+import { ArrowLeft, Moon, Pill, ShieldCheck, Sun } from 'lucide-react'
 import { useTheme } from '../../hooks/useTheme'
 
 type HeroFeature = {
@@ -18,21 +18,6 @@ type AuthLayoutProps = {
   title: string
   subtitle?: ReactNode
   children: ReactNode
-}
-
-function PharmaWellMark() {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      className="h-9 w-9 shrink-0"
-      aria-hidden="true"
-      fill="none"
-    >
-      <rect x="13" y="2" width="10" height="32" rx="4" className="fill-primary" />
-      <rect x="2" y="13" width="32" height="10" rx="4" className="fill-secondary" />
-      <rect x="13" y="13" width="10" height="10" rx="2" className="fill-primary-hover" />
-    </svg>
-  )
 }
 
 function HeroVisual({ variant }: { variant: 'bottle' | 'shield' }) {
@@ -70,15 +55,15 @@ export function AuthLayout({
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Top Navbar */}
-      <header className="border-b border-border bg-navbar">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <PharmaWellMark />
+      <header className="border-b border-border bg-navbar/95 shadow-[0_3px_14px_rgb(37_22_76_/_0.04)] backdrop-blur">
+        <div className="mx-auto flex h-[78px] max-w-[1600px] items-center justify-between px-5 sm:px-8 xl:px-10">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="PharmaWell home">
+            <img src="/pharmawell-logo.png" alt="" className="h-12 w-12 object-contain" />
             <div className="leading-tight">
-              <span className="block text-lg font-bold tracking-tight text-foreground">
+              <span className="block text-[1.45rem] font-bold tracking-[-0.04em] text-foreground">
                 PharmaWell
               </span>
-              <span className="block text-xs text-muted-foreground">
+              <span className="block text-sm font-medium text-muted-foreground">
                 Online Pharmacy
               </span>
             </div>
@@ -89,20 +74,20 @@ export function AuthLayout({
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="rounded-lg border border-border bg-card p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground cursor-pointer"
+              className="grid h-10 w-10 place-items-center rounded-full text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus-halo"
             >
               {theme === 'dark' ? (
-                <Sun className="h-4 w-4" />
+                <Sun className="h-6 w-6" />
               ) : (
-                <Moon className="h-4 w-4" />
+                <Moon className="h-5 w-5" />
               )}
             </button>
 
             <Link
               to="/"
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft"
+              className="inline-flex items-center gap-2 rounded-full border border-primary/30 px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft"
             >
-              <Store className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" />
               <span>Back to Store</span>
             </Link>
           </div>
