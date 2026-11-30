@@ -10,6 +10,8 @@ import { ProtectedRoute } from './ProtectedRoute'
 import { RoleRoute } from './RoleRoute'
 import { PrimitivesPreview } from '../components/shared/PrimitivesPreview'
 import { DASHBOARD_ROLES, UserRole } from '../types/auth'
+import { AdminLayout } from '../components/admin/AdminLayout'
+import { AdminDashboardPage } from '../pages/admin/AdminDashboardPage'
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -58,12 +60,14 @@ export function AppRouter() {
 
       {/* Admin & Pharmacist Routes */}
       <Route element={<RoleRoute allowedRoles={DASHBOARD_ROLES} />}>
-        <Route path="/admin" element={<PlaceholderPage title="Admin Dashboard" />} />
-        <Route path="/admin/products" element={<PlaceholderPage title="Inventory Management" />} />
-        <Route path="/admin/categories" element={<PlaceholderPage title="Category Management" />} />
-        <Route path="/admin/orders" element={<PlaceholderPage title="Admin Orders" />} />
-        <Route path="/admin/orders/:orderId" element={<PlaceholderPage title="Admin Order Details" />} />
-        <Route path="/admin/profile" element={<PlaceholderPage title="Admin Profile" />} />
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/products" element={<PlaceholderPage title="Inventory Management" />} />
+          <Route path="/admin/categories" element={<PlaceholderPage title="Category Management" />} />
+          <Route path="/admin/orders" element={<PlaceholderPage title="Admin Orders" />} />
+          <Route path="/admin/orders/:orderId" element={<PlaceholderPage title="Admin Order Details" />} />
+          <Route path="/admin/profile" element={<PlaceholderPage title="Admin Profile" />} />
+        </Route>
       </Route>
 
       {/* Fallback */}
