@@ -1,14 +1,15 @@
-import { Navigate, Route, Routes } from "react-router";
-import { ForgotPasswordPage } from "../pages/auth/ForgotPasswordPage";
-import { LoginPage } from "../pages/auth/LoginPage";
-import { PasswordResetSuccessPage } from "../pages/auth/PasswordResetSuccessPage";
-import { RegisterPage } from "../pages/auth/RegisterPage";
-import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
-import { VerifyEmailPage } from "../pages/auth/VerifyEmailPage";
-import { GuestRoute } from "./GuestRoute";
-import { ProtectedRoute } from "./ProtectedRoute";
-import { RoleRoute } from "./RoleRoute";
-import { DASHBOARD_ROLES, UserRole } from "../types/auth";
+import { Navigate, Route, Routes } from 'react-router'
+import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage'
+import { LoginPage } from '../pages/auth/LoginPage'
+import { PasswordResetSuccessPage } from '../pages/auth/PasswordResetSuccessPage'
+import { RegisterPage } from '../pages/auth/RegisterPage'
+import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage'
+import { VerifyEmailPage } from '../pages/auth/VerifyEmailPage'
+import { GuestRoute } from './GuestRoute'
+import { ProtectedRoute } from './ProtectedRoute'
+import { RoleRoute } from './RoleRoute'
+import { PrimitivesPreview } from '../components/shared/PrimitivesPreview'
+import { DASHBOARD_ROLES, UserRole } from '../types/auth'
 import HomePage from "../pages/storefront/HomePage";
 import CategoriesCatalog from "../pages/storefront/CategoriesCatalog";
 import CartPage from "../pages/storefront/CartPage";
@@ -16,6 +17,9 @@ import CheckoutPage from "../pages/storefront/CheckoutPage";
 import MedicineDetailsPage from "../pages/storefront/MedicineDetailsPage";
 import MedicinesCatalog from "../pages/storefront/MedicinesCatalog";
 import MainLayout from "../components/layout/MainLayout";
+import { AdminLayout } from '../components/admin/AdminLayout'
+import { AdminDashboardPage } from '../pages/admin/AdminDashboardPage'
+import { AdminProductsPage } from '../pages/admin/AdminProductsPage'
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -75,30 +79,14 @@ export function AppRouter() {
 
       {/* Admin & Pharmacist Routes */}
       <Route element={<RoleRoute allowedRoles={DASHBOARD_ROLES} />}>
-        <Route
-          path="/admin"
-          element={<PlaceholderPage title="Admin Dashboard" />}
-        />
-        <Route
-          path="/admin/products"
-          element={<PlaceholderPage title="Inventory Management" />}
-        />
-        <Route
-          path="/admin/categories"
-          element={<PlaceholderPage title="Category Management" />}
-        />
-        <Route
-          path="/admin/orders"
-          element={<PlaceholderPage title="Admin Orders" />}
-        />
-        <Route
-          path="/admin/orders/:orderId"
-          element={<PlaceholderPage title="Admin Order Details" />}
-        />
-        <Route
-          path="/admin/profile"
-          element={<PlaceholderPage title="Admin Profile" />}
-        />
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/products" element={<AdminProductsPage />} />
+          <Route path="/admin/categories" element={<PlaceholderPage title="Category Management" />} />
+          <Route path="/admin/orders" element={<PlaceholderPage title="Admin Orders" />} />
+          <Route path="/admin/orders/:orderId" element={<PlaceholderPage title="Admin Order Details" />} />
+          <Route path="/admin/profile" element={<PlaceholderPage title="Admin Profile" />} />
+        </Route>
       </Route>
 
       {/* Fallback */}
