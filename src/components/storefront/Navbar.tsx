@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Menu, Moon, ShoppingCart, Sun, UserRound, X } from "lucide-react";
+import { LogOut, Menu, Moon, ShoppingCart, Sun, UserRound, X } from "lucide-react";
 import { Link, NavLink } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
+import { useCart } from "../../hooks/useCart";
 import { useTheme } from "../../hooks/useTheme";
 
 const navigation = [
   { label: "Home", to: "/" },
   { label: "Categories", to: "/categories" },
   { label: "Medicines", to: "/products" },
-  { label: "About", to: "/#about" },
 ];
 
 function Brand() {
@@ -38,38 +38,29 @@ function Brand() {
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { isAuthenticated } = useAuth();
+  const { itemCount } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-navbar/95 shadow-[0_3px_14px_rgb(37_22_76_/_0.04)] backdrop-blur">
+    <header className="glass-surface sticky top-0 z-50 border-x-0 border-t-0 bg-navbar/70">
       <div className="mx-auto grid h-19.5 max-w-[1600px] grid-cols-[auto_1fr_auto] items-center gap-5 px-5 sm:px-8 xl:px-10">
         <Brand />
         <nav
-          className="hidden items-center justify-center gap-7 lg:flex"
+          className="hidden items-center justify-center gap-5 lg:flex"
           aria-label="Primary navigation"
         >
-          {navigation.map((item) =>
-            item.label === "About" ? (
-              <Link
-                key={item.label}
-                to={item.to}
-                className="rounded-full px-5 py-2.5 text-base font-semibold text-foreground transition-colors hover:bg-primary-soft hover:text-primary"
-              >
-                {item.label}
-              </Link>
-            ) : (
-              <NavLink
-                key={item.label}
-                to={item.to}
-                end={item.to === "/"}
-                className={({ isActive }) =>
-                  `rounded-full px-5 py-2.5 text-base font-semibold transition-colors hover:bg-primary-soft hover:text-primary ${isActive ? "bg-primary-soft text-primary" : "text-foreground"}`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ),
-          )}
+          {navigation.map((item) => (
+            <NavLink
+              key={item.label}
+              to={item.to}
+              end={item.to === "/"}
+              className={({ isActive }) =>
+                `rounded-full px-5 py-2.5 text-base font-semibold transition-colors hover:bg-primary-soft hover:text-primary ${isActive ? "bg-primary-soft text-primary" : "text-foreground"}`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
         </nav>
         <div className="ml-auto flex items-center gap-3 sm:gap-5">
           <button
@@ -91,18 +82,26 @@ export default function Navbar() {
           >
             <ShoppingCart className="h-8 w-8" strokeWidth={2.25} />
             <span className="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
-              0
+              {itemCount}
             </span>
           </Link>
           <div className="hidden items-center gap-3 md:flex">
             {isAuthenticated ? (
-              <Link
-                to="/profile"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
-              >
-                <UserRound className="h-4 w-4" />
-                Profile
-              </Link>
+              <div className="flex items-center gap-2">
+                <span
+                  aria-label="Profile"
+                  className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary ring-1 ring-primary/15"
+                >
+                  <UserRound className="h-5 w-5" />
+                </span>
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-base font-semibold text-primary transition-colors hover:bg-primary-soft"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Logout
+                </button>
+              </div>
             ) : (
               <>
                 <Link
@@ -137,40 +136,25 @@ export default function Navbar() {
             className="mx-auto grid max-w-6xl gap-1"
             aria-label="Mobile navigation"
           >
-            {navigation.map((item) =>
-              item.label === "About" ? (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-4 py-3 font-bold text-foreground hover:bg-muted"
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <NavLink
-                  key={item.label}
-                  to={item.to}
-                  end={item.to === "/"}
-                  onClick={() => setMenuOpen(false)}
-                  className={({ isActive }) =>
-                    `rounded-lg px-4 py-3 font-bold ${isActive ? "bg-primary-soft text-primary" : "text-foreground hover:bg-muted"}`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ),
-            )}
+            {navigation.map((item) => (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                end={item.to === "/"}
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `rounded-lg px-4 py-3 font-bold ${isActive ? "bg-primary-soft text-primary" : "text-foreground hover:bg-muted"}`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
             <div className="mt-2 flex gap-3 border-t border-border pt-4 md:hidden">
               {isAuthenticated ? (
-                <Link
-                  to="/profile"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-center font-semibold text-primary-foreground"
-                >
-                  <UserRound className="h-4 w-4" />
-                  Profile
-                </Link>
+                <>
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary ring-1 ring-primary/15"><UserRound className="h-5 w-5" /></span>
+                  <button type="button" className="flex flex-1 items-center justify-center gap-2 rounded-full border border-primary/40 px-4 py-2.5 text-center font-semibold text-primary hover:bg-primary-soft"><LogOut className="h-4 w-4" />Logout</button>
+                </>
               ) : (
                 <>
                   <Link

@@ -6,8 +6,8 @@ import {
   Truck,
 } from "lucide-react";
 import { Link } from "react-router";
-import Categories from "./Categories";
-import Medicines from "./Medicines";
+import Categories from "../../components/storefront/Categories";
+import Medicines from "../../components/storefront/Medicines";
 
 const benefits = [
   { title: "Fast Delivery", description: "Across your area", icon: Truck },

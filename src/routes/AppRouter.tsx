@@ -9,9 +9,12 @@ import { GuestRoute } from "./GuestRoute";
 import { ProtectedRoute } from "./ProtectedRoute";
 import { RoleRoute } from "./RoleRoute";
 import { DASHBOARD_ROLES, UserRole } from "../types/auth";
-import Hero from "../pages/storefront/Hero";
-import Categories from "../pages/storefront/Categories";
-import Medicines from "../pages/storefront/Medicines";
+import HomePage from "../pages/storefront/HomePage";
+import CategoriesCatalog from "../pages/storefront/CategoriesCatalog";
+import CartPage from "../pages/storefront/CartPage";
+import CheckoutPage from "../pages/storefront/CheckoutPage";
+import MedicineDetailsPage from "../pages/storefront/MedicineDetailsPage";
+import MedicinesCatalog from "../pages/storefront/MedicinesCatalog";
 import MainLayout from "../components/layout/MainLayout";
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -30,13 +33,12 @@ export function AppRouter() {
     <Routes>
       {/* Public Storefront Routes */}
       <Route path="/" element={<MainLayout />}>
-        <Route index element={<Hero />} />
-        <Route path="categories" element={<Categories />} />
-        <Route path="products" element={<Medicines />} />
-        <Route
-          path="products/:productId"
-          element={<PlaceholderPage title="Medicine Details" />}
-        />
+        <Route index element={<HomePage />} />
+        <Route path="categories" element={<CategoriesCatalog />} />
+        <Route path="products" element={<MedicinesCatalog />} />
+        <Route path="cart" element={<CartPage />} />
+        <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="products/:productId" element={<MedicineDetailsPage />} />
       </Route>
 
       {/* Guest-Only Auth Routes */}
@@ -61,14 +63,6 @@ export function AppRouter() {
 
       {/* Customer-Only Routes */}
       <Route element={<RoleRoute allowedRoles={[UserRole.Customer]} />}>
-        <Route
-          path="/cart"
-          element={<PlaceholderPage title="Shopping Cart" />}
-        />
-        <Route
-          path="/checkout"
-          element={<PlaceholderPage title="Checkout" />}
-        />
         <Route
           path="/my-orders"
           element={<PlaceholderPage title="Order History" />}

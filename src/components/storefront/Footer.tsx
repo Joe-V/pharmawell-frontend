@@ -27,7 +27,7 @@ function SocialIcon({
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-[linear-gradient(112deg,var(--muted)_0%,var(--navbar)_48%,var(--primary-soft)_100%)]">
+    <footer className="glass-surface relative overflow-hidden border-x-0 border-b-0 bg-[linear-gradient(112deg,color-mix(in_srgb,var(--muted)_80%,transparent)_0%,color-mix(in_srgb,var(--navbar)_72%,transparent)_48%,color-mix(in_srgb,var(--primary-soft)_72%,transparent)_100%)]">
       <span className="pointer-events-none absolute -bottom-24 -left-10 h-44 w-44 rounded-full bg-primary/10 blur-sm" />
       <span className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-primary/10" />
       <div className="relative mx-auto flex w-full flex-col gap-7 px-5 py-8 sm:px-[6vw] lg:flex-row lg:items-center lg:gap-6 lg:py-7">
