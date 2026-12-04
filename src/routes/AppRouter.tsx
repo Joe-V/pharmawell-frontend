@@ -10,6 +10,13 @@ import { ProtectedRoute } from './ProtectedRoute'
 import { RoleRoute } from './RoleRoute'
 import { PrimitivesPreview } from '../components/shared/PrimitivesPreview'
 import { DASHBOARD_ROLES, UserRole } from '../types/auth'
+import HomePage from "../pages/storefront/HomePage";
+import CategoriesCatalog from "../pages/storefront/CategoriesCatalog";
+import CartPage from "../pages/storefront/CartPage";
+import CheckoutPage from "../pages/storefront/CheckoutPage";
+import MedicineDetailsPage from "../pages/storefront/MedicineDetailsPage";
+import MedicinesCatalog from "../pages/storefront/MedicinesCatalog";
+import MainLayout from "../components/layout/MainLayout";
 import { AdminLayout } from '../components/admin/AdminLayout'
 import { AdminDashboardPage } from '../pages/admin/AdminDashboardPage'
 import { AdminProductsPage } from '../pages/admin/AdminProductsPage'
@@ -22,17 +29,21 @@ function PlaceholderPage({ title }: { title: string }) {
         <p className="mt-1 text-sm text-muted-foreground">Page coming soon</p>
       </div>
     </div>
-  )
+  );
 }
 
 export function AppRouter() {
   return (
     <Routes>
       {/* Public Storefront Routes */}
-      <Route path="/" element={<PrimitivesPreview />} />
-      <Route path="/categories" element={<PlaceholderPage title="All Categories" />} />
-      <Route path="/products" element={<PlaceholderPage title="Product Catalog" />} />
-      <Route path="/products/:productId" element={<PlaceholderPage title="Medicine Details" />} />
+      <Route path="/" element={<MainLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="categories" element={<CategoriesCatalog />} />
+        <Route path="products" element={<MedicinesCatalog />} />
+        <Route path="cart" element={<CartPage />} />
+        <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="products/:productId" element={<MedicineDetailsPage />} />
+      </Route>
 
       {/* Guest-Only Auth Routes */}
       <Route element={<GuestRoute />}>
@@ -44,7 +55,10 @@ export function AppRouter() {
 
       {/* Password reset routes from email */}
       <Route path="/reset-password" element={<ResetPasswordPage />} />
-      <Route path="/password-reset-success" element={<PasswordResetSuccessPage />} />
+      <Route
+        path="/password-reset-success"
+        element={<PasswordResetSuccessPage />}
+      />
 
       {/* Any Authenticated User (Profile) */}
       <Route element={<ProtectedRoute />}>
@@ -53,10 +67,14 @@ export function AppRouter() {
 
       {/* Customer-Only Routes */}
       <Route element={<RoleRoute allowedRoles={[UserRole.Customer]} />}>
-        <Route path="/cart" element={<PlaceholderPage title="Shopping Cart" />} />
-        <Route path="/checkout" element={<PlaceholderPage title="Checkout" />} />
-        <Route path="/my-orders" element={<PlaceholderPage title="Order History" />} />
-        <Route path="/my-orders/:orderId" element={<PlaceholderPage title="Order Details" />} />
+        <Route
+          path="/my-orders"
+          element={<PlaceholderPage title="Order History" />}
+        />
+        <Route
+          path="/my-orders/:orderId"
+          element={<PlaceholderPage title="Order Details" />}
+        />
       </Route>
 
       {/* Admin & Pharmacist Routes */}
@@ -74,6 +92,5 @@ export function AppRouter() {
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
-  )
+  );
 }
-
