@@ -1,287 +1,361 @@
+import { useMemo } from 'react'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import { Link, useNavigate } from 'react-router'
 import {
+  AlertCircle,
   ArrowLeft,
   CircleDollarSign,
+  FileText,
+  Lock,
   MapPin,
-  Minus,
-  PackageCheck,
-  Plus,
+  Pill,
   ShoppingCart,
-  Trash2,
   Truck,
-  UserRound,
-} from "lucide-react";
-import { Link } from "react-router";
-import { useCart } from "../../hooks/useCart";
+} from 'lucide-react'
+import { Button } from '../../components/ui/Button'
+import { Input } from '../../components/ui/Input'
+import { useAuth } from '../../hooks/useAuth'
+import { useCart } from '../../hooks/useCart'
+import { useCreateOrder } from '../../hooks/useOrders'
+import { formatEgp } from '../../lib/formatters'
+import {
+  createCheckoutSchema,
+  type CheckoutFormValues,
+} from '../../schemas/checkoutSchema'
+import { ApiException } from '../../types/api'
 
-const deliveryFee = 25;
+const DELIVERY_FEE = 25
 
 export default function CheckoutPage() {
-  const { items, itemCount, subtotal, updateQuantity, removeItem } = useCart();
-  const total = subtotal + (items.length ? deliveryFee : 0);
+  const { user } = useAuth()
+  const {
+    items,
+    itemCount,
+    subtotal,
+    requiresPrescription,
+    removeItem,
+    clearCart,
+    isPending: cartPending,
+  } = useCart()
 
-  if (!items.length)
+  const navigate = useNavigate()
+  const createOrderMutation = useCreateOrder()
+
+  const schema = useMemo(
+    () => createCheckoutSchema(requiresPrescription),
+    [requiresPrescription]
+  )
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<CheckoutFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      shippingAddress: '',
+      phoneNumber: user?.phoneNumber ?? '',
+      prescriptionNote: '',
+    },
+  })
+
+  const deliveryAmount = items.length ? DELIVERY_FEE : 0
+  const grandTotal = subtotal + deliveryAmount
+
+  const handlePlaceOrder = async (values: CheckoutFormValues) => {
+    if (!items.length) return
+
+    try {
+      const order = await createOrderMutation.mutateAsync({
+        shippingAddress: values.shippingAddress.trim(),
+        phoneNumber: values.phoneNumber.trim(),
+        prescriptionNote: values.prescriptionNote?.trim() || undefined,
+        items: items.map((item) => ({
+          productId: item.productId,
+          quantity: item.quantity,
+        })),
+      })
+
+      await clearCart()
+      navigate(`/my-orders/${order.orderId}`, {
+        replace: true,
+        state: { orderPlaced: true },
+      })
+    } catch {
+      // Error message surfaced in banner below
+    }
+  }
+
+  if (!items.length && !createOrderMutation.isSuccess) {
     return (
-      <main className="mx-auto grid min-h-100 max-w-[1600px] place-items-center px-5 py-12 text-center">
+      <main className="mx-auto grid min-h-96 max-w-[1600px] place-items-center px-5 py-16 text-center">
         <div>
-          <ShoppingCart className="mx-auto h-12 w-12 text-primary" />
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+            <ShoppingCart className="h-8 w-8" />
+          </span>
           <h1 className="mt-4 text-2xl font-bold text-foreground">
             Your cart is empty
           </h1>
-          <p className="mt-2 text-muted-foreground">
-            Add medicines before proceeding to checkout.
+          <p className="mt-1.5 text-sm text-muted-foreground">
+            Add medicines to your cart before proceeding to checkout.
           </p>
           <Link
             to="/products"
-            className="mt-5 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+            className="mt-6 inline-flex rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover shadow-xs"
           >
             Explore Medicines
           </Link>
         </div>
       </main>
-    );
+    )
+  }
+
+  const errorMessage =
+    createOrderMutation.error instanceof ApiException
+      ? createOrderMutation.error.message
+      : createOrderMutation.error
+        ? 'Could not place your order. Please check your cart or try again.'
+        : null
 
   return (
-    <main className="pb-12">
-      <section className="border-b border-border bg-[linear-gradient(120deg,var(--primary-soft)_0%,var(--navbar)_48%,#d9c9ff_100%)]">
+    <main className="pb-16">
+      {/* Header */}
+      <section className="border-b border-border bg-linear-to-r from-primary-soft/80 via-navbar to-primary-soft/40">
         <div className="mx-auto max-w-[1600px] px-5 py-7 sm:px-8 xl:px-10">
           <Link
             to="/cart"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to cart
           </Link>
-          <h1 className="mt-4 text-4xl font-bold tracking-[-0.035em] text-foreground">
+          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             Checkout
           </h1>
-          <p className="mt-2 text-muted-foreground">
-            Complete your order in a few simple steps.
+          <p className="mt-1 text-sm text-muted-foreground">
+            Confirm your delivery details and submit your order for pharmacist review.
           </p>
         </div>
       </section>
+
       <section className="mx-auto max-w-[1600px] px-5 py-8 sm:px-8 xl:px-10">
-        <div className="mb-7 flex items-center">
-          {["Cart", "Delivery", "Payment", "Confirmation"].map(
-            (title, index) => (
-              <div
-                key={title}
-                className="flex min-w-0 flex-1 items-center gap-2 last:flex-none"
-              >
-                <span
-                  className={`grid h-8 w-8 place-items-center rounded-full text-sm font-bold ${index === 1 ? "bg-primary text-primary-foreground" : index === 0 ? "bg-success text-success-foreground" : "bg-muted text-muted-foreground"}`}
-                >
-                  {index === 0 ? "✓" : index + 1}
-                </span>
-                <span
-                  className={`hidden whitespace-nowrap text-sm font-semibold sm:inline ${index === 1 ? "text-primary" : index === 0 ? "text-success" : "text-muted-foreground"}`}
-                >
-                  {title}
-                </span>
-                {index < 3 && (
-                  <span
-                    aria-hidden="true"
-                    className={`h-0.5 min-w-3 flex-1 rounded-full ${index === 0 ? "bg-primary" : "bg-border"}`}
-                  />
-                )}
+        <form
+          id="checkout-form"
+          onSubmit={handleSubmit(handlePlaceOrder)}
+          noValidate
+          className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_380px]"
+        >
+          <div className="space-y-6">
+            {errorMessage && (
+              <div className="flex items-center gap-2 rounded-2xl border border-destructive-border bg-destructive-soft p-4 text-sm font-medium text-destructive-soft-foreground">
+                <AlertCircle className="h-5 w-5 shrink-0" />
+                <span>{errorMessage}</span>
               </div>
-            ),
-          )}
-        </div>
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-          <div className="grid gap-6 xl:grid-cols-2">
-            <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <h2 className="flex items-center gap-3 text-xl font-bold">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                  <MapPin className="h-5 w-5" />
+            )}
+
+            {/* Delivery & Contact Section */}
+            <section className="rounded-2xl border border-border bg-card p-6 shadow-xs space-y-4">
+              <h2 className="flex items-center gap-2.5 text-lg font-bold text-foreground">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                  <MapPin className="h-4 w-4" />
                 </span>
-                Delivery Address
+                Shipping Address
               </h2>
-              <div className="mt-5 space-y-4">
-                <Field label="Full name" placeholder="Enter your full name" />
-                <Field
-                  label="Address line 1"
-                  placeholder="Street address, building number"
+
+              <Input
+                label="Full Delivery Address"
+                required
+                placeholder="Street name, building number, apartment/floor, city (e.g. 15 Tahrir St, Dokki, Giza)"
+                error={errors.shippingAddress?.message}
+                {...register('shippingAddress')}
+              />
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Input
+                  label="Contact Phone Number"
+                  required
+                  type="tel"
+                  placeholder="+20 10 1234 5678"
+                  error={errors.phoneNumber?.message}
+                  {...register('phoneNumber')}
                 />
-                <Field
-                  label="Address line 2 (optional)"
-                  placeholder="Apartment, suite, building, etc."
+
+                <Input
+                  label="Account Email"
+                  disabled
+                  defaultValue={user?.email ?? ''}
+                  helperText="Receipt and status updates will be sent here."
                 />
-                <div className="grid grid-cols-2 gap-4">
-                  <Field label="City" placeholder="Enter your city" />
-                  <Field label="Postal code" placeholder="Postal code" />
-                </div>
               </div>
             </section>
-            <div className="space-y-6">
-              <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-                <h2 className="flex items-center gap-3 text-xl font-bold">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                    <UserRound className="h-5 w-5" />
+
+            {/* Prescription Note Section */}
+            {requiresPrescription && (
+              <section className="rounded-2xl border border-warning-border bg-warning-soft/70 p-6 space-y-3">
+                <div className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-card text-warning shadow-2xs">
+                    <FileText className="h-5 w-5" />
                   </span>
-                  Contact Details
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  We’ll use this information to update you about your order.
-                </p>
-                <div className="mt-4 space-y-4">
-                  <Field
-                    label="Email"
-                    placeholder="Enter your email address"
-                    type="email"
+                  <div>
+                    <h2 className="text-base font-bold text-warning-soft-foreground">
+                      Prescription Verification Required
+                    </h2>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      One or more medicines in your cart require a medical prescription.
+                      Enter your prescribing doctor’s details, clinic name, or RX code below.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1.5 pt-1">
+                  <label
+                    htmlFor="prescription-note"
+                    className="text-sm font-semibold text-foreground"
+                  >
+                    Prescription Reference / Doctor Note
+                    <span className="ml-1 text-destructive">*</span>
+                  </label>
+                  <textarea
+                    id="prescription-note"
+                    rows={3}
+                    placeholder="e.g., Dr. Samir Mahmoud — Clinic Rx #88412, Augmentin 1g twice daily"
+                    aria-invalid={Boolean(errors.prescriptionNote)}
+                    className={[
+                      'w-full rounded-xl border bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-subtle-foreground focus:outline-none focus:ring-3',
+                      errors.prescriptionNote
+                        ? 'border-destructive focus:border-destructive focus:ring-destructive/20'
+                        : 'border-input focus:border-ring focus:ring-focus-halo',
+                    ].join(' ')}
+                    {...register('prescriptionNote')}
                   />
-                  <Field
-                    label="Phone number"
-                    placeholder="Enter your phone number"
-                    type="tel"
-                  />
+                  {errors.prescriptionNote?.message && (
+                    <p className="text-xs font-medium text-destructive">
+                      {errors.prescriptionNote.message}
+                    </p>
+                  )}
                 </div>
               </section>
-              <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-                <h2 className="flex items-center gap-3 text-xl font-bold">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                    <Truck className="h-5 w-5" />
-                  </span>
-                  Delivery Method
-                </h2>
-                <div className="mt-4 flex items-center gap-3 rounded-xl border-2 border-primary bg-primary-soft/40 p-4">
-                  <span className="h-3 w-3 rounded-full bg-primary ring-4 ring-primary/15" />
+            )}
+
+            {/* Delivery & Payment Badges */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-primary/30 bg-primary-soft/40 p-5">
+                <div className="flex items-center gap-3">
                   <Truck className="h-5 w-5 text-primary" />
-                  <span className="flex-1">
-                    <strong className="block text-sm">Standard Delivery</strong>
-                    <span className="text-xs text-muted-foreground">
-                      Arrives in 2–3 business days
-                    </span>
-                  </span>
-                  <strong className="text-sm">EGP 25.00</strong>
+                  <div>
+                    <p className="text-sm font-bold text-foreground">Standard Delivery</p>
+                    <p className="text-xs text-muted-foreground">Arrives within 1–2 days · EGP 25.00</p>
+                  </div>
                 </div>
-              </section>
-              <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-                <h2 className="flex items-center gap-3 text-xl font-bold">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary">
-                    <CircleDollarSign className="h-5 w-5" />
-                  </span>
-                  Payment Method
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Cash payment is available for now.
-                </p>
-                <div className="mt-4 flex items-center gap-3 rounded-xl border-2 border-primary bg-primary-soft/40 p-4">
-                  <span className="h-3 w-3 rounded-full bg-primary ring-4 ring-primary/15" />
+              </div>
+
+              <div className="rounded-2xl border border-primary/30 bg-primary-soft/40 p-5">
+                <div className="flex items-center gap-3">
                   <CircleDollarSign className="h-5 w-5 text-primary" />
-                  <span>
-                    <strong className="block text-sm">Cash on Delivery</strong>
-                    <span className="text-xs text-muted-foreground">
-                      Pay when you receive your order.
-                    </span>
-                  </span>
+                  <div>
+                    <p className="text-sm font-bold text-foreground">Cash on Delivery</p>
+                    <p className="text-xs text-muted-foreground">Pay upon receiving your order</p>
+                  </div>
                 </div>
-              </section>
+              </div>
             </div>
           </div>
-          <aside className="h-fit rounded-2xl border border-border bg-card shadow-sm">
-            <div className="flex items-center gap-3 border-b border-border p-5">
-              <ShoppingCart className="h-6 w-6 text-primary" />
-              <h2 className="text-xl font-bold">Order Summary ({itemCount})</h2>
-            </div>
-            <div className="divide-y divide-border px-5">
-              {items.map((item) => (
-                <div key={item.id} className="flex items-center gap-3 py-4">
+
+          {/* Right Column: Order Items Summary */}
+          <aside className="space-y-4">
+            <div className="rounded-2xl border border-border bg-card p-5 shadow-xs">
+              <h2 className="border-b border-border pb-3.5 text-lg font-bold text-foreground">
+                Order Summary ({itemCount})
+              </h2>
+
+              <div className="max-h-80 divide-y divide-border overflow-y-auto pr-1">
+                {items.map((item) => (
                   <div
-                    className={`grid h-12 w-16 shrink-0 place-items-center rounded-lg bg-linear-to-br ${item.shade} px-1 text-center text-[9px] font-bold text-white`}
+                    key={item.productId}
+                    className="flex items-center gap-3 py-3 text-sm"
                   >
-                    {item.name}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h3 className="truncate text-sm font-semibold">
-                      {item.name}
-                    </h3>
-                    <p className="truncate text-xs text-muted-foreground">
-                      {item.details}
-                    </p>
-                    <div className="mt-2 flex items-center gap-2">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-muted/40">
+                      {item.imageUrl ? (
+                        <img
+                          src={item.imageUrl}
+                          alt={item.name}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Pill className="h-5 w-5 text-primary" />
+                      )}
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-semibold text-foreground">
+                        {item.name}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {item.quantity} × {formatEgp(item.unitPrice)}
+                      </p>
+                    </div>
+
+                    <div className="text-right">
+                      <p className="font-bold text-foreground tabular-nums">
+                        {formatEgp(item.lineTotal)}
+                      </p>
                       <button
                         type="button"
-                        onClick={() =>
-                          updateQuantity(item.id, item.quantity - 1)
-                        }
-                        className="text-primary"
+                        onClick={() => void removeItem(item.productId)}
+                        disabled={cartPending}
+                        className="mt-1 text-xs text-muted-foreground hover:text-destructive cursor-pointer disabled:opacity-50"
                       >
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="text-xs font-semibold">
-                        {item.quantity}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          updateQuantity(item.id, item.quantity + 1)
-                        }
-                        className="text-primary"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
+                        Remove
                       </button>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <strong className="block text-sm">
-                      EGP {(item.price * item.quantity).toFixed(2)}
-                    </strong>
-                    <button
-                      type="button"
-                      onClick={() => removeItem(item.id)}
-                      className="mt-2 text-muted-foreground hover:text-destructive"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 space-y-2.5 border-t border-border pt-4 text-sm">
+                <div className="flex justify-between text-muted-foreground">
+                  <span>Subtotal</span>
+                  <strong className="text-foreground tabular-nums">
+                    {formatEgp(subtotal)}
+                  </strong>
                 </div>
-              ))}
-            </div>
-            <div className="space-y-3 p-5 text-sm">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Subtotal</span>
-                <strong>EGP {subtotal.toFixed(2)}</strong>
+
+                <div className="flex justify-between text-muted-foreground">
+                  <span>Delivery Fee</span>
+                  <strong className="text-foreground tabular-nums">
+                    {formatEgp(deliveryAmount)}
+                  </strong>
+                </div>
+
+                <div className="flex justify-between rounded-xl bg-primary-soft p-3 text-base font-extrabold text-foreground">
+                  <span>Total</span>
+                  <span className="text-primary tabular-nums">
+                    {formatEgp(grandTotal)}
+                  </span>
+                </div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">Delivery Fee</span>
-                <strong>EGP {deliveryFee.toFixed(2)}</strong>
+
+              <div className="mt-5">
+                <Button
+                  type="submit"
+                  form="checkout-form"
+                  size="lg"
+                  fullWidth
+                  isLoading={createOrderMutation.isPending}
+                  leftIcon={<Lock className="h-4 w-4" />}
+                >
+                  Confirm &amp; Place Order
+                </Button>
               </div>
-              <div className="flex justify-between rounded-xl bg-primary-soft px-3 py-3 text-lg font-bold">
-                <span>Total</span>
-                <span className="text-primary">EGP {total.toFixed(2)}</span>
-              </div>
-              <button
-                type="button"
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-semibold text-primary-foreground hover:bg-primary-hover"
-              >
-                <PackageCheck className="h-5 w-5" />
-                Place Order
-              </button>
+
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                Your order will be verified by a pharmacist upon submission.
+              </p>
             </div>
           </aside>
-        </div>
+        </form>
       </section>
     </main>
-  );
-}
-
-function Field({
-  label,
-  placeholder,
-  type = "text",
-}: {
-  label: string;
-  placeholder?: string;
-  type?: string;
-}) {
-  return (
-    <label className="block text-sm font-medium text-foreground">
-      {label}
-      <input
-        type={type}
-        placeholder={placeholder}
-        className="mt-1.5 h-11 w-full rounded-xl border border-input bg-card px-3 text-sm outline-none focus:ring-3 focus:ring-focus-halo"
-      />
-    </label>
-  );
+  )
 }

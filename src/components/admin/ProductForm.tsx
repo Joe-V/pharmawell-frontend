@@ -1,38 +1,43 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm, useWatch } from 'react-hook-form'
-import { Info, Link as LinkIcon } from 'lucide-react'
+import { Controller, useForm, useWatch } from 'react-hook-form'
+import { Info, Upload } from 'lucide-react'
 import { Input } from '../ui/Input'
 import { Select } from '../ui/Select'
 import { PrescriptionBadge } from '../shared'
 import { ImagePreview } from './ImagePreview'
-import { productFormSchema, type ProductFormValues } from '../../schemas/productSchema'
+import {
+  createProductFormSchema,
+  type ProductFormValues,
+} from '../../schemas/productSchema'
 import type { Category } from '../../types/category'
 import type { Product } from '../../types/product'
+
+export type ProductSubmitValues = {
+  name: string
+  activeIngredient: string
+  categoryId: number
+  price: number
+  stockQuantity: number
+  image?: File
+}
 
 type ProductFormProps = {
   formId: string
   product?: Product | null
   categories: Category[]
   errorMessage?: string | null
-  onSubmit: (values: {
-    name: string
-    activeIngredient: string
-    categoryId: string
-    price: number
-    stockQuantity: number
-    imageUrl: string | null
-  }) => void
+  onSubmit: (values: ProductSubmitValues) => void
 }
 
 function getDefaults(product?: Product | null): ProductFormValues {
   return {
     name: product?.name ?? '',
     activeIngredient: product?.activeIngredient ?? '',
-    categoryId: product?.categoryId ?? '',
+    categoryId: product ? String(product.categoryId) : '',
     price: product ? String(product.price) : '',
     stockQuantity: product ? String(product.stockQuantity) : '',
-    imageUrl: product?.imageUrl ?? '',
+    image: undefined,
   }
 }
 
@@ -43,6 +48,9 @@ export function ProductForm({
   errorMessage,
   onSubmit,
 }: ProductFormProps) {
+  const isEditing = Boolean(product)
+  const schema = useMemo(() => createProductFormSchema(isEditing), [isEditing])
+
   const {
     register,
     handleSubmit,
@@ -50,7 +58,7 @@ export function ProductForm({
     reset,
     formState: { errors },
   } = useForm<ProductFormValues>({
-    resolver: zodResolver(productFormSchema),
+    resolver: zodResolver(schema),
     defaultValues: getDefaults(product),
   })
 
@@ -59,19 +67,21 @@ export function ProductForm({
   }, [product, reset])
 
   const selectedCategoryId = useWatch({ control, name: 'categoryId' })
-  const watchedImageUrl = useWatch({ control, name: 'imageUrl' })
+  const watchedImage = useWatch({ control, name: 'image' })
   const watchedName = useWatch({ control, name: 'name' })
 
-  const selectedCategory = categories.find((c) => c.id === selectedCategoryId)
+  const selectedCategory = categories.find(
+    (c) => String(c.categoryId) === selectedCategoryId
+  )
 
   const handleValidSubmit = (values: ProductFormValues) => {
     onSubmit({
       name: values.name.trim(),
       activeIngredient: values.activeIngredient.trim(),
-      categoryId: values.categoryId,
+      categoryId: Number(values.categoryId),
       price: Number(values.price),
       stockQuantity: Number(values.stockQuantity),
-      imageUrl: values.imageUrl.trim() ? values.imageUrl.trim() : null,
+      image: values.image,
     })
   }
 
@@ -110,7 +120,7 @@ export function ProductForm({
         placeholder="Select category"
         options={categories.map((cat) => ({
           label: cat.name,
-          value: cat.id,
+          value: String(cat.categoryId),
         }))}
         error={errors.categoryId?.message}
         {...register('categoryId')}
@@ -161,16 +171,60 @@ export function ProductForm({
         />
       </div>
 
-      <Input
-        label="Image URL"
-        type="url"
-        leftIcon={<LinkIcon className="h-4 w-4" />}
-        placeholder="https://cdn.pharmawell.com/products/panadol.jpg"
-        error={errors.imageUrl?.message}
-        {...register('imageUrl')}
+      {/* Product Image File Upload */}
+      <Controller
+        name="image"
+        control={control}
+        render={({ field }) => (
+          <div className="flex flex-col gap-1.5">
+            <label className="text-sm font-semibold text-foreground">
+              Product Image
+              {!isEditing && <span className="ml-1 text-destructive">*</span>}
+            </label>
+
+            <label className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-input bg-card px-3.5 py-2.5 text-sm transition-colors hover:bg-muted">
+              <span className="flex items-center gap-2.5 truncate text-muted-foreground">
+                <Upload className="h-4 w-4 shrink-0 text-primary" />
+                <span className="truncate">
+                  {field.value
+                    ? field.value.name
+                    : isEditing
+                      ? 'Choose new image (optional)...'
+                      : 'Upload JPG, PNG, or WebP image...'}
+                </span>
+              </span>
+              <span className="shrink-0 rounded-md bg-primary-soft px-2.5 py-1 text-xs font-semibold text-primary">
+                Browse
+              </span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                className="sr-only"
+                onChange={(e) => {
+                  const picked = e.target.files?.[0]
+                  field.onChange(picked)
+                }}
+              />
+            </label>
+
+            {errors.image?.message ? (
+              <p className="text-xs font-medium text-destructive">
+                {errors.image.message}
+              </p>
+            ) : (
+              <p className="text-xs text-subtle-foreground">
+                Max 5 MB (JPG, PNG, WebP, or GIF).
+              </p>
+            )}
+          </div>
+        )}
       />
 
-      <ImagePreview url={watchedImageUrl} alt={watchedName || 'Product preview'} />
+      <ImagePreview
+        file={watchedImage}
+        url={product?.imageUrl}
+        alt={watchedName || 'Product preview'}
+      />
     </form>
   )
 }

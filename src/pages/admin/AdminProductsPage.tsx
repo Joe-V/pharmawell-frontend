@@ -4,13 +4,13 @@ import {
   AlertCircle,
   CheckCircle2,
   FolderKanban,
-  Layers,
   Package,
   Plus,
   Search,
   X,
 } from 'lucide-react'
 import { ConfirmDialog } from '../../components/admin/ConfirmDialog'
+import type { ProductSubmitValues } from '../../components/admin/ProductForm'
 import { createProductColumns } from '../../components/admin/ProductRow'
 import { ProductSheet } from '../../components/admin/ProductSheet'
 import { StockAdjustmentSheet } from '../../components/admin/StockAdjustmentSheet'
@@ -28,14 +28,7 @@ import {
   useUpdateProduct,
 } from '../../hooks/useProducts'
 import { ApiException } from '../../types/api'
-import { ProductStockFilter, type Product } from '../../types/product'
-
-const STOCK_FILTER_OPTIONS = [
-  { label: 'All Stock Status', value: ProductStockFilter.All },
-  { label: 'In Stock', value: ProductStockFilter.InStock },
-  { label: 'Low Stock', value: ProductStockFilter.LowStock },
-  { label: 'Out of Stock', value: ProductStockFilter.OutOfStock },
-]
+import type { Product } from '../../types/product'
 
 function getErrorText(error: unknown, fallback: string): string | null {
   if (!error) return null
@@ -53,9 +46,6 @@ export function AdminProductsPage() {
   const [searchInput, setSearchInput] = useState(initialSearch)
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch)
   const [categoryId, setCategoryId] = useState('')
-  const [stockStatus, setStockStatus] = useState<ProductStockFilter>(
-    ProductStockFilter.All,
-  )
   const [pageNumber, setPageNumber] = useState(1)
   const [pageSize, setPageSize] = useState(10)
 
@@ -79,9 +69,8 @@ export function AdminProductsPage() {
   const productsQuery = useProductsList({
     pageNumber,
     pageSize,
-    search: debouncedSearch,
-    categoryId: categoryId || undefined,
-    stockStatus,
+    search: debouncedSearch || undefined,
+    categoryId: categoryId ? Number(categoryId) : undefined,
   })
   const categoriesQuery = useCategoryOptions()
 
@@ -92,7 +81,7 @@ export function AdminProductsPage() {
 
   const products = useMemo(
     () => productsQuery.data?.items ?? [],
-    [productsQuery.data?.items],
+    [productsQuery.data?.items]
   )
   const totalCount = productsQuery.data?.totalCount ?? 0
   const categories = categoriesQuery.data ?? []
@@ -100,9 +89,9 @@ export function AdminProductsPage() {
   const restockTarget = useMemo(
     () =>
       restockProductId
-        ? products.find((p) => p.id === restockProductId) ?? null
+        ? products.find((p) => p.productId === restockProductId) ?? null
         : null,
-    [products, restockProductId],
+    [products, restockProductId]
   )
   const activeStockProduct = stockProduct ?? restockTarget
 
@@ -131,7 +120,7 @@ export function AdminProductsPage() {
           setDeletingProduct(product)
         },
       }),
-    [adjustStockMutation, createMutation, deleteMutation, updateMutation],
+    [adjustStockMutation, createMutation, deleteMutation, updateMutation]
   )
 
   const handleOpenAdd = () => {
@@ -141,18 +130,11 @@ export function AdminProductsPage() {
     setProductSheetOpen(true)
   }
 
-  const handleSaveProduct = async (values: {
-    name: string
-    activeIngredient: string
-    categoryId: string
-    price: number
-    stockQuantity: number
-    imageUrl: string | null
-  }) => {
+  const handleSaveProduct = async (values: ProductSubmitValues) => {
     try {
       if (editingProduct) {
         await updateMutation.mutateAsync({
-          productId: editingProduct.id,
+          productId: editingProduct.productId,
           payload: values,
         })
         setFeedback({
@@ -160,7 +142,11 @@ export function AdminProductsPage() {
           message: `"${values.name}" was updated successfully.`,
         })
       } else {
-        await createMutation.mutateAsync(values)
+        if (!values.image) return
+        await createMutation.mutateAsync({
+          ...values,
+          image: values.image,
+        })
         setFeedback({
           tone: 'success',
           message: `"${values.name}" was added to the catalog.`,
@@ -177,7 +163,7 @@ export function AdminProductsPage() {
     if (!activeStockProduct) return
     try {
       await adjustStockMutation.mutateAsync({
-        productId: activeStockProduct.id,
+        productId: activeStockProduct.productId,
         payload: { stockQuantity: newQuantity },
       })
       setFeedback({
@@ -194,7 +180,7 @@ export function AdminProductsPage() {
   const handleConfirmDelete = async () => {
     if (!deletingProduct) return
     try {
-      await deleteMutation.mutateAsync(deletingProduct.id)
+      await deleteMutation.mutateAsync(deletingProduct.productId)
       setFeedback({
         tone: 'success',
         message: `"${deletingProduct.name}" was deleted.`,
@@ -216,7 +202,7 @@ export function AdminProductsPage() {
             Welcome back, {user?.fullName?.split(' ')[0] || 'Admin'}
           </p>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-            Products & Inventory
+            Products &amp; Inventory
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Manage your pharmacy&apos;s products, stock levels, pricing, and product details.
@@ -268,9 +254,9 @@ export function AdminProductsPage() {
         </div>
       ) : null}
 
-      {/* Filter Toolbar */}
+      {/* Filter Toolbar (100% Server-Side) */}
       <div className="grid gap-3 md:grid-cols-12">
-        <div className="md:col-span-6">
+        <div className="md:col-span-8">
           <Input
             aria-label="Search products"
             leftIcon={<Search className="h-4 w-4" />}
@@ -280,30 +266,20 @@ export function AdminProductsPage() {
           />
         </div>
 
-        <div className="md:col-span-3">
+        <div className="md:col-span-4">
           <Select
             aria-label="Filter by category"
             leftIcon={<FolderKanban className="h-4 w-4" />}
             value={categoryId}
             options={[
               { label: 'All Categories', value: '' },
-              ...categories.map((cat) => ({ label: cat.name, value: cat.id })),
+              ...categories.map((cat) => ({
+                label: cat.name,
+                value: String(cat.categoryId),
+              })),
             ]}
             onChange={(e) => {
               setCategoryId(e.target.value)
-              setPageNumber(1)
-            }}
-          />
-        </div>
-
-        <div className="md:col-span-3">
-          <Select
-            aria-label="Filter by stock status"
-            leftIcon={<Layers className="h-4 w-4" />}
-            value={stockStatus}
-            options={STOCK_FILTER_OPTIONS}
-            onChange={(e) => {
-              setStockStatus(e.target.value as ProductStockFilter)
               setPageNumber(1)
             }}
           />
@@ -314,7 +290,7 @@ export function AdminProductsPage() {
       <DataGrid
         columns={columns}
         data={products}
-        getRowKey={(row) => row.id}
+        getRowKey={(row) => row.productId}
         isLoading={productsQuery.isLoading}
         emptyIcon={<Package className="h-8 w-8" />}
         emptyTitle="No products found"
@@ -359,7 +335,7 @@ export function AdminProductsPage() {
         isSubmitting={adjustStockMutation.isPending}
         errorMessage={getErrorText(
           adjustStockMutation.error,
-          'Could not update stock quantity.',
+          'Could not update stock quantity.'
         )}
         onClose={() => {
           setStockProduct(null)

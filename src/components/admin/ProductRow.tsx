@@ -56,7 +56,7 @@ export function createProductColumns({
       render: (row) => (
         <StockBadge
           quantity={row.stockQuantity}
-          threshold={row.reorderLevel ?? DEFAULT_LOW_STOCK_THRESHOLD}
+          threshold={DEFAULT_LOW_STOCK_THRESHOLD}
           showCount
         />
       ),

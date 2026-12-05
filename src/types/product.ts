@@ -9,46 +9,49 @@ export type ProductStockFilter =
   (typeof ProductStockFilter)[keyof typeof ProductStockFilter]
 
 export type Product = {
-  id: string
-  name: string
-  activeIngredient: string
-  categoryId: string
+  productId: string
+  categoryId: number
   categoryName: string
   requiresPrescription: boolean
+  name: string
+  activeIngredient: string
   price: number
   stockQuantity: number
-  reorderLevel?: number
-  imageUrl?: string | null
-  createdAt?: string
-  updatedAt?: string
+  inStock: boolean
+  imageUrl: string | null
 }
 
 export type ProductsListParams = {
-  pageNumber: number
-  pageSize: number
+  pageNumber?: number
+  pageSize?: number
   search?: string
-  categoryId?: string
-  stockStatus?: ProductStockFilter
+  categoryId?: number
 }
 
 export type CreateProductRequest = {
+  categoryId: number
   name: string
   activeIngredient: string
-  categoryId: string
   price: number
   stockQuantity: number
-  imageUrl?: string | null
+  image: File
 }
 
 export type UpdateProductRequest = {
-  name: string
-  activeIngredient: string
-  categoryId: string
-  price: number
-  stockQuantity: number
-  imageUrl?: string | null
+  categoryId?: number
+  name?: string
+  activeIngredient?: string
+  price?: number
+  stockQuantity?: number
+  image?: File | null
 }
 
 export type AdjustStockRequest = {
+  stockQuantity: number
+}
+
+export type AdjustStockResponseData = {
+  productId: string
+  name: string
   stockQuantity: number
 }

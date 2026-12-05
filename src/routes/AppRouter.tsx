@@ -1,25 +1,31 @@
-import { Navigate, Route, Routes } from 'react-router'
-import { ForgotPasswordPage } from '../pages/auth/ForgotPasswordPage'
-import { LoginPage } from '../pages/auth/LoginPage'
-import { PasswordResetSuccessPage } from '../pages/auth/PasswordResetSuccessPage'
-import { RegisterPage } from '../pages/auth/RegisterPage'
-import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage'
-import { VerifyEmailPage } from '../pages/auth/VerifyEmailPage'
-import { GuestRoute } from './GuestRoute'
-import { ProtectedRoute } from './ProtectedRoute'
-import { RoleRoute } from './RoleRoute'
-import { PrimitivesPreview } from '../components/shared/PrimitivesPreview'
-import { DASHBOARD_ROLES, UserRole } from '../types/auth'
-import HomePage from "../pages/storefront/HomePage";
-import CategoriesCatalog from "../pages/storefront/CategoriesCatalog";
+import { Navigate, Route, Routes } from "react-router";
+import { AdminLayout } from "../components/admin/AdminLayout";
+import MainLayout from "../components/layout/MainLayout";
+import { AdminDashboardPage } from "../pages/admin/AdminDashboardPage";
+import { AdminProductsPage } from "../pages/admin/AdminProductsPage";
+import { ForgotPasswordPage } from "../pages/auth/ForgotPasswordPage";
+import { LoginPage } from "../pages/auth/LoginPage";
+import { PasswordResetSuccessPage } from "../pages/auth/PasswordResetSuccessPage";
+import { RegisterPage } from "../pages/auth/RegisterPage";
+import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
+import { VerifyEmailPage } from "../pages/auth/VerifyEmailPage";
 import CartPage from "../pages/storefront/CartPage";
+import CategoriesCatalog from "../pages/storefront/CategoriesCatalog";
 import CheckoutPage from "../pages/storefront/CheckoutPage";
+import { AdminCategoriesPage } from "../pages/admin/AdminCategoriesPage";
+import HomePage from "../pages/storefront/HomePage";
+import { AdminProfilePage } from "../pages/admin/AdminProfilePage";
+import { AdminOrderDetailsPage } from "../pages/admin/AdminOrderDetailsPage";
+import { AdminOrdersPage } from "../pages/admin/AdminOrdersPage";
+import { ProfilePage } from "../pages/profile/ProfilePage";
+import { MyOrdersPage } from '../pages/orders/MyOrdersPage'
+import { OrderDetailPage } from '../pages/orders/OrderDetailPage'
 import MedicineDetailsPage from "../pages/storefront/MedicineDetailsPage";
 import MedicinesCatalog from "../pages/storefront/MedicinesCatalog";
-import MainLayout from "../components/layout/MainLayout";
-import { AdminLayout } from '../components/admin/AdminLayout'
-import { AdminDashboardPage } from '../pages/admin/AdminDashboardPage'
-import { AdminProductsPage } from '../pages/admin/AdminProductsPage'
+import { DASHBOARD_ROLES, UserRole } from "../types/auth";
+import { GuestRoute } from "./GuestRoute";
+import { ProtectedRoute } from "./ProtectedRoute";
+import { RoleRoute } from "./RoleRoute";
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
@@ -35,14 +41,25 @@ function PlaceholderPage({ title }: { title: string }) {
 export function AppRouter() {
   return (
     <Routes>
-      {/* Public Storefront Routes */}
+      {/* Storefront + Protected Customer/Profile Pages sharing MainLayout */}
       <Route path="/" element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="categories" element={<CategoriesCatalog />} />
         <Route path="products" element={<MedicinesCatalog />} />
-        <Route path="cart" element={<CartPage />} />
-        <Route path="checkout" element={<CheckoutPage />} />
         <Route path="products/:productId" element={<MedicineDetailsPage />} />
+
+        {/* Any Authenticated User (Profile) */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="profile" element={<ProfilePage />} />{" "}
+        </Route>
+
+        {/* Customer-Only Routes */}
+        <Route element={<RoleRoute allowedRoles={[UserRole.Customer]} />}>
+          <Route path="cart" element={<CartPage />} />
+          <Route path="checkout" element={<CheckoutPage />} />
+          <Route path="my-orders" element={<MyOrdersPage />} />
+          <Route path="my-orders/:orderId" element={<OrderDetailPage />} />
+        </Route>
       </Route>
 
       {/* Guest-Only Auth Routes */}
@@ -60,32 +77,25 @@ export function AppRouter() {
         element={<PasswordResetSuccessPage />}
       />
 
-      {/* Any Authenticated User (Profile) */}
-      <Route element={<ProtectedRoute />}>
-        <Route path="/profile" element={<PlaceholderPage title="Profile" />} />
-      </Route>
-
-      {/* Customer-Only Routes */}
-      <Route element={<RoleRoute allowedRoles={[UserRole.Customer]} />}>
-        <Route
-          path="/my-orders"
-          element={<PlaceholderPage title="Order History" />}
-        />
-        <Route
-          path="/my-orders/:orderId"
-          element={<PlaceholderPage title="Order Details" />}
-        />
-      </Route>
-
       {/* Admin & Pharmacist Routes */}
       <Route element={<RoleRoute allowedRoles={DASHBOARD_ROLES} />}>
         <Route element={<AdminLayout />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
           <Route path="/admin/products" element={<AdminProductsPage />} />
-          <Route path="/admin/categories" element={<PlaceholderPage title="Category Management" />} />
-          <Route path="/admin/orders" element={<PlaceholderPage title="Admin Orders" />} />
-          <Route path="/admin/orders/:orderId" element={<PlaceholderPage title="Admin Order Details" />} />
-          <Route path="/admin/profile" element={<PlaceholderPage title="Admin Profile" />} />
+          <Route path="/admin/profile" element={<AdminProfilePage />} />
+          <Route
+            path="/admin/categories"
+            element={<AdminCategoriesPage />}
+          />{" "}
+          <Route path="/admin/orders" element={<AdminOrdersPage />} />
+          <Route
+            path="/admin/orders/:orderId"
+            element={<AdminOrderDetailsPage />}
+          />
+          <Route
+            path="/admin/profile"
+            element={<PlaceholderPage title="Admin Profile" />}
+          />
         </Route>
       </Route>
 

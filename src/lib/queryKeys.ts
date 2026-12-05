@@ -26,4 +26,7 @@ export const queryKeys = {
     orders: (params?: Record<string, unknown>) =>
       [...queryKeys.admin.all, 'orders', params ?? {}] as const,
   },
+  cart: {
+    all: ['cart'] as const,
+  },
 }

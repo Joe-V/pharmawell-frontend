@@ -1,14 +1,37 @@
-import { apiClient } from './client'
-import type { PaginatedData } from '../types/api'
-import type { Category } from '../types/category'
+import { apiClient, unwrapApiData } from './client'
+import type { ApiWrapper } from '../types/api'
+import type {
+  Category,
+  CreateCategoryRequest,
+  UpdateCategoryRequest,
+} from '../types/category'
 
 export const categoryApi = {
-  // TODO: Confirm exact categories endpoint path & pagination shape with backend Swagger
   async getAll(): Promise<Category[]> {
-    const { data } = await apiClient.get<PaginatedData<Category> | Category[]>(
-      '/categories',
-      { params: { pageNumber: 1, pageSize: 100 } },
+    const { data } = await apiClient.get<ApiWrapper<Category[]>>('/categories')
+    return unwrapApiData(data)
+  },
+
+  async create(payload: CreateCategoryRequest): Promise<Category> {
+    const { data } = await apiClient.post<ApiWrapper<Category>>('/categories', payload)
+    return unwrapApiData(data)
+  },
+
+  async update(
+    categoryId: number,
+    payload: UpdateCategoryRequest
+  ): Promise<Category> {
+    const { data } = await apiClient.patch<ApiWrapper<Category>>(
+      `/categories/${categoryId}`,
+      payload
     )
-    return Array.isArray(data) ? data : data.items
+    return unwrapApiData(data)
+  },
+
+  async remove(categoryId: number): Promise<string> {
+    const { data } = await apiClient.delete<ApiWrapper<string[]>>(
+      `/categories/${categoryId}`
+    )
+    return data.message ?? 'Category deleted successfully.'
   },
 }

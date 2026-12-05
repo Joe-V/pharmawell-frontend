@@ -1,6 +1,9 @@
 import { z } from 'zod'
 
-export const productFormSchema = z.object({
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024 // 5 MB
+
+const baseProductFields = {
   name: z
     .string()
     .trim()
@@ -28,22 +31,28 @@ export const productFormSchema = z.object({
       const num = Number(val)
       return Number.isInteger(num) && num >= 0
     }, 'Stock quantity must be a whole number (0 or greater).'),
-  imageUrl: z
-    .string()
-    .trim()
-    .refine(
-      (val) => {
-        if (!val) return true
-        try {
-          const parsed = new URL(val)
-          return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-        } catch {
-          return false
-        }
-      },
-      'Enter a valid http/https image URL or leave blank.',
+}
+
+const optionalImageSchema = z
+  .custom<File | undefined>((val) => val === undefined || val instanceof File)
+  .refine(
+    (file) => !file || ACCEPTED_IMAGE_TYPES.includes(file.type),
+    'Image must be a JPG, PNG, WebP, or GIF file.'
+  )
+  .refine(
+    (file) => !file || file.size <= MAX_IMAGE_BYTES,
+    'Image must be 5 MB or smaller.'
+  )
+
+export function createProductFormSchema(isEditing: boolean) {
+  return z.object({
+    ...baseProductFields,
+    image: optionalImageSchema.refine(
+      (file) => isEditing || file instanceof File,
+      'Product image is required.'
     ),
-})
+  })
+}
 
 export const stockAdjustmentSchema = z.object({
   stockQuantity: z
@@ -56,5 +65,5 @@ export const stockAdjustmentSchema = z.object({
     }, 'Stock quantity must be a whole number (0 or greater).'),
 })
 
-export type ProductFormValues = z.infer<typeof productFormSchema>
+export type ProductFormValues = z.infer<ReturnType<typeof createProductFormSchema>>
 export type StockAdjustmentFormValues = z.infer<typeof stockAdjustmentSchema>

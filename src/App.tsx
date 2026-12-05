@@ -15,11 +15,11 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
-          <CartProvider>
-            <BrowserRouter>
+          <BrowserRouter>
+            <CartProvider>
               <AppRouter />
-            </BrowserRouter>
-          </CartProvider>
+            </CartProvider>
+          </BrowserRouter>
         </AuthProvider>
       </ThemeProvider>
       <ReactQueryDevtools initialIsOpen={false} />

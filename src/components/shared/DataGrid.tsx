@@ -1,9 +1,13 @@
 import type { ReactNode } from 'react'
-import { cx } from './cx'
-import { gridTemplate } from './gridTemplate'
-import { GridHeader, type GridHeaderColumn } from './GridHeader'
+import { GridHeader } from './GridHeader'
 
-export type GridColumn<T> = GridHeaderColumn & {
+export type GridColumn<T> = {
+  id: string
+  label: string
+  width?: string
+  align?: 'start' | 'center' | 'end'
+  sortable?: boolean
+  sortDirection?: 'asc' | 'desc'
   render: (row: T, rowIndex: number) => ReactNode
 }
 
@@ -27,88 +31,92 @@ export function DataGrid<T>({
   data,
   getRowKey,
   isLoading = false,
-  skeletonRows = 6,
-  emptyTitle = 'Nothing to show',
+  skeletonRows = 4,
+  emptyTitle = 'No records found',
   emptyDescription,
   emptyIcon,
-  minWidth = '56rem',
   onRowClick,
-  className,
+  className = '',
   caption,
 }: DataGridProps<T>) {
-  const template = gridTemplate(columns)
-  const showEmpty = !isLoading && data.length === 0
-
   return (
-    <div className={cx('overflow-hidden rounded-2xl border border-border bg-card', className)}>
+    <div
+      className={[
+        'w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs',
+        className,
+      ].join(' ')}
+    >
       <div className="overflow-x-auto">
-        <div role="table" aria-busy={isLoading} aria-label={caption} style={{ minWidth }}>
+        <table className="w-full min-w-160 border-collapse text-left text-sm">
+          {caption && <caption className="sr-only">{caption}</caption>}
+
           <GridHeader columns={columns} />
 
-          {isLoading &&
-            Array.from({ length: skeletonRows }, (_, rowIndex) => (
-              <div
-                key={`skeleton-${rowIndex}`}
-                role="row"
-                className="grid border-b border-grid-divider last:border-b-0"
-                style={{ gridTemplateColumns: template }}
-              >
-                {columns.map((column, columnIndex) => (
-                  <div key={column.id} role="cell" className="px-4 py-3.5">
-                    <div
-                      className={cx(
-                        'h-4 animate-pulse rounded-md bg-muted',
-                        columnIndex % 2 === 0 ? 'w-3/4' : 'w-1/2',
-                      )}
-                    />
-                  </div>
-                ))}
-              </div>
-            ))}
+          <tbody className="divide-y divide-grid-divider">
+            {isLoading ? (
+              Array.from({ length: skeletonRows }).map((_, rIdx) => (
+                <tr key={rIdx} className="h-16 animate-pulse">
+                  {columns.map((col) => (
+                    <td key={col.id} className="px-4 py-3.5">
+                      <div className="h-4 w-3/4 rounded bg-muted/60" />
+                    </td>
+                  ))}
+                </tr>
+              ))
+            ) : data.length === 0 ? (
+              <tr>
+                <td colSpan={columns.length} className="p-12 text-center">
+                  {emptyIcon && (
+                    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-muted/50 text-muted-foreground">
+                      {emptyIcon}
+                    </div>
+                  )}
+                  <p className="text-base font-bold text-foreground">{emptyTitle}</p>
+                  {emptyDescription && (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {emptyDescription}
+                    </p>
+                  )}
+                </td>
+              </tr>
+            ) : (
+              data.map((row, rIdx) => {
+                const key = getRowKey(row, rIdx)
+                const isClickable = Boolean(onRowClick)
 
-          {!isLoading &&
-            data.map((row, rowIndex) => (
-              <div
-                key={getRowKey(row, rowIndex)}
-                role="row"
-                onClick={onRowClick ? () => onRowClick(row) : undefined}
-                className={cx(
-                  'grid border-b border-grid-divider last:border-b-0',
-                  'transition-colors hover:bg-grid-row-hover',
-                  onRowClick ? 'cursor-pointer' : '',
-                )}
-                style={{ gridTemplateColumns: template }}
-              >
-                {columns.map((column) => (
-                  <div
-                    key={column.id}
-                    role="cell"
-                    className={cx(
-                      'flex min-w-0 items-center px-4 py-3.5 text-sm text-foreground',
-                      column.align === 'center'
-                        ? 'justify-center text-center'
-                        : column.align === 'end'
-                          ? 'justify-end text-right'
-                          : 'justify-start text-left',
-                    )}
+                return (
+                  <tr
+                    key={key}
+                    onClick={isClickable ? () => onRowClick?.(row) : undefined}
+                    className={[
+                      'transition-colors hover:bg-grid-row-hover',
+                      isClickable ? 'cursor-pointer' : '',
+                    ].join(' ')}
                   >
-                    {column.render(row, rowIndex)}
-                  </div>
-                ))}
-              </div>
-            ))}
-        </div>
-      </div>
+                    {columns.map((col) => {
+                      const alignClass =
+                        col.align === 'end'
+                          ? 'text-right'
+                          : col.align === 'center'
+                            ? 'text-center'
+                            : 'text-left'
 
-      {showEmpty && (
-        <div className="flex flex-col items-center justify-center gap-2 px-6 py-16 text-center">
-          {emptyIcon ? <div className="text-muted-foreground">{emptyIcon}</div> : null}
-          <p className="text-sm font-semibold text-foreground">{emptyTitle}</p>
-          {emptyDescription ? (
-            <p className="max-w-sm text-sm text-muted-foreground">{emptyDescription}</p>
-          ) : null}
-        </div>
-      )}
+                      return (
+                        <td
+                          key={col.id}
+                          className={`px-4 py-3.5 align-middle ${alignClass}`}
+                        >
+                          {col.render(row, rIdx)}
+                        </td>
+                      )
+                    })}
+                  </tr>
+                )
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

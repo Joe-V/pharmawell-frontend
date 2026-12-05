@@ -113,7 +113,7 @@ export function StockAdjustmentSheet({
               </div>
               <StockBadge
                 quantity={product.stockQuantity}
-                threshold={product.reorderLevel ?? DEFAULT_LOW_STOCK_THRESHOLD}
+                threshold={DEFAULT_LOW_STOCK_THRESHOLD}
               />
             </div>
           </div>

@@ -1,51 +1,137 @@
-import { useMemo, useReducer, type ReactNode } from "react";
-import { CartContext, type CartItem, type CartProduct } from "./cartContext";
-
-type Action =
-  | { type: "ADD"; product: CartProduct }
-  | { type: "UPDATE"; id: string; quantity: number }
-  | { type: "REMOVE"; id: string }
-  | { type: "CLEAR" };
-
-function reducer(items: CartItem[], action: Action): CartItem[] {
-  if (action.type === "ADD") {
-    const existing = items.find((item) => item.id === action.product.id);
-    return existing
-      ? items.map((item) =>
-          item.id === action.product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        )
-      : [...items, { ...action.product, quantity: 1 }];
-  }
-  if (action.type === "UPDATE")
-    return action.quantity > 0
-      ? items.map((item) =>
-          item.id === action.id ? { ...item, quantity: action.quantity } : item,
-        )
-      : items.filter((item) => item.id !== action.id);
-  if (action.type === "REMOVE")
-    return items.filter((item) => item.id !== action.id);
-  return [];
-}
+import { useCallback, useMemo, type ReactNode } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useLocation, useNavigate } from 'react-router'
+import { cartApi } from '../api/cartApi'
+import { useAuth } from '../hooks/useAuth'
+import { queryKeys } from '../lib/queryKeys'
+import type { CartContextValue } from './cartContext'
+import { CartContext } from './cartContext'
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, dispatch] = useReducer(reducer, []);
-  const value = useMemo(
+  const { isAuthenticated } = useAuth()
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const cartQuery = useQuery({
+    queryKey: queryKeys.cart.all,
+    queryFn: () => cartApi.getCart(),
+    enabled: isAuthenticated,
+    staleTime: 30 * 1000,
+  })
+
+  const addMutation = useMutation({
+    mutationFn: ({ productId, quantity }: { productId: string; quantity: number }) =>
+      cartApi.addItem({ productId, quantity }),
+    onSuccess: (updatedCart) => {
+      queryClient.setQueryData(queryKeys.cart.all, updatedCart)
+    },
+  })
+
+  const updateMutation = useMutation({
+    mutationFn: ({ productId, quantity }: { productId: string; quantity: number }) =>
+      cartApi.updateQuantity(productId, { quantity }),
+    onSuccess: (updatedCart) => {
+      queryClient.setQueryData(queryKeys.cart.all, updatedCart)
+    },
+  })
+
+  const removeMutation = useMutation({
+    mutationFn: (productId: string) => cartApi.removeItem(productId),
+    onSuccess: (updatedCart) => {
+      queryClient.setQueryData(queryKeys.cart.all, updatedCart)
+    },
+  })
+
+  const clearMutation = useMutation({
+    mutationFn: () => cartApi.clearCart(),
+    onSuccess: () => {
+      queryClient.setQueryData(queryKeys.cart.all, {
+        items: [],
+        totalPrice: 0,
+        requiresPrescription: false,
+        updatedAt: new Date().toISOString(),
+      })
+    },
+  })
+
+  const addItem = useCallback(
+    async (productId: string, quantity = 1) => {
+      if (!isAuthenticated) {
+        navigate('/login', { state: { from: location } })
+        return
+      }
+      await addMutation.mutateAsync({ productId, quantity })
+    },
+    [isAuthenticated, navigate, location, addMutation]
+  )
+
+  const updateQuantity = useCallback(
+    async (productId: string, quantity: number) => {
+      if (!isAuthenticated) return
+      await updateMutation.mutateAsync({ productId, quantity })
+    },
+    [isAuthenticated, updateMutation]
+  )
+
+  const removeItem = useCallback(
+    async (productId: string) => {
+      if (!isAuthenticated) return
+      await removeMutation.mutateAsync(productId)
+    },
+    [isAuthenticated, removeMutation]
+  )
+
+  const clearCart = useCallback(async () => {
+    if (!isAuthenticated) return
+    await clearMutation.mutateAsync()
+  }, [isAuthenticated, clearMutation])
+
+  const refreshCart = useCallback(async () => {
+    if (!isAuthenticated) return
+    await cartQuery.refetch()
+  }, [isAuthenticated, cartQuery])
+
+  const items = useMemo(
+    () => (isAuthenticated ? cartQuery.data?.items ?? [] : []),
+    [isAuthenticated, cartQuery.data?.items]
+  )
+
+  const value = useMemo<CartContextValue>(
     () => ({
+      cart: isAuthenticated ? cartQuery.data ?? null : null,
       items,
-      itemCount: items.reduce((total, item) => total + item.quantity, 0),
-      subtotal: items.reduce(
-        (total, item) => total + item.price * item.quantity,
-        0,
-      ),
-      addItem: (product: CartProduct) => dispatch({ type: "ADD", product }),
-      updateQuantity: (id: string, quantity: number) =>
-        dispatch({ type: "UPDATE", id, quantity }),
-      removeItem: (id: string) => dispatch({ type: "REMOVE", id }),
-      clearCart: () => dispatch({ type: "CLEAR" }),
+      itemCount: items.reduce((sum, item) => sum + item.quantity, 0),
+      subtotal: isAuthenticated ? cartQuery.data?.totalPrice ?? 0 : 0,
+      requiresPrescription: Boolean(cartQuery.data?.requiresPrescription),
+      isLoading: cartQuery.isLoading && isAuthenticated,
+      isPending:
+        addMutation.isPending ||
+        updateMutation.isPending ||
+        removeMutation.isPending ||
+        clearMutation.isPending,
+      addItem,
+      updateQuantity,
+      removeItem,
+      clearCart,
+      refreshCart,
     }),
-    [items],
-  );
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+    [
+      isAuthenticated,
+      cartQuery.data,
+      cartQuery.isLoading,
+      items,
+      addMutation.isPending,
+      updateMutation.isPending,
+      removeMutation.isPending,
+      clearMutation.isPending,
+      addItem,
+      updateQuantity,
+      removeItem,
+      clearCart,
+      refreshCart,
+    ]
+  )
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

@@ -1,6 +1,6 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { authStorage, UNAUTHORIZED_EVENT } from '../lib/authStorage'
-import { ApiException, type ApiErrorResponse } from '../types/api'
+import { ApiException, type ApiErrorResponse, type ApiWrapper } from '../types/api'
 import type { AuthResponse } from '../types/auth'
 
 const BASE_URL =
@@ -89,8 +89,24 @@ apiClient.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
+  if (config.data instanceof FormData) {
+    delete config.headers['Content-Type']
+  }
   return config
 })
+
+export function unwrapApiData<T>(payload: ApiWrapper<T> | T): T {
+  if (
+    payload !== null &&
+    typeof payload === 'object' &&
+    'data' in payload &&
+    'Success' in payload
+  ) {
+    return (payload as ApiWrapper<T>).data
+  }
+  return payload as T
+}
+
 
 apiClient.interceptors.response.use(
   (response) => response,

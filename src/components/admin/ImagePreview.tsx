@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ImageOff, Image as ImageIcon } from 'lucide-react'
 import { cx } from '../shared/cx'
 
 type ImagePreviewProps = {
   url?: string | null
+  file?: File | null
   alt?: string
   variant?: 'card' | 'thumb'
   className?: string
@@ -11,29 +12,49 @@ type ImagePreviewProps = {
 
 export function ImagePreview({
   url,
+  file,
   alt = 'Product image',
   variant = 'card',
   className,
 }: ImagePreviewProps) {
   const trimmedUrl = url?.trim() ?? ''
   const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  const [fileDataUrl, setFileDataUrl] = useState<string | null>(null)
 
-  const hasValidImage = Boolean(trimmedUrl) && failedUrl !== trimmedUrl
+  useEffect(() => {
+    if (!file) return
+    let active = true
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (active && typeof reader.result === 'string') {
+        setFileDataUrl(reader.result)
+      }
+    }
+    reader.readAsDataURL(file)
+    return () => {
+      active = false
+    }
+  }, [file])
+
+  const displaySrc = file ? fileDataUrl : trimmedUrl
+  const hasValidImage = Boolean(displaySrc) && (Boolean(file) || failedUrl !== trimmedUrl)
 
   if (variant === 'thumb') {
     return (
       <div
         className={cx(
           'flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-primary-soft text-primary',
-          className,
+          className
         )}
       >
-        {hasValidImage ? (
+        {hasValidImage && displaySrc ? (
           <img
-            key={trimmedUrl}
-            src={trimmedUrl}
+            key={displaySrc}
+            src={displaySrc}
             alt={alt}
-            onError={() => setFailedUrl(trimmedUrl)}
+            onError={() => {
+              if (!file) setFailedUrl(trimmedUrl)
+            }}
             className="h-full w-full object-cover"
           />
         ) : (
@@ -49,33 +70,37 @@ export function ImagePreview({
       <div
         className={cx(
           'flex min-h-36 flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-muted/40 p-4 text-center',
-          className,
+          className
         )}
       >
-        {!trimmedUrl ? (
+        {!displaySrc ? (
           <>
             <ImageIcon className="h-8 w-8 text-subtle-foreground" />
-            <p className="mt-2 text-sm font-semibold text-foreground">No image to preview</p>
+            <p className="mt-2 text-sm font-semibold text-foreground">
+              No image selected
+            </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Enter an image URL above to see a preview here.
+              Upload a JPG, PNG, or WebP image above to preview it here.
             </p>
           </>
-        ) : failedUrl === trimmedUrl ? (
+        ) : !file && failedUrl === trimmedUrl ? (
           <>
             <ImageOff className="h-8 w-8 text-destructive" />
             <p className="mt-2 text-sm font-semibold text-foreground">
               Could not load image preview
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Check that the URL points directly to a valid image.
+              Upload a new image file to replace it.
             </p>
           </>
         ) : (
           <img
-            key={trimmedUrl}
-            src={trimmedUrl}
+            key={displaySrc}
+            src={displaySrc}
             alt={alt}
-            onError={() => setFailedUrl(trimmedUrl)}
+            onError={() => {
+              if (!file) setFailedUrl(trimmedUrl)
+            }}
             className="max-h-40 w-auto rounded-xl object-contain"
           />
         )}

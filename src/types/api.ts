@@ -6,6 +6,13 @@ export type ApiErrorResponse = {
   status?: number
 }
 
+export type ApiWrapper<T> = {
+  Success: boolean
+  StatusCode: number
+  data: T
+  message?: string
+}
+
 export type MessageResponse = {
   message: string
 }

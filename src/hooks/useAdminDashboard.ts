@@ -1,18 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 import { adminApi } from '../api/adminApi'
 import { queryKeys } from '../lib/queryKeys'
-import type { DashboardTimeframe } from '../types/admin'
+import type { AdminDashboardParams } from '../types/admin'
 
-export function useAdminSummary(timeframe: DashboardTimeframe) {
+export function useAdminDashboard(params: AdminDashboardParams = {}) {
   return useQuery({
-    queryKey: [...queryKeys.admin.summary(), timeframe],
-    queryFn: () => adminApi.getSummary(timeframe),
-  })
-}
-
-export function useAdminRecentOrders(limit = 5) {
-  return useQuery({
-    queryKey: queryKeys.admin.orders({ pageNumber: 1, pageSize: limit }),
-    queryFn: () => adminApi.getRecentOrders(limit),
+    queryKey: [
+      ...queryKeys.admin.summary(),
+      params.recentOrdersLimit ?? 10,
+      params.productsLimit ?? 10,
+    ],
+    queryFn: () => adminApi.getDashboard(params),
   })
 }

@@ -17,6 +17,14 @@ export function useProductsList(params: ProductsListParams) {
   })
 }
 
+export function useProductDetail(productId?: string) {
+  return useQuery({
+    queryKey: queryKeys.products.detail(productId ?? ''),
+    queryFn: () => productApi.getById(productId!),
+    enabled: Boolean(productId),
+  })
+}
+
 export function useCategoryOptions() {
   return useQuery({
     queryKey: queryKeys.categories.all,

@@ -1,9 +1,14 @@
 export type Category = {
-  id: string
+  categoryId: number
   name: string
-  description?: string
+  description: string | null
   requiresPrescription: boolean
-  productCount?: number
-  createdAt?: string
-  updatedAt?: string
 }
+
+export type CreateCategoryRequest = {
+  name: string
+  description: string
+  requiresPrescription: boolean
+}
+
+export type UpdateCategoryRequest = Partial<CreateCategoryRequest>

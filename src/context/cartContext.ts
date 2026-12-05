@@ -1,25 +1,19 @@
-import { createContext } from "react";
-
-export type CartProduct = {
-  id: string;
-  name: string;
-  details: string;
-  price: number;
-  shade: string;
-};
-
-export type CartItem = CartProduct & { quantity: number };
+import { createContext } from 'react'
+import type { Cart, CartItem } from '../types/cart'
 
 export type CartContextValue = {
-  items: CartItem[];
-  itemCount: number;
-  subtotal: number;
-  addItem: (product: CartProduct) => void;
-  updateQuantity: (id: string, quantity: number) => void;
-  removeItem: (id: string) => void;
-  clearCart: () => void;
-};
+  cart: Cart | null
+  items: CartItem[]
+  itemCount: number
+  subtotal: number
+  requiresPrescription: boolean
+  isLoading: boolean
+  isPending: boolean
+  addItem: (productId: string, quantity?: number) => Promise<void>
+  updateQuantity: (productId: string, quantity: number) => Promise<void>
+  removeItem: (productId: string) => Promise<void>
+  clearCart: () => Promise<void>
+  refreshCart: () => Promise<void>
+}
 
-export const CartContext = createContext<CartContextValue | undefined>(
-  undefined,
-);
+export const CartContext = createContext<CartContextValue | undefined>(undefined)

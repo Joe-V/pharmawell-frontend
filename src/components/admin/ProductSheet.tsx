@@ -1,7 +1,7 @@
 import { Package, Pencil } from 'lucide-react'
 import { Sheet } from '../shared'
 import { Button } from '../ui/Button'
-import { ProductForm } from './ProductForm'
+import { ProductForm, type ProductSubmitValues } from './ProductForm'
 import type { Category } from '../../types/category'
 import type { Product } from '../../types/product'
 
@@ -12,14 +12,7 @@ type ProductSheetProps = {
   isSubmitting?: boolean
   errorMessage?: string | null
   onClose: () => void
-  onSubmit: (values: {
-    name: string
-    activeIngredient: string
-    categoryId: string
-    price: number
-    stockQuantity: number
-    imageUrl: string | null
-  }) => void
+  onSubmit: (values: ProductSubmitValues) => void
 }
 
 const PRODUCT_FORM_ID = 'admin-product-form'
