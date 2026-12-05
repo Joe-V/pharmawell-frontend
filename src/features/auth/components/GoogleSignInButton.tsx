@@ -110,7 +110,7 @@ return (
 
         <div
           className={[
-            'absolute inset-0 flex items-center justify-center opacity-0',
+            'absolute inset-0 z-10 flex cursor-pointer items-center justify-center opacity-0', // Added z-10 and cursor-pointer
             googleMutation.isPending ? 'pointer-events-none' : '',
           ]
             .filter(Boolean)
