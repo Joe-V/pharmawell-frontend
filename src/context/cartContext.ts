@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { Cart, CartItem } from '../types/cart'
+import type { Cart, CartItem } from '../features/storefront/types/cart.ts'
 
 export type CartContextValue = {
   cart: Cart | null

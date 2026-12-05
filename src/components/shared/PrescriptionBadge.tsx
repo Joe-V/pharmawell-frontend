@@ -1,6 +1,6 @@
 import { Check, Pill, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { cx } from './cx'
+import { cx } from './cx.ts'
 
 export type PrescriptionBadgeVariant = 'product' | 'category'
 

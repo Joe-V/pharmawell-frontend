@@ -1,8 +1,8 @@
 import { Outlet } from "react-router";
-import Navbar from "../storefront/Navbar";
-import Footer from "../storefront/Footer";
+import { Navbar } from "../../features/storefront/components/Navbar.tsx";
+import { Footer } from "../../features/storefront/components/Footer.tsx";
 
-export default function MainLayout() {
+export function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />

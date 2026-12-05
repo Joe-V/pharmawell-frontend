@@ -79,12 +79,17 @@ export function Select({
           {...rest}
         >
           {placeholder && (
-            <option value="" disabled>
+            <option value="" disabled className="bg-card text-muted-foreground">
               {placeholder}
             </option>
           )}
           {options.map((opt) => (
-            <option key={opt.value} value={opt.value} disabled={opt.disabled}>
+            <option
+              key={opt.value}
+              value={opt.value}
+              disabled={opt.disabled}
+              className="bg-card text-foreground py-2"
+            >
               {opt.label}
             </option>
           ))}

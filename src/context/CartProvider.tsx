@@ -1,11 +1,11 @@
 import { useCallback, useMemo, type ReactNode } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useLocation, useNavigate } from 'react-router'
-import { cartApi } from '../api/cartApi'
-import { useAuth } from '../hooks/useAuth'
-import { queryKeys } from '../lib/queryKeys'
-import type { CartContextValue } from './cartContext'
-import { CartContext } from './cartContext'
+import { cartApi } from '../features/storefront/api/cartApi.ts'
+import { useAuth } from '../features/auth/hooks/useAuth.ts'
+import { queryKeys } from '../lib/queryKeys.ts'
+import type { CartContextValue } from './cartContext.ts'
+import { CartContext } from './cartContext.ts'
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { isAuthenticated } = useAuth()

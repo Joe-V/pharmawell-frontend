@@ -1,6 +1,6 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
-import { useAuth } from '../hooks/useAuth'
-import { getDefaultRouteForRole, type UserRole } from '../types/auth'
+import { useAuth } from '../features/auth/hooks/useAuth.ts'
+import { getDefaultRouteForRole, type UserRole } from '../features/auth/types/auth.ts'
 
 type RoleRouteProps = {
   allowedRoles: readonly UserRole[]

@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useReducer, type ReactNode } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { authApi } from '../api/authApi'
-import { authStorage, UNAUTHORIZED_EVENT } from '../lib/authStorage'
-import { AuthContext, type AuthState } from './authContext'
+import { authApi } from '../features/auth/api/authApi.ts'
+import { authStorage, UNAUTHORIZED_EVENT } from '../lib/authStorage.ts'
+import { AuthContext, type AuthState } from './authContext.ts'
 import type {
   AuthResponse,
   AuthUser,
   GoogleLoginRequest,
   LoginRequest,
   VerifyEmailRequest,
-} from '../types/auth'
+} from '../features/auth/types/auth.ts'
 
 type AuthAction =
   | { type: 'SET_AUTH'; payload: AuthUser }

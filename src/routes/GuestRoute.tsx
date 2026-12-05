@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from 'react-router'
-import { useAuth } from '../hooks/useAuth'
-import { getDefaultRouteForRole } from '../types/auth'
+import { useAuth } from '../features/auth/hooks/useAuth.ts'
+import { getDefaultRouteForRole } from '../features/auth/types/auth.ts'
 
 export function GuestRoute() {
   const { isAuthenticated, user } = useAuth()

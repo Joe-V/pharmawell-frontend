@@ -11,12 +11,12 @@ import {
   Shield,
   User,
 } from 'lucide-react'
-import { authApi } from '../../api/authApi'
-import { useAuth } from '../../hooks/useAuth'
-import { getInitials } from '../../lib/formatters'
-import { queryKeys } from '../../lib/queryKeys'
-import { ApiException } from '../../types/api'
-import { Button } from '../ui/Button'
+import { authApi } from '../../features/auth/api/authApi.ts'
+import { useAuth } from '../../features/auth/hooks/useAuth.ts'
+import { getInitials } from '../../lib/formatters.ts'
+import { queryKeys } from '../../lib/queryKeys.ts'
+import { ApiException } from '../../types/api.ts'
+import { Button } from '../ui/Button.tsx'
 
 function formatDate(isoDate?: string): string {
   if (!isoDate) return '—'

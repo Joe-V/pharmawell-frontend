@@ -1,5 +1,5 @@
 import { QueryClient } from '@tanstack/react-query'
-import { ApiException } from '../types/api'
+import { ApiException } from '../types/api.ts'
 
 const NO_RETRY_STATUSES = new Set([400, 401, 403, 404, 409, 429])
 

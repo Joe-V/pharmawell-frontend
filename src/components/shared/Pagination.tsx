@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { Button } from '../ui/Button'
-import { Select } from '../ui/Select'
-import { cx } from './cx'
+import { Button } from '../ui/Button.tsx'
+import { Select } from '../ui/Select.tsx'
+import { cx } from './cx.ts'
 
 type PageToken = number | 'start-ellipsis' | 'end-ellipsis'
 

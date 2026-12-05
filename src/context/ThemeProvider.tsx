@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ThemeContext , type Theme } from './themecontext'
+import { ThemeContext , type Theme } from './themecontext.ts'
 
 const STORAGE_KEY = 'pharmawell-theme'
 

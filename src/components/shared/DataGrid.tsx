@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
-import { GridHeader } from './GridHeader'
+import { GridHeader } from './GridHeader.tsx'
 
 export type GridColumn<T> = {
   id: string
   label: string
   width?: string
+  widthClass?: string
+  cellClass?: string
   align?: 'start' | 'center' | 'end'
   sortable?: boolean
   sortDirection?: 'asc' | 'desc'
@@ -46,8 +48,8 @@ export function DataGrid<T>({
         className,
       ].join(' ')}
     >
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-160 border-collapse text-left text-sm">
+      <div className="w-full overflow-hidden">
+        <table className="w-full table-fixed border-collapse text-left text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
 
           <GridHeader columns={columns} />
@@ -104,7 +106,7 @@ export function DataGrid<T>({
                       return (
                         <td
                           key={col.id}
-                          className={`px-4 py-3.5 align-middle ${alignClass}`}
+                          className={`min-w-0 overflow-hidden px-2 py-3.5 align-middle ${col.widthClass ?? ''} ${col.cellClass ?? ''} ${alignClass}`}
                         >
                           {col.render(row, rIdx)}
                         </td>

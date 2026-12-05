@@ -2,11 +2,11 @@ import { GoogleOAuthProvider } from '@react-oauth/google'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { BrowserRouter } from 'react-router'
-import { AuthProvider } from './context/AuthProvider'
-import { CartProvider } from './context/CartProvider'
-import { ThemeProvider } from './context/ThemeProvider'
-import { queryClient } from './lib/queryClient'
-import { AppRouter } from './routes/AppRouter'
+import { AuthProvider } from './context/AuthProvider.tsx'
+import { CartProvider } from './context/CartProvider.tsx'
+import { ThemeProvider } from './context/ThemeProvider.tsx'
+import { queryClient } from './lib/queryClient.ts'
+import { AppRouter } from './routes/AppRouter.tsx'
 
 const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim()
 
@@ -37,4 +37,4 @@ function App() {
   )
 }
 
-export default App
+export { App }

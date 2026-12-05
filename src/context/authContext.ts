@@ -5,7 +5,7 @@ import type {
   GoogleLoginRequest,
   LoginRequest,
   VerifyEmailRequest,
-} from '../types/auth'
+} from '../features/auth/types/auth.ts'
 
 export type AuthState = {
   user: AuthUser | null

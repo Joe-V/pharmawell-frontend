@@ -1,4 +1,4 @@
-import type { GridColumn } from './DataGrid'
+import type { GridColumn } from './DataGrid.tsx'
 
 export type GridAlign = 'start' | 'center' | 'end'
 export type SortDirection = 'asc' | 'desc'
@@ -31,9 +31,9 @@ export function GridHeader<T>({ columns }: GridHeaderProps<T>) {
             <th
               key={col.id}
               scope="col"
-              className={`px-4 py-3.5 font-bold ${alignClass}`}
+              className={`min-w-0 overflow-hidden px-2 py-3.5 font-bold ${col.widthClass ?? ''} ${col.cellClass ?? ''} ${alignClass}`}
             >
-              {col.label}
+              <span className="block max-w-full truncate">{col.label}</span>
             </th>
           )
         })}

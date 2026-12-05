@@ -1,4 +1,4 @@
-import type { AuthResponse, AuthUser } from '../types/auth'
+import type { AuthResponse, AuthUser } from '../features/auth/types/auth.ts'
 
 const ACCESS_TOKEN_KEY = 'pharmawell_access_token'
 const REFRESH_TOKEN_KEY = 'pharmawell_refresh_token'

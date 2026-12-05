@@ -1,31 +1,31 @@
 import { Navigate, Route, Routes } from "react-router";
-import { AdminLayout } from "../components/admin/AdminLayout";
-import MainLayout from "../components/layout/MainLayout";
-import { AdminDashboardPage } from "../pages/admin/AdminDashboardPage";
-import { AdminProductsPage } from "../pages/admin/AdminProductsPage";
-import { ForgotPasswordPage } from "../pages/auth/ForgotPasswordPage";
-import { LoginPage } from "../pages/auth/LoginPage";
-import { PasswordResetSuccessPage } from "../pages/auth/PasswordResetSuccessPage";
-import { RegisterPage } from "../pages/auth/RegisterPage";
-import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
-import { VerifyEmailPage } from "../pages/auth/VerifyEmailPage";
-import CartPage from "../pages/storefront/CartPage";
-import CategoriesCatalog from "../pages/storefront/CategoriesCatalog";
-import CheckoutPage from "../pages/storefront/CheckoutPage";
-import { AdminCategoriesPage } from "../pages/admin/AdminCategoriesPage";
-import HomePage from "../pages/storefront/HomePage";
-import { AdminProfilePage } from "../pages/admin/AdminProfilePage";
-import { AdminOrderDetailsPage } from "../pages/admin/AdminOrderDetailsPage";
-import { AdminOrdersPage } from "../pages/admin/AdminOrdersPage";
-import { ProfilePage } from "../pages/profile/ProfilePage";
-import { MyOrdersPage } from '../pages/orders/MyOrdersPage'
-import { OrderDetailPage } from '../pages/orders/OrderDetailPage'
-import MedicineDetailsPage from "../pages/storefront/MedicineDetailsPage";
-import MedicinesCatalog from "../pages/storefront/MedicinesCatalog";
-import { DASHBOARD_ROLES, UserRole } from "../types/auth";
-import { GuestRoute } from "./GuestRoute";
-import { ProtectedRoute } from "./ProtectedRoute";
-import { RoleRoute } from "./RoleRoute";
+import { AdminLayout } from "../features/admin/components/AdminLayout.tsx";
+import { MainLayout } from "../components/layout/MainLayout.tsx";
+import { AdminDashboardPage } from "../features/admin/pages/AdminDashboardPage.tsx";
+import { AdminProductsPage } from "../features/admin/pages/AdminProductsPage.tsx";
+import { ForgotPasswordPage } from "../features/auth/pages/ForgotPasswordPage.tsx";
+import { LoginPage } from "../features/auth/pages/LoginPage.tsx";
+import { PasswordResetSuccessPage } from "../features/auth/pages/PasswordResetSuccessPage.tsx";
+import { RegisterPage } from "../features/auth/pages/RegisterPage.tsx";
+import { ResetPasswordPage } from "../features/auth/pages/ResetPasswordPage.tsx";
+import { VerifyEmailPage } from "../features/auth/pages/VerifyEmailPage.tsx";
+import { CartPage } from "../features/storefront/pages/CartPage.tsx";
+import { CategoriesCatalog } from "../features/storefront/pages/CategoriesCatalog.tsx";
+import { CheckoutPage } from "../features/storefront/pages/CheckoutPage.tsx";
+import { AdminCategoriesPage } from "../features/admin/pages/AdminCategoriesPage.tsx";
+import { HomePage } from "../features/storefront/pages/HomePage.tsx";
+import { AdminProfilePage } from "../features/admin/pages/AdminProfilePage.tsx";
+import { AdminOrderDetailsPage } from "../features/admin/pages/AdminOrderDetailsPage.tsx";
+import { AdminOrdersPage } from "../features/admin/pages/AdminOrdersPage.tsx";
+import { ProfilePage } from "../pages/profile/ProfilePage.tsx";
+import { MyOrdersPage } from '../features/orders/pages/MyOrdersPage.tsx'
+import { OrderDetailPage } from '../features/orders/pages/OrderDetailPage.tsx'
+import { MedicineDetailsPage } from "../features/storefront/pages/MedicineDetailsPage.tsx";
+import { MedicinesCatalog } from "../features/storefront/pages/MedicinesCatalog.tsx";
+import { DASHBOARD_ROLES, UserRole } from "../features/auth/types/auth.ts";
+import { GuestRoute } from "./GuestRoute.tsx";
+import { ProtectedRoute } from "./ProtectedRoute.tsx";
+import { RoleRoute } from "./RoleRoute.tsx";
 
 function PlaceholderPage({ title }: { title: string }) {
   return (

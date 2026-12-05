@@ -1,7 +1,7 @@
 import { AlertTriangle, Check, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { cx } from './cx'
-import { getStockLevel, type StockLevel } from './stockLevel'
+import { cx } from './cx.ts'
+import { getStockLevel, type StockLevel } from './stockLevel.ts'
 
 export type StockBadgeProps = {
   quantity: number

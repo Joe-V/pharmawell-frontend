@@ -1,4 +1,4 @@
-import { ProfileCard } from '../../components/profile/ProfileCard'
+import { ProfileCard } from '../../components/profile/ProfileCard.tsx'
 
 export function ProfilePage() {
   return (
