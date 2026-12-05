@@ -1,9 +1,10 @@
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { GoogleLogin } from '@react-oauth/google'
 import { useMutation } from '@tanstack/react-query'
 import { useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.ts'
+import { useTheme } from '../../../hooks/useTheme.ts'
 import { ApiException } from '../../../types/api'
 import {
   getDefaultRouteForRole,
@@ -16,13 +17,35 @@ type LocationState = {
 
 export function GoogleSignInButton() {
   const { googleLogin } = useAuth()
+  const { theme } = useTheme()
   const navigate = useNavigate()
   const location = useLocation()
 
   const [clientError, setClientError] = useState('')
+  const [buttonWidth, setButtonWidth] = useState(300)
+
+  const containerRef = useRef<HTMLDivElement>(null)
 
   const googleClientId =
     import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim()
+
+  useEffect(() => {
+    const container = containerRef.current
+
+    if (!container) return
+
+    const observer = new ResizeObserver(([entry]) => {
+      const width = Math.floor(entry.contentRect.width)
+
+      if (width > 0) {
+        setButtonWidth(Math.min(width, 400))
+      }
+    })
+
+    observer.observe(container)
+
+    return () => observer.disconnect()
+  }, [])
 
   const googleMutation = useMutation({
     mutationFn: (idToken: string) =>
@@ -64,26 +87,35 @@ export function GoogleSignInButton() {
   return (
     <div className="w-full space-y-2">
       {errorMessage && (
-        <div className="rounded-xl border border-destructive-border bg-destructive-soft px-4 py-2.5 text-xs font-medium text-destructive-soft-foreground">
+        <div
+          role="alert"
+          className="rounded-xl border border-destructive-border bg-destructive-soft px-4 py-2.5 text-xs font-medium text-destructive-soft-foreground"
+        >
           {errorMessage}
         </div>
       )}
 
-      {googleMutation.isPending ? (
-        <div className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border text-sm">
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-          Signing in with Google...
-        </div>
-      ) : (
-        <div className="flex w-full justify-center">
+      <div
+        ref={containerRef}
+        className="flex min-h-11 w-full items-center justify-center"
+      >
+        {googleMutation.isPending ? (
+          <div
+            role="status"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-border text-sm"
+          >
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+            Signing in with Google...
+          </div>
+        ) : (
           <GoogleLogin
             type="standard"
-            theme="filled_black"
+            theme={theme === 'dark' ? 'filled_black' : 'outline'}
             size="large"
-            shape="rectangular"
+            shape="pill"
             text="continue_with"
             logo_alignment="left"
-            width="300"
+            width={String(buttonWidth)}
             onSuccess={(credentialResponse) => {
               setClientError('')
 
@@ -99,13 +131,11 @@ export function GoogleSignInButton() {
               )
             }}
             onError={() => {
-              setClientError(
-                'Google sign-in popup was cancelled or failed.'
-              )
+              setClientError('Google sign-in failed.')
             }}
           />
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }
