@@ -63,7 +63,7 @@ export function Pagination({
                 aria-current={token === currentPage ? 'page' : undefined}
                 onClick={() => onPageChange(token)}
                 className={cx(
-                  'inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-semibold transition-colors',
+                  'inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-semibold transition-colors cursor-pointer',
                   'focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus-halo',
                   token === currentPage
                     ? 'bg-primary text-primary-foreground'
