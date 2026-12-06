@@ -2,6 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --background: #F8F7FC;
   --foreground: #14132D;
   --card: #FFFFFF;
@@ -119,120 +120,121 @@
 }
 
 .dark {
-  --background: #110B2E;
-  --foreground: #F7F4FF;
-  --card: #181336;
-  --card-foreground: #F7F4FF;
-  --popover: #241B46;
-  --popover-foreground: #F7F4FF;
-  --primary: #A78BFA;
-  --primary-foreground: #14132D;
-  --primary-hover: #C4B5FD;
-  --primary-active: #DDD6FE;
-  --primary-soft: #31205C;
-  --primary-soft-foreground: #D8B4FE;
+  color-scheme: dark;
+  --background: #101114;
+  --foreground: #F4F5F7;
+  --card: #181A20;
+  --card-foreground: #F4F5F7;
+  --popover: #22252D;
+  --popover-foreground: #F4F5F7;
+  --primary: #B8A3F5;
+  --primary-foreground: #171322;
+  --primary-hover: #C9B9FA;
+  --primary-active: #A58CE7;
+  --primary-soft: #292638;
+  --primary-soft-foreground: #D8C9FF;
   --secondary: #67E8F9;
-  --secondary-foreground: #083344;
-  --secondary-soft: #143D50;
+  --secondary-foreground: #10262C;
+  --secondary-soft: #173039;
   --secondary-soft-foreground: #A5F3FC;
-  --accent: #31205C;
-  --accent-foreground: #E9D5FF;
-  --muted: #241B46;
-  --muted-foreground: #B7AFC9;
-  --subtle-foreground: #A8A0BD;
-  --border: #3D315D;
-  --input: #51416E;
-  --ring: #A78BFA;
-  --disabled: #241B46;
-  --disabled-foreground: #8B829E;
-  --navbar: #14112E;
-  --sidebar: #170F38;
-  --sidebar-foreground: #F7F4FF;
-  --sidebar-primary: #A78BFA;
-  --sidebar-primary-foreground: #14132D;
-  --sidebar-accent: #37196E;
-  --sidebar-accent-foreground: #E9D5FF;
-  --sidebar-border: #3D315D;
-  --sidebar-ring: #A78BFA;
-  --grid-header: #241B46;
-  --grid-row-hover: #201941;
-  --grid-row-selected: #31205C;
-  --grid-divider: #30274B;
-  --image-surface: #F5F3FA;
-  --read-only: #201941;
-  --read-only-foreground: #DAD4E8;
-  --hero-start: #241B46;
-  --hero-end: #37196E;
-  --auth-start: #241B46;
-  --auth-end: #37196E;
-  --decoration: #582794;
-  --avatar: #37196E;
-  --avatar-foreground: #E9D5FF;
-  --success: #86EFAC;
-  --success-foreground: #052E16;
-  --success-soft: #153B2D;
-  --success-soft-foreground: #86EFAC;
-  --success-border: #166534;
-  --warning: #FCD34D;
-  --warning-foreground: #451A03;
-  --warning-soft: #49321D;
-  --warning-soft-foreground: #FCD34D;
-  --warning-border: #945310;
-  --destructive: #FCA5A5;
-  --destructive-foreground: #4C0519;
-  --destructive-hover: #FECACA;
-  --destructive-soft: #481D30;
+  --accent: #292638;
+  --accent-foreground: #D8C9FF;
+  --muted: #22252D;
+  --muted-foreground: #B0B5C0;
+  --subtle-foreground: #969EAC;
+  --border: #30343D;
+  --input: #666D7B;
+  --ring: #B8A3F5;
+  --disabled: #24272E;
+  --disabled-foreground: #767D89;
+  --navbar: #14161B;
+  --sidebar: #14161B;
+  --sidebar-foreground: #F4F5F7;
+  --sidebar-primary: #B8A3F5;
+  --sidebar-primary-foreground: #171322;
+  --sidebar-accent: #292638;
+  --sidebar-accent-foreground: #D8C9FF;
+  --sidebar-border: #30343D;
+  --sidebar-ring: #B8A3F5;
+  --grid-header: #22252D;
+  --grid-row-hover: #20232A;
+  --grid-row-selected: #292638;
+  --grid-divider: #2B2E36;
+  --image-surface: #F4F4F5;
+  --read-only: #22252D;
+  --read-only-foreground: #B0B5C0;
+  --hero-start: #1C2028;
+  --hero-end: #292638;
+  --auth-start: #181A20;
+  --auth-end: #292638;
+  --decoration: #8877B6;
+  --avatar: #292638;
+  --avatar-foreground: #D8C9FF;
+  --success: #86D9AA;
+  --success-foreground: #10251A;
+  --success-soft: #19352B;
+  --success-soft-foreground: #86D9AA;
+  --success-border: #376B50;
+  --warning: #F7C76B;
+  --warning-foreground: #30200B;
+  --warning-soft: #392B17;
+  --warning-soft-foreground: #F7C76B;
+  --warning-border: #8C652B;
+  --destructive: #FDA4AF;
+  --destructive-foreground: #3D121C;
+  --destructive-hover: #FEC6CE;
+  --destructive-soft: #3D2228;
   --destructive-soft-foreground: #FDA4AF;
-  --destructive-border: #9C263B;
+  --destructive-border: #8B4957;
   --info: #93C5FD;
-  --info-foreground: #172554;
-  --info-soft: #21365C;
+  --info-foreground: #10223D;
+  --info-soft: #202F46;
   --info-soft-foreground: #93C5FD;
-  --info-border: #3855A6;
-  --pending: #FCD34D;
-  --pending-bg: #49321D;
-  --confirmed: #D8B4FE;
-  --confirmed-bg: #31205C;
+  --info-border: #42618D;
+  --pending: #F7C76B;
+  --pending-bg: #392B17;
+  --confirmed: #D8C9FF;
+  --confirmed-bg: #292638;
   --delivery: #93C5FD;
-  --delivery-bg: #21365C;
-  --delivered: #86EFAC;
-  --delivered-bg: #153B2D;
+  --delivery-bg: #202F46;
+  --delivered: #86D9AA;
+  --delivered-bg: #19352B;
   --cancelled: #FDA4AF;
-  --cancelled-bg: #481D30;
-  --prescription: #FCD34D;
-  --prescription-bg: #49321D;
-  --otc: #86EFAC;
-  --otc-bg: #153B2D;
-  --in-stock: #86EFAC;
-  --in-stock-bg: #153B2D;
-  --low-stock: #FCD34D;
-  --low-stock-bg: #49321D;
+  --cancelled-bg: #3D2228;
+  --prescription: #F7C76B;
+  --prescription-bg: #392B17;
+  --otc: #86D9AA;
+  --otc-bg: #19352B;
+  --in-stock: #86D9AA;
+  --in-stock-bg: #19352B;
+  --low-stock: #F7C76B;
+  --low-stock-bg: #392B17;
   --out-of-stock: #FDA4AF;
-  --out-of-stock-bg: #481D30;
+  --out-of-stock-bg: #3D2228;
   --chart-1: #4ADE80;
-  --chart-2: #A78BFA;
+  --chart-2: #B8A3F5;
   --chart-3: #60A5FA;
   --chart-4: #FBBF24;
   --chart-5: #FB7185;
-  --chart-grid: #3D315D;
-  --chart-label: #B7AFC9;
-  --category-pain: #31205C;
-  --category-pain-foreground: #D8B4FE;
-  --category-antibiotics: #21365C;
+  --chart-grid: #30343D;
+  --chart-label: #B0B5C0;
+  --category-pain: #292638;
+  --category-pain-foreground: #D8C9FF;
+  --category-antibiotics: #202F46;
   --category-antibiotics-foreground: #93C5FD;
-  --category-vitamins: #49321D;
-  --category-vitamins-foreground: #FCD34D;
-  --category-skin: #33234B;
-  --category-skin-foreground: #D8B4FE;
-  --category-baby: #481D3D;
+  --category-vitamins: #392B17;
+  --category-vitamins-foreground: #F7C76B;
+  --category-skin: #30283A;
+  --category-skin-foreground: #E9C5F5;
+  --category-baby: #382638;
   --category-baby-foreground: #F9A8D4;
-  --category-heart: #153B2D;
-  --category-heart-foreground: #86EFAC;
-  --category-first-aid: #143D50;
+  --category-heart: #19352B;
+  --category-heart-foreground: #86D9AA;
+  --category-first-aid: #173039;
   --category-first-aid-foreground: #A5F3FC;
-  --overlay: #05031399;
-  --shadow-tint: #050313;
-  --focus-halo: #A78BFA40;
+  --overlay: #00000099;
+  --shadow-tint: #000000;
+  --focus-halo: #B8A3F540;
 }
 
 @theme inline {
@@ -502,5 +504,25 @@
   .modern-scrollbar::-webkit-scrollbar-thumb:hover {
     background: var(--primary);
     background-clip: padding-box;
+  }
+}
+
+
+/* Neutral dark surfaces: no application-wide purple glow. */
+@layer base {
+  html.dark body, body.dark {
+    background-image: none;
+  }
+}
+
+@layer components {
+  .dark .glass-surface, .dark .glass-card {
+    border-color: var(--border);
+    box-shadow: 0 8px 24px #00000026;
+  }
+
+  .dark .glass-soft {
+    background: var(--primary-soft);
+    border-color: var(--border);
   }
 }
