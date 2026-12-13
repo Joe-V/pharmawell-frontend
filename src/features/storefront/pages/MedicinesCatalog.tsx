@@ -187,7 +187,7 @@ export function MedicinesCatalog() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1600px] gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[280px_1fr] xl:px-10">
+      <section className="mx-auto grid max-w-[1600px] grid-cols-1 gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[280px_1fr] xl:px-10">
         {/* Categories Sidebar Filter */}
         <aside className="h-fit rounded-2xl border border-border bg-card p-5 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-border pb-3">
@@ -283,7 +283,7 @@ export function MedicinesCatalog() {
           </div>
 
           {productsQuery.isLoading ? (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="h-72 animate-pulse rounded-2xl bg-muted/40" />
               ))}
@@ -304,7 +304,7 @@ export function MedicinesCatalog() {
               </div>
             </div>
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {products.map((product) => (
                 <MedicineCatalogCard key={product.productId} product={product} />
               ))}

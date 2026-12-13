@@ -37,7 +37,7 @@ function Brand() {
         alt="PharmaWell logo"
         className="h-12 w-12 object-contain transition-transform duration-300 group-hover:rotate-12 group-hover:scale-105"
       />
-      <span className="leading-tight">
+      <span className="hidden leading-tight sm:block">
         <span className="block text-[1.45rem] font-bold tracking-[-0.04em] text-foreground transition-colors group-hover:text-primary">
           PharmaWell
         </span>
@@ -73,11 +73,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-navbar/90 backdrop-blur-md">
-      <div className="mx-auto grid h-19.5 max-w-[1600px] grid-cols-[auto_1fr_auto] items-center gap-5 px-5 sm:px-8 xl:px-10">
+      <div className="mx-auto grid h-19.5 max-w-[1600px] grid-cols-[auto_1fr_auto] items-center gap-2 px-3 sm:gap-5 sm:px-8 xl:px-10">
         <Brand />
 
         <nav
-          className="hidden items-center justify-center gap-4 lg:flex"
+          className="hidden items-center justify-center gap-4 xl:flex"
           aria-label="Primary navigation"
         >
           {navigation.map((item) => (
@@ -167,7 +167,7 @@ export function Navbar() {
             </Link>
           )}
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             {isAuthenticated ? (
               <div className="flex items-center gap-2">
                 <Link
@@ -209,7 +209,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-expanded={menuOpen}
             aria-label="Toggle navigation menu"
-            className="grid h-10 w-10 cursor-pointer place-items-center rounded-lg text-primary transition-transform hover:bg-primary-soft active:scale-90 lg:hidden"
+            className="grid h-10 w-10 cursor-pointer place-items-center rounded-lg text-primary transition-transform hover:bg-primary-soft active:scale-90 xl:hidden"
           >
             {menuOpen ? <X /> : <Menu />}
           </button>
@@ -217,7 +217,7 @@ export function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="animate-dialog-in border-t border-border bg-navbar px-5 py-4 lg:hidden">
+        <div className="animate-dialog-in border-t border-border bg-navbar px-5 py-4 xl:hidden">
           <nav className="mx-auto grid max-w-6xl gap-1" aria-label="Mobile navigation">
             {navigation.map((item) => (
               <NavLink

@@ -48,8 +48,8 @@ export function DataGrid<T>({
         className,
       ].join(' ')}
     >
-      <div className="w-full overflow-hidden">
-        <table className="w-full table-fixed border-collapse text-left text-sm">
+      <div className="w-full overflow-x-auto touch-pan-x">
+        <table className="w-full min-w-full table-fixed border-collapse text-left text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
 
           <GridHeader columns={columns} />

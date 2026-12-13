@@ -26,7 +26,7 @@ export function MedicineDetailsPage() {
   if (isLoading) {
     return (
       <main className="mx-auto max-w-[1600px] px-5 py-12 sm:px-8 xl:px-10">
-        <div className="grid gap-8 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="h-96 animate-pulse rounded-3xl bg-muted/40" />
           <div className="space-y-4">
             <div className="h-8 w-40 animate-pulse rounded-xl bg-muted/40" />
@@ -80,7 +80,7 @@ export function MedicineDetailsPage() {
         </nav>
 
         {/* Product Details Grid */}
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Product Image Stage */}
           <section className="flex flex-col items-center justify-center rounded-3xl border border-border bg-card p-8 shadow-xs lg:col-span-5">
             <div className="flex h-80 w-full items-center justify-center overflow-hidden rounded-2xl bg-muted/40 p-6">
@@ -217,7 +217,7 @@ export function MedicineDetailsPage() {
             </div>
 
             {/* Trust Assurances */}
-            <div className="grid gap-3 pt-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
               <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5">
                 <Truck className="h-5 w-5 text-primary shrink-0" />
                 <span className="text-xs font-semibold text-foreground">

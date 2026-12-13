@@ -101,7 +101,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Search medicines"
-        className="animate-dialog-in relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-border bg-card shadow-2xl"
+        className="animate-dialog-in relative z-10 w-full max-w-[92vw] overflow-hidden rounded-3xl border border-border bg-card shadow-2xl sm:max-w-2xl"
       >
         <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
           <Search className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />

@@ -144,7 +144,7 @@ export function CheckoutPage() {
           id="checkout-form"
           onSubmit={handleSubmit(handlePlaceOrder)}
           noValidate
-          className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_380px]"
+          className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_380px]"
         >
           <div className="space-y-6">
             {errorMessage && (
@@ -171,7 +171,7 @@ export function CheckoutPage() {
                 {...register('shippingAddress')}
               />
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Input
                   label="Contact Phone Number"
                   required
@@ -239,7 +239,7 @@ export function CheckoutPage() {
             )}
 
             {/* Delivery & Payment Badges */}
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-primary/30 bg-primary-soft/40 p-5">
                 <div className="flex items-center gap-3">
                   <Truck className="h-5 w-5 text-primary" />

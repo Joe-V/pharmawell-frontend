@@ -96,7 +96,7 @@ export function AuthLayout({
 
       {/* Main Split Grid */}
       <main className="mx-auto flex w-full max-w-6xl flex-1 items-center px-4 py-8 sm:px-6">
-        <div className="grid w-full items-stretch gap-6 lg:grid-cols-12">
+        <div className="grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Left Hero Panel */}
           <section className="hidden lg:col-span-7 lg:flex lg:flex-col lg:justify-between rounded-3xl border border-border bg-linear-to-br from-auth-start to-auth-end p-10">
             <div className="space-y-6">

@@ -265,7 +265,7 @@ export function AdminOrderDetailsPage() {
       )}
 
       {/* Items + Customer Info Grid */}
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <OrderItemsList items={order.items} totalPrice={order.totalPrice} />
         </div>

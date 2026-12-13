@@ -54,7 +54,7 @@ export function CartPage() {
       </section>
 
       {/* Main Grid */}
-      <section className="mx-auto grid max-w-[1600px] gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_380px] xl:px-10">
+      <section className="mx-auto grid max-w-[1600px] grid-cols-1 gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_380px] xl:px-10">
         {items.length ? (
           <div className="space-y-4">
             {/* Prescription Banner if Rx items are present */}

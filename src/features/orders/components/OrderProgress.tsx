@@ -47,7 +47,7 @@ export function OrderProgress({ status, rejectionReason }: OrderProgressProps) {
   const currentIdx = STEP_INDEX[status] ?? 0
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {STEPS.map((step, index) => {
         const Icon = step.icon
         const isCompleted = index < currentIdx

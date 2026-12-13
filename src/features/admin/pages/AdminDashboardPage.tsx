@@ -113,7 +113,7 @@ export function AdminDashboardPage() {
       ) : null}
 
       {/* 4 Server KPI Cards */}
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Link
           to="/admin/products"
           className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
@@ -196,7 +196,7 @@ export function AdminDashboardPage() {
       </section>
 
       {/* Main Content Split */}
-      <div className="grid gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Recent Orders Table Card */}
         <section className="overflow-hidden rounded-2xl border border-border bg-card lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
@@ -251,9 +251,9 @@ export function AdminDashboardPage() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-3">
                     <OrderStatusBadge status={order.status} />
-                    <span className="min-w-20 text-right text-sm font-bold text-foreground tabular-nums">
+                    <span className="min-w-0 text-right text-sm font-bold text-foreground tabular-nums">
                       {formatEgp(order.totalPrice)}
                     </span>
                   </div>
@@ -270,7 +270,7 @@ export function AdminDashboardPage() {
             <h2 className="text-base font-bold text-foreground">
               Recent Order Statuses
             </h2>
-            <div className="grid grid-cols-2 gap-2.5 text-xs">
+            <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
               <div className="rounded-xl bg-pending-bg px-3 py-2.5 text-pending">
                 <span className="block font-semibold">Pending</span>
                 <span className="text-lg font-extrabold tabular-nums">

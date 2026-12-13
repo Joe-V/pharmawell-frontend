@@ -52,7 +52,7 @@ export function CategoriesCatalog() {
 
       <section className="mx-auto max-w-[1600px] px-5 py-8 sm:px-8 xl:px-10">
         {isLoading ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="h-52 animate-pulse rounded-2xl bg-muted/40" />
             ))}
@@ -62,7 +62,7 @@ export function CategoriesCatalog() {
             No categories found in the database.
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {categories.map((category) => {
               const Icon = CATEGORY_ICONS[category.name] || FolderKanban
               return (

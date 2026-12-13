@@ -101,7 +101,7 @@ export function Sheet({
         aria-describedby={subtitle ? subtitleId : undefined}
         tabIndex={-1}
         className={cx(
-          'relative flex h-full w-full max-w-md flex-col bg-card shadow-xl outline-none',
+          'relative flex h-full w-full max-w-[92vw] flex-col bg-card shadow-xl outline-none sm:max-w-md',
           'motion-safe:transition-transform motion-safe:duration-200 motion-safe:starting:translate-x-full animate-sheet-in',
           className,
         )}

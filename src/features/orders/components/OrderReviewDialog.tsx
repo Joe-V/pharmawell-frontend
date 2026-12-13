@@ -69,7 +69,7 @@ export function OrderReviewDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         onSubmit={handleSubmit}
-        className="relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl animate-dialog-in"
+        className="relative z-10 w-full max-w-[92vw] rounded-2xl border border-border bg-card p-6 shadow-xl animate-dialog-in sm:max-w-md"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">

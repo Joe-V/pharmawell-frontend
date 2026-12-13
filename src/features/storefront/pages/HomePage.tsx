@@ -74,7 +74,7 @@ export function HomePage() {
           <div className="pointer-events-none absolute -left-24 -top-32 h-72 w-72 rounded-full bg-white/35 dark:bg-white/5" />
           <div className="pointer-events-none absolute -right-24 -bottom-44 h-96 w-96 rounded-full border-34 border-primary/10" />
 
-          <div className="relative grid w-full items-center gap-6 lg:grid-cols-[1.02fr_1fr_210px]">
+          <div className="relative grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-[1.02fr_1fr_210px]">
             <div className="max-w-132.5">
               <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 px-3 py-1.5 text-xs font-bold text-primary">
                 <ShieldCheck className="h-4 w-4" /> Trusted · Safe · Convenient
@@ -114,7 +114,7 @@ export function HomePage() {
             </div>
 
             {/* Floating Benefit Cards */}
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
               {benefits.map(({ title, description, icon: Icon }, idx) => (
                 <div
                   key={title}
@@ -147,9 +147,9 @@ export function HomePage() {
       </Reveal>
 
       {/* Platform Features Showcase */}
-      <section className="mx-auto max-w-[1600px] px-5 py-8 sm:px-8 xl:px-10">
+      <section className="mx-auto max-w-[1600px] px-5 py-12 sm:px-8 sm:py-16 xl:px-10">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card/90 p-6 shadow-xs sm:p-10">
+          <div className="glass-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
             <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-primary-soft/60 blur-2xl" />
 
             <div className="relative flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -167,7 +167,7 @@ export function HomePage() {
               </p>
             </div>
 
-            <div className="relative mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="relative mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {platformFeatures.map((item, index) => {
                 const Icon = item.icon
                 const delay =

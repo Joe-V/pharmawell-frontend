@@ -217,7 +217,7 @@ export function AdminOrdersPage() {
       ) : null}
 
       {/* Server-Side Filter & Exact Order ID Lookup Toolbar */}
-      <div className="grid gap-3 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
         <form
           onSubmit={handleLookupSubmit}
           className="flex items-start gap-2 md:col-span-4"

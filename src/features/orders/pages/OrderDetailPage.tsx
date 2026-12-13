@@ -235,7 +235,7 @@ export function OrderDetailPage() {
           )}
 
           {/* Items & Address Grid */}
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <OrderItemsList items={order.items} totalPrice={order.totalPrice} />
             </div>
@@ -360,7 +360,7 @@ export function OrderDetailPage() {
         </div>
 
         {/* Customer & Shipping Summary */}
-        <div className="mt-5 grid grid-cols-2 gap-6 border-b border-border pb-5 text-xs">
+        <div className="mt-5 grid grid-cols-1 gap-6 border-b border-border pb-5 text-xs sm:grid-cols-2">
           <div>
             <h2 className="font-bold text-foreground uppercase tracking-wider text-[11px] mb-1">
               Customer Information

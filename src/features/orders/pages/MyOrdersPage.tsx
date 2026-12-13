@@ -228,7 +228,7 @@ export function MyOrdersPage() {
 
                   {/* Actions */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                    <div className="text-xs text-muted-foreground">
+                    <div className="min-w-0 flex-1 break-words text-xs text-muted-foreground">
                       Delivering to: <span className="font-medium text-foreground">{order.shippingAddress}</span>
                     </div>
 

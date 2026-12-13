@@ -255,7 +255,7 @@ export function AdminProductsPage() {
       ) : null}
 
       {/* Filter Toolbar (100% Server-Side) */}
-      <div className="grid gap-3 md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
         <div className="md:col-span-8">
           <Input
             aria-label="Search products"
