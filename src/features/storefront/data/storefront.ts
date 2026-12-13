@@ -10,7 +10,6 @@ export type StorefrontMedicine = {
   reviews: number;
   quantity: number;
   threshold: number;
-  shade: string;
   description?: string;
 };
 
@@ -97,7 +96,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 1245,
     quantity: 85,
     threshold: 10,
-    shade: "from-red-600 to-red-800",
   },
   {
     id: "augmentin-1g",
@@ -111,7 +109,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 812,
     quantity: 40,
     threshold: 10,
-    shade: "from-violet-500 to-purple-800",
   },
   {
     id: "brufen-400mg",
@@ -125,7 +122,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 690,
     quantity: 65,
     threshold: 10,
-    shade: "from-pink-500 to-rose-700",
   },
   {
     id: "vitamin-c-1000mg",
@@ -139,7 +135,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 2031,
     quantity: 91,
     threshold: 10,
-    shade: "from-amber-400 to-orange-600",
   },
   {
     id: "cetirizine-10mg",
@@ -153,7 +148,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 955,
     quantity: 35,
     threshold: 10,
-    shade: "from-indigo-400 to-violet-700",
   },
   {
     id: "omeprazole-20mg",
@@ -167,7 +161,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 721,
     quantity: 27,
     threshold: 10,
-    shade: "from-purple-500 to-fuchsia-700",
   },
   {
     id: "cataflam-50mg",
@@ -181,7 +174,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 844,
     quantity: 4,
     threshold: 10,
-    shade: "from-amber-300 to-yellow-600",
   },
   {
     id: "allegra-120mg",
@@ -195,7 +187,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 639,
     quantity: 42,
     threshold: 10,
-    shade: "from-fuchsia-500 to-purple-800",
   },
   {
     id: "fucidin-cream",
@@ -209,7 +200,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 415,
     quantity: 19,
     threshold: 10,
-    shade: "from-sky-500 to-blue-700",
   },
   {
     id: "centrum-adults",
@@ -223,7 +213,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 1102,
     quantity: 36,
     threshold: 10,
-    shade: "from-emerald-400 to-teal-700",
   },
   {
     id: "otrivin-spray",
@@ -237,7 +226,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 298,
     quantity: 6,
     threshold: 10,
-    shade: "from-cyan-400 to-blue-700",
   },
   {
     id: "nurofen-cold",
@@ -251,7 +239,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 563,
     quantity: 0,
     threshold: 10,
-    shade: "from-blue-500 to-indigo-800",
   },
   {
     id: "baby-shampoo",
@@ -265,7 +252,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 354,
     quantity: 22,
     threshold: 10,
-    shade: "from-rose-300 to-pink-500",
   },
   {
     id: "aspirin-protect",
@@ -279,7 +265,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 318,
     quantity: 24,
     threshold: 10,
-    shade: "from-red-400 to-rose-600",
   },
   {
     id: "first-aid-kit",
@@ -293,7 +278,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 211,
     quantity: 17,
     threshold: 10,
-    shade: "from-cyan-400 to-blue-600",
   },
   {
     id: "glucose-test-strips",
@@ -307,7 +291,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 405,
     quantity: 18,
     threshold: 10,
-    shade: "from-indigo-500 to-blue-800",
   },
   {
     id: "omega-3-capsules",
@@ -321,7 +304,6 @@ export const storefrontMedicines: StorefrontMedicine[] = [
     reviews: 502,
     quantity: 25,
     threshold: 10,
-    shade: "from-teal-400 to-emerald-700",
   },
 ];
 

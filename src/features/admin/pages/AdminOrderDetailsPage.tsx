@@ -223,7 +223,7 @@ export function AdminOrderDetailsPage() {
 
       {/* Feedback Banner */}
       {feedback ? (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-success-border bg-success-soft px-4 py-3 text-sm text-success-soft-foreground">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-success-border bg-success-soft px-4 py-3 text-sm text-success-soft-foreground animate-dialog-in">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>{feedback.message}</span>

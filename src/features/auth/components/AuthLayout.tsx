@@ -55,7 +55,7 @@ export function AuthLayout({
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Top Navbar */}
-      <header className="border-b border-border bg-navbar/95 shadow-[0_3px_14px_rgb(37_22_76_/_0.04)] backdrop-blur">
+      <header className="border-b border-border bg-navbar/95 shadow-[0_3px_14px_color-mix(in_srgb,var(--shadow-tint)_4%,transparent)] backdrop-blur">
         <div className="mx-auto flex h-[78px] max-w-[1600px] items-center justify-between px-5 sm:px-8 xl:px-10">
           <Link to="/" className="flex items-center gap-2.5" aria-label="PharmaWell home">
             <img src="/pharmawell-logo.png" alt="" className="h-12 w-12 object-contain" />

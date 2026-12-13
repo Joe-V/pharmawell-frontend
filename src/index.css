@@ -3,55 +3,55 @@
 
 :root {
   color-scheme: light;
-  --background: #F8F7FC;
-  --foreground: #14132D;
+  --background: #F6FAFA;
+  --foreground: #12242B;
   --card: #FFFFFF;
-  --card-foreground: #14132D;
+  --card-foreground: #12242B;
   --popover: #FFFFFF;
-  --popover-foreground: #14132D;
-  --primary: #6D28D9;
+  --popover-foreground: #12242B;
+  --primary: #087E75;
   --primary-foreground: #FFFFFF;
-  --primary-hover: #5B21B6;
-  --primary-active: #4C1D95;
-  --primary-soft: #EEE5FF;
-  --primary-soft-foreground: #6D28D9;
-  --secondary: #0E7490;
+  --primary-hover: #066B64;
+  --primary-active: #075951;
+  --primary-soft: #DDF5F1;
+  --primary-soft-foreground: #07645C;
+  --secondary: #155E75;
   --secondary-foreground: #FFFFFF;
-  --secondary-soft: #CFFAFE;
+  --secondary-soft: #E0F2F8;
   --secondary-soft-foreground: #155E75;
-  --accent: #EEE5FF;
-  --accent-foreground: #4C1D95;
-  --muted: #F5F2FC;
-  --muted-foreground: #66657A;
-  --subtle-foreground: #77738B;
-  --border: #E6E1F1;
-  --input: #DCD5E8;
-  --ring: #7C3AED;
-  --disabled: #EEEAF3;
-  --disabled-foreground: #837B91;
+  --accent: #E0F5F1;
+  --accent-foreground: #075951;
+  --muted: #EDF3F4;
+  --muted-foreground: #53646D;
+  --subtle-foreground: #586A73;
+  --border: #D8E3E5;
+  --input: #84999F;
+  --ring: #087E75;
+  --disabled: #E8EFF0;
+  --disabled-foreground: #697B83;
   --navbar: #FFFFFF;
-  --sidebar: #F1EBFD;
-  --sidebar-foreground: #14132D;
-  --sidebar-primary: #6D28D9;
+  --sidebar: #EFF6F5;
+  --sidebar-foreground: #12242B;
+  --sidebar-primary: #087E75;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E4D9F9;
-  --sidebar-accent-foreground: #4C1D95;
-  --sidebar-border: #DED8EF;
-  --sidebar-ring: #7C3AED;
-  --grid-header: #F3EFFB;
-  --grid-row-hover: #F5F2FC;
-  --grid-row-selected: #EEE5FF;
-  --grid-divider: #EDEAF3;
-  --image-surface: #F5F3FA;
-  --read-only: #F8F7FB;
-  --read-only-foreground: #49445C;
-  --hero-start: #F0EAFD;
-  --hero-end: #E9E0FA;
-  --auth-start: #F3EDFD;
-  --auth-end: #E2DAF8;
-  --decoration: #BBA0FF;
-  --avatar: #EEE5FF;
-  --avatar-foreground: #6430C9;
+  --sidebar-accent: #DDF5F1;
+  --sidebar-accent-foreground: #075951;
+  --sidebar-border: #D8E3E5;
+  --sidebar-ring: #087E75;
+  --grid-header: #EAF2F3;
+  --grid-row-hover: #F1F7F7;
+  --grid-row-selected: #DDF5F1;
+  --grid-divider: #E2EAEC;
+  --image-surface: #F3F7F7;
+  --read-only: #F0F5F5;
+  --read-only-foreground: #465B64;
+  --hero-start: #E8F9F6;
+  --hero-end: #B7F2E3;
+  --auth-start: #E6F8F6;
+  --auth-end: #C2F0E7;
+  --decoration: #72D8C8;
+  --avatar: #DDF5F1;
+  --avatar-foreground: #07645C;
   --success: #157044;
   --success-foreground: #FFFFFF;
   --success-soft: #E1F6E9;
@@ -75,8 +75,8 @@
   --info-border: #BFDBFE;
   --pending: #945310;
   --pending-bg: #FFF0D9;
-  --confirmed: #6533BE;
-  --confirmed-bg: #EEE5FF;
+  --confirmed: #07645C;
+  --confirmed-bg: #DDF5F1;
   --delivery: #3855A6;
   --delivery-bg: #E7EDFF;
   --delivered: #157044;
@@ -94,82 +94,82 @@
   --out-of-stock: #B52A42;
   --out-of-stock-bg: #FDE7EB;
   --chart-1: #22C55E;
-  --chart-2: #8B5CF6;
+  --chart-2: #0D9488;
   --chart-3: #3B82F6;
   --chart-4: #F59E0B;
   --chart-5: #EF4444;
-  --chart-grid: #E6E1F1;
-  --chart-label: #66657A;
-  --category-pain: #EEE5FF;
-  --category-pain-foreground: #6D28D9;
+  --chart-grid: #D8E3E5;
+  --chart-label: #53646D;
+  --category-pain: #DDF5F1;
+  --category-pain-foreground: #07645C;
   --category-antibiotics: #E7EDFF;
   --category-antibiotics-foreground: #3855A6;
   --category-vitamins: #FFF0D9;
   --category-vitamins-foreground: #945310;
-  --category-skin: #F0EAFD;
-  --category-skin-foreground: #6533BE;
+  --category-skin: #E0F2F8;
+  --category-skin-foreground: #155E75;
   --category-baby: #FCE7F3;
   --category-baby-foreground: #9D174D;
   --category-heart: #E1F6E9;
   --category-heart-foreground: #157044;
-  --category-first-aid: #CFFAFE;
-  --category-first-aid-foreground: #155E75;
-  --overlay: #14132D66;
-  --shadow-tint: #25164C;
-  --focus-halo: #7C3AED40;
+  --category-first-aid: #F1E8E4;
+  --category-first-aid-foreground: #874831;
+  --overlay: #12242B66;
+  --shadow-tint: #173D42;
+  --focus-halo: #0D948840;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #101114;
-  --foreground: #F4F5F7;
-  --card: #181A20;
-  --card-foreground: #F4F5F7;
-  --popover: #22252D;
-  --popover-foreground: #F4F5F7;
-  --primary: #B8A3F5;
-  --primary-foreground: #171322;
-  --primary-hover: #C9B9FA;
-  --primary-active: #A58CE7;
-  --primary-soft: #292638;
-  --primary-soft-foreground: #D8C9FF;
-  --secondary: #67E8F9;
-  --secondary-foreground: #10262C;
-  --secondary-soft: #173039;
-  --secondary-soft-foreground: #A5F3FC;
-  --accent: #292638;
-  --accent-foreground: #D8C9FF;
-  --muted: #22252D;
-  --muted-foreground: #B0B5C0;
-  --subtle-foreground: #969EAC;
-  --border: #30343D;
-  --input: #666D7B;
-  --ring: #B8A3F5;
-  --disabled: #24272E;
-  --disabled-foreground: #767D89;
-  --navbar: #14161B;
-  --sidebar: #14161B;
-  --sidebar-foreground: #F4F5F7;
-  --sidebar-primary: #B8A3F5;
-  --sidebar-primary-foreground: #171322;
-  --sidebar-accent: #292638;
-  --sidebar-accent-foreground: #D8C9FF;
-  --sidebar-border: #30343D;
-  --sidebar-ring: #B8A3F5;
-  --grid-header: #22252D;
-  --grid-row-hover: #20232A;
-  --grid-row-selected: #292638;
-  --grid-divider: #2B2E36;
-  --image-surface: #F4F4F5;
-  --read-only: #22252D;
-  --read-only-foreground: #B0B5C0;
-  --hero-start: #1C2028;
-  --hero-end: #292638;
-  --auth-start: #181A20;
-  --auth-end: #292638;
-  --decoration: #8877B6;
-  --avatar: #292638;
-  --avatar-foreground: #D8C9FF;
+  --background: #111827;
+  --foreground: #F1F5F6;
+  --card: #1C2732;
+  --card-foreground: #F1F5F6;
+  --popover: #25323E;
+  --popover-foreground: #F1F5F6;
+  --primary: #2DD4BF;
+  --primary-foreground: #102822;
+  --primary-hover: #5EEAD4;
+  --primary-active: #20B8A6;
+  --primary-soft: #173D3D;
+  --primary-soft-foreground: #A7F3E5;
+  --secondary: #7DD3FC;
+  --secondary-foreground: #102B3A;
+  --secondary-soft: #203B4B;
+  --secondary-soft-foreground: #BAE6FD;
+  --accent: #173D3D;
+  --accent-foreground: #A7F3E5;
+  --muted: #25323E;
+  --muted-foreground: #B0BEC9;
+  --subtle-foreground: #9EAFBC;
+  --border: #364653;
+  --input: #728591;
+  --ring: #2DD4BF;
+  --disabled: #293642;
+  --disabled-foreground: #8595A1;
+  --navbar: #16212B;
+  --sidebar: #16212B;
+  --sidebar-foreground: #F1F5F6;
+  --sidebar-primary: #2DD4BF;
+  --sidebar-primary-foreground: #102822;
+  --sidebar-accent: #173D3D;
+  --sidebar-accent-foreground: #A7F3E5;
+  --sidebar-border: #364653;
+  --sidebar-ring: #2DD4BF;
+  --grid-header: #25323E;
+  --grid-row-hover: #22313C;
+  --grid-row-selected: #173D3D;
+  --grid-divider: #303E4A;
+  --image-surface: #F3F7F7;
+  --read-only: #25323E;
+  --read-only-foreground: #B0BEC9;
+  --hero-start: #183039;
+  --hero-end: #164B49;
+  --auth-start: #1C2732;
+  --auth-end: #164B49;
+  --decoration: #379B91;
+  --avatar: #173D3D;
+  --avatar-foreground: #A7F3E5;
   --success: #86D9AA;
   --success-foreground: #10251A;
   --success-soft: #19352B;
@@ -193,8 +193,8 @@
   --info-border: #42618D;
   --pending: #F7C76B;
   --pending-bg: #392B17;
-  --confirmed: #D8C9FF;
-  --confirmed-bg: #292638;
+  --confirmed: #A7F3E5;
+  --confirmed-bg: #173D3D;
   --delivery: #93C5FD;
   --delivery-bg: #202F46;
   --delivered: #86D9AA;
@@ -212,29 +212,29 @@
   --out-of-stock: #FDA4AF;
   --out-of-stock-bg: #3D2228;
   --chart-1: #4ADE80;
-  --chart-2: #B8A3F5;
+  --chart-2: #2DD4BF;
   --chart-3: #60A5FA;
   --chart-4: #FBBF24;
   --chart-5: #FB7185;
-  --chart-grid: #30343D;
-  --chart-label: #B0B5C0;
-  --category-pain: #292638;
-  --category-pain-foreground: #D8C9FF;
+  --chart-grid: #364653;
+  --chart-label: #B0BEC9;
+  --category-pain: #173D3D;
+  --category-pain-foreground: #A7F3E5;
   --category-antibiotics: #202F46;
   --category-antibiotics-foreground: #93C5FD;
   --category-vitamins: #392B17;
   --category-vitamins-foreground: #F7C76B;
-  --category-skin: #30283A;
-  --category-skin-foreground: #E9C5F5;
+  --category-skin: #203B4B;
+  --category-skin-foreground: #BAE6FD;
   --category-baby: #382638;
   --category-baby-foreground: #F9A8D4;
   --category-heart: #19352B;
   --category-heart-foreground: #86D9AA;
-  --category-first-aid: #173039;
-  --category-first-aid-foreground: #A5F3FC;
+  --category-first-aid: #3D2C27;
+  --category-first-aid-foreground: #F5BFA8;
   --overlay: #00000099;
   --shadow-tint: #000000;
-  --focus-halo: #B8A3F540;
+  --focus-halo: #2DD4BF40;
 }
 
 @theme inline {
@@ -368,6 +368,11 @@
       radial-gradient(circle at 92% 78%, color-mix(in srgb, var(--primary-soft) 58%, transparent), transparent 28rem);
     background-attachment: fixed;
   }
+
+  html.dark body,
+  body.dark {
+    background-image: none;
+  }
 }
 
 @layer components {
@@ -389,6 +394,17 @@
     border: 1px solid color-mix(in srgb, var(--border) 84%, white 16%);
     box-shadow: 0 10px 28px color-mix(in srgb, var(--shadow-tint) 7%, transparent);
     backdrop-filter: blur(12px) saturate(125%);
+  }
+
+  .dark .glass-surface,
+  .dark .glass-card {
+    border-color: var(--border);
+    box-shadow: 0 8px 24px #00000026;
+  }
+
+  .dark .glass-soft {
+    background: var(--primary-soft);
+    border-color: var(--border);
   }
 
   .filter-checkbox {
@@ -507,22 +523,154 @@
   }
 }
 
-
-/* Neutral dark surfaces: no application-wide purple glow. */
-@layer base {
-  html.dark body, body.dark {
-    background-image: none;
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
   }
 }
 
-@layer components {
-  .dark .glass-surface, .dark .glass-card {
-    border-color: var(--border);
-    box-shadow: 0 8px 24px #00000026;
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.22);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15);
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+@keyframes health-color-shift {
+  0%, 100% {
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    background-color: color-mix(in srgb, var(--primary-soft) 85%, transparent);
+  }
+  33% {
+    color: var(--secondary);
+    border-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+    background-color: color-mix(in srgb, var(--secondary-soft) 85%, transparent);
+  }
+  66% {
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 35%, transparent);
+    background-color: color-mix(in srgb, var(--success-soft) 85%, transparent);
+  }
+}
+
+@layer utilities {
+  .animate-float-slow {
+    animation: float-slow 5s ease-in-out infinite;
   }
 
-  .dark .glass-soft {
-    background: var(--primary-soft);
-    border-color: var(--border);
+  .animate-float-delayed {
+    animation: float-slow 6s ease-in-out 1.2s infinite;
   }
+
+  .animate-sheet-in {
+    animation: sheet-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-health-color {
+    animation: health-color-shift 6s ease-in-out infinite;
+  }
+
+  .animate-dialog-in {
+    animation: dialog-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-badge-pop {
+    animation: badge-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .animate-check-draw {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: check-draw 550ms ease-out 150ms forwards;
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 2.4s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-sheet-in,
+  .animate-health-color,
+  .animate-dialog-in,
+  .animate-badge-pop,
+  .animate-check-draw,
+  .animate-heartbeat {
+    animation: none !important;
+  }
+}
+
+/* Smooth full-page Light <-> Dark cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+  transition-duration: 320ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
 }

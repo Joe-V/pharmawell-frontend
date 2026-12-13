@@ -102,7 +102,7 @@ export function Sheet({
         tabIndex={-1}
         className={cx(
           'relative flex h-full w-full max-w-md flex-col bg-card shadow-xl outline-none',
-          'motion-safe:transition-transform motion-safe:duration-200 motion-safe:starting:translate-x-full',
+          'motion-safe:transition-transform motion-safe:duration-200 motion-safe:starting:translate-x-full animate-sheet-in',
           className,
         )}
       >
@@ -129,7 +129,7 @@ export function Sheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus-halo"
+            className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-focus-halo cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

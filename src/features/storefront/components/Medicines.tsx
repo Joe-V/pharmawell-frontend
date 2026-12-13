@@ -53,7 +53,7 @@ export function Medicines() {
             return (
               <article
                 key={product.productId}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md"
               >
                 <div>
                   {/* Image / Thumbnail */}
@@ -62,7 +62,7 @@ export function Medicines() {
                       <img
                         src={product.imageUrl}
                         alt={product.name}
-                        className="max-h-full max-w-full object-contain"
+                        className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
                       <Pill className="h-10 w-10 text-primary/60" />

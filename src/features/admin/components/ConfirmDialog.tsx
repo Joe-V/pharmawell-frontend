@@ -54,7 +54,7 @@ export function ConfirmDialog({
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
+        className="relative z-10 w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl animate-dialog-in"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
@@ -80,7 +80,7 @@ export function ConfirmDialog({
             onClick={onClose}
             disabled={isLoading}
             aria-label="Close dialog"
-            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50"
+            className="rounded-lg p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

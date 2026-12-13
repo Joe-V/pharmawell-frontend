@@ -111,9 +111,11 @@ export function OrderDetailPage() {
       <div className="pb-16 print:hidden">
         {/* Just Placed Success Banner */}
         {isJustPlaced && (
-          <section className="border-b border-success-border bg-success-soft px-5 py-4 text-success-soft-foreground">
+          <section className="border-b border-success-border bg-success-soft px-5 py-4 text-success-soft-foreground animate-dialog-in">
             <div className="mx-auto flex max-w-350 items-center gap-3">
-              <CheckCircle2 className="h-5 w-5 shrink-0" />
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-success text-success-foreground">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.75} strokeLinecap="round" strokeLinejoin="round" className="h-4.5 w-4.5" aria-hidden="true"><path d="M5 13l4 4L19 7" className="animate-check-draw" /></svg>
+              </span>
               <div className="text-sm">
                 <strong className="font-bold">Order placed successfully!</strong>{' '}
                 Your order has been received and is waiting for pharmacist approval.
@@ -179,7 +181,7 @@ export function OrderDetailPage() {
         {/* Screen Main Content */}
         <section className="mx-auto max-w-350 px-5 py-8 sm:px-8 xl:px-10 space-y-7">
           {feedback && (
-            <div className="flex items-center justify-between gap-3 rounded-2xl border border-success-border bg-success-soft p-4 text-sm text-success-soft-foreground">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-success-border bg-success-soft p-4 text-sm text-success-soft-foreground animate-dialog-in">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="h-5 w-5 shrink-0" />
                 <span>{feedback}</span>
@@ -328,9 +330,9 @@ export function OrderDetailPage() {
       {/* ============================================================ */}
       {/* 2. DEDICATED PRINT RECEIPT (Only visible when printing)      */}
       {/* ============================================================ */}
-      <section className="hidden print:block p-8 bg-white text-black font-sans">
+      <section className="hidden print:block p-8 bg-white text-foreground font-sans">
         {/* Pharmacy Header & Order Metadata */}
-        <div className="flex items-start justify-between border-b-2 border-black pb-5">
+        <div className="flex items-start justify-between border-b-2 border-foreground pb-5">
           <div className="flex items-center gap-3">
             <img
               src="/pharmawell-logo.png"
@@ -338,51 +340,51 @@ export function OrderDetailPage() {
               className="h-14 w-14 object-contain"
             />
             <div>
-              <h1 className="text-2xl font-black tracking-tight text-black">
+              <h1 className="text-2xl font-black tracking-tight text-foreground">
                 PharmaWell
               </h1>
-              <p className="text-xs uppercase tracking-wider text-gray-700 font-semibold">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
                 Online Pharmacy &amp; Healthcare Store
               </p>
-              <p className="text-xs text-gray-600">Official Pharmacy Receipt</p>
+              <p className="text-xs text-subtle-foreground">Official Pharmacy Receipt</p>
             </div>
           </div>
 
           <div className="text-right">
-            <p className="text-xl font-bold text-black">Order #{order.orderId}</p>
-            <p className="text-xs text-gray-700">Date: {formatDateTime(order.createdAt)}</p>
-            <p className="text-xs font-semibold text-black uppercase mt-1">
+            <p className="text-xl font-bold text-foreground">Order #{order.orderId}</p>
+            <p className="text-xs text-muted-foreground">Date: {formatDateTime(order.createdAt)}</p>
+            <p className="text-xs font-semibold text-foreground uppercase mt-1">
               Status: {order.status}
             </p>
           </div>
         </div>
 
         {/* Customer & Shipping Summary */}
-        <div className="mt-5 grid grid-cols-2 gap-6 border-b border-gray-300 pb-5 text-xs">
+        <div className="mt-5 grid grid-cols-2 gap-6 border-b border-border pb-5 text-xs">
           <div>
-            <h2 className="font-bold text-gray-900 uppercase tracking-wider text-[11px] mb-1">
+            <h2 className="font-bold text-foreground uppercase tracking-wider text-[11px] mb-1">
               Customer Information
             </h2>
-            <p className="font-semibold text-black text-sm">{order.customerName}</p>
-            <p className="text-gray-700">Email: {order.customerEmail}</p>
-            <p className="text-gray-700">Phone: {order.phoneNumber}</p>
+            <p className="font-semibold text-foreground text-sm">{order.customerName}</p>
+            <p className="text-muted-foreground">Email: {order.customerEmail}</p>
+            <p className="text-muted-foreground">Phone: {order.phoneNumber}</p>
           </div>
 
           <div>
-            <h2 className="font-bold text-gray-900 uppercase tracking-wider text-[11px] mb-1">
+            <h2 className="font-bold text-foreground uppercase tracking-wider text-[11px] mb-1">
               Shipping &amp; Delivery
             </h2>
-            <p className="font-semibold text-black">{order.shippingAddress}</p>
-            <p className="text-gray-700 mt-0.5">Method: Standard Courier Delivery</p>
-            <p className="text-gray-700">Payment: Cash on Delivery</p>
+            <p className="font-semibold text-foreground">{order.shippingAddress}</p>
+            <p className="text-muted-foreground mt-0.5">Method: Standard Courier Delivery</p>
+            <p className="text-muted-foreground">Payment: Cash on Delivery</p>
           </div>
         </div>
 
         {/* Prescription Reference Note (if present) */}
         {(order.requiresPrescription || order.prescriptionNote) && (
-          <div className="mt-4 rounded border border-gray-300 bg-gray-50 p-3 text-xs">
-            <p className="font-bold text-black">Prescription Verification Reference:</p>
-            <p className="mt-0.5 italic text-gray-800">
+          <div className="mt-4 rounded border border-border bg-muted p-3 text-xs">
+            <p className="font-bold text-foreground">Prescription Verification Reference:</p>
+            <p className="mt-0.5 italic text-foreground">
               {order.prescriptionNote || 'Standard Prescription on file.'}
             </p>
           </div>
@@ -392,28 +394,28 @@ export function OrderDetailPage() {
         <div className="mt-6">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b-2 border-black bg-gray-100">
-                <th className="py-2 px-3 font-bold text-black">Item</th>
-                <th className="py-2 px-3 font-bold text-black">Type</th>
-                <th className="py-2 px-3 text-right font-bold text-black">Unit Price</th>
-                <th className="py-2 px-3 text-center font-bold text-black">Qty</th>
-                <th className="py-2 px-3 text-right font-bold text-black">Total</th>
+              <tr className="border-b-2 border-foreground bg-grid-header">
+                <th className="py-2 px-3 font-bold text-foreground">Item</th>
+                <th className="py-2 px-3 font-bold text-foreground">Type</th>
+                <th className="py-2 px-3 text-right font-bold text-foreground">Unit Price</th>
+                <th className="py-2 px-3 text-center font-bold text-foreground">Qty</th>
+                <th className="py-2 px-3 text-right font-bold text-foreground">Total</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200">
+            <tbody className="divide-y divide-grid-divider">
               {order.items.map((item) => (
                 <tr key={item.productId}>
-                  <td className="py-2 px-3 font-semibold text-black">{item.name}</td>
-                  <td className="py-2 px-3 text-gray-700">
+                  <td className="py-2 px-3 font-semibold text-foreground">{item.name}</td>
+                  <td className="py-2 px-3 text-muted-foreground">
                     {item.requiresPrescription ? 'Rx Required' : 'OTC'}
                   </td>
-                  <td className="py-2 px-3 text-right tabular-nums text-gray-900">
+                  <td className="py-2 px-3 text-right tabular-nums text-foreground">
                     {formatEgp(item.unitPrice)}
                   </td>
-                  <td className="py-2 px-3 text-center tabular-nums text-gray-900">
+                  <td className="py-2 px-3 text-center tabular-nums text-foreground">
                     {item.quantity}
                   </td>
-                  <td className="py-2 px-3 text-right font-bold tabular-nums text-black">
+                  <td className="py-2 px-3 text-right font-bold tabular-nums text-foreground">
                     {formatEgp(item.lineTotal)}
                   </td>
                 </tr>
@@ -424,20 +426,20 @@ export function OrderDetailPage() {
 
         {/* Totals */}
         <div className="mt-5 flex justify-end">
-          <div className="w-64 space-y-1.5 text-xs border-t border-gray-300 pt-3">
-            <div className="flex justify-between text-gray-700">
+          <div className="w-64 space-y-1.5 text-xs border-t border-border pt-3">
+            <div className="flex justify-between text-muted-foreground">
               <span>Subtotal:</span>
-              <span className="font-semibold text-black tabular-nums">
+              <span className="font-semibold text-foreground tabular-nums">
                 {formatEgp(subtotal)}
               </span>
             </div>
-            <div className="flex justify-between text-gray-700">
+            <div className="flex justify-between text-muted-foreground">
               <span>Delivery Fee:</span>
-              <span className="font-semibold text-black tabular-nums">
+              <span className="font-semibold text-foreground tabular-nums">
                 {formatEgp(deliveryFee)}
               </span>
             </div>
-            <div className="flex justify-between text-sm font-black text-black border-t-2 border-black pt-2">
+            <div className="flex justify-between text-sm font-black text-foreground border-t-2 border-foreground pt-2">
               <span>Grand Total:</span>
               <span className="tabular-nums">{formatEgp(order.totalPrice)}</span>
             </div>
@@ -445,7 +447,7 @@ export function OrderDetailPage() {
         </div>
 
         {/* Footer Note */}
-        <div className="mt-12 border-t border-gray-300 pt-4 text-center text-[10px] text-gray-600">
+        <div className="mt-12 border-t border-border pt-4 text-center text-[10px] text-subtle-foreground">
           <p>
             Thank you for shopping with <strong>PharmaWell Online Pharmacy</strong>.
           </p>

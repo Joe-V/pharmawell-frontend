@@ -99,7 +99,7 @@ export function MyOrdersPage() {
       <section className="mx-auto max-w-[1600px] px-5 py-8 sm:px-8 xl:px-10 space-y-6">
         {/* Feedback Alert */}
         {feedback && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-success-border bg-success-soft p-4 text-sm text-success-soft-foreground">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-success-border bg-success-soft p-4 text-sm text-success-soft-foreground animate-dialog-in">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               <span>{feedback}</span>
@@ -115,7 +115,7 @@ export function MyOrdersPage() {
         )}
 
         {errorMessage && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-destructive-border bg-destructive-soft p-4 text-sm text-destructive-soft-foreground">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-destructive-border bg-destructive-soft p-4 text-sm text-destructive-soft-foreground animate-dialog-in">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <span>{errorMessage}</span>
