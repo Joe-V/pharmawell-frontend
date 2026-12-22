@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import {
   AlertTriangle,
   Filter,
@@ -21,13 +21,38 @@ import type { Product } from '../types/product.ts'
 const PAGE_SIZE = 8
 
 function MedicineCatalogCard({ product }: { product: Product }) {
+  const navigate = useNavigate()
   const { addItem, items, updateQuantity, isPending } = useCart()
 
   const inCartQuantity =
     items.find((item) => item.productId === product.productId)?.quantity ?? 0
 
+  const openProduct = () => navigate(`/products/${product.productId}`)
+
+  const handleCardClick = (event: React.MouseEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest('button, a, input, select, textarea')) {
+      return
+    }
+    openProduct()
+  }
+
+  const handleCardKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      openProduct()
+    }
+  }
+
   return (
-    <article className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md">
+    <article
+      role="link"
+      tabIndex={0}
+      aria-label={`View ${product.name}`}
+      onClick={handleCardClick}
+      onKeyDown={handleCardKeyDown}
+      className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+    >
       <div>
         <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl bg-muted/40 p-2">
           {product.imageUrl ? (
@@ -48,12 +73,9 @@ function MedicineCatalogCard({ product }: { product: Product }) {
           <PrescriptionBadge requiresPrescription={product.requiresPrescription} />
         </div>
 
-        <Link
-          to={`/products/${product.productId}`}
-          className="mt-2 block font-bold text-foreground hover:text-primary transition-colors"
-        >
-          <h3 className="line-clamp-1 text-base">{product.name}</h3>
-        </Link>
+        <h3 className="mt-2 line-clamp-1 text-base font-bold text-foreground transition-colors group-hover:text-primary">
+          {product.name}
+        </h3>
         <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
           {product.activeIngredient}
         </p>

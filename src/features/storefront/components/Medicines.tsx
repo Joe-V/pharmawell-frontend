@@ -1,11 +1,12 @@
 import { AlertTriangle, Minus, Pill, Plus, ShoppingCart } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { PrescriptionBadge, StockBadge } from '../../../components/shared'
 import { useCart } from '../hooks/useCart.ts'
 import { useProductsList } from '../hooks/useProducts.ts'
 import { DEFAULT_LOW_STOCK_THRESHOLD, formatEgp } from '../../../lib/formatters'
 
 export function Medicines() {
+  const navigate = useNavigate()
   const { addItem, items, updateQuantity, isPending } = useCart()
 
   const { data, isLoading } = useProductsList({
@@ -56,7 +57,27 @@ export function Medicines() {
             return (
               <article
                 key={product.productId}
-                className="glass-card group flex flex-col justify-between overflow-hidden rounded-3xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg sm:p-5"
+                role="link"
+                tabIndex={0}
+                aria-label={`View ${product.name}`}
+                onClick={(event) => {
+                  if (
+                    (event.target as HTMLElement).closest(
+                      'button, a, input, select, textarea',
+                    )
+                  ) {
+                    return
+                  }
+                  navigate(`/products/${product.productId}`)
+                }}
+                onKeyDown={(event) => {
+                  if (event.target !== event.currentTarget) return
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    navigate(`/products/${product.productId}`)
+                  }
+                }}
+                className="glass-card group flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-5"
               >
                 <div>
                   {/* Image / Thumbnail */}
@@ -90,12 +111,9 @@ export function Medicines() {
                   </div>
 
                   {/* Title & Info */}
-                  <Link
-                    to={`/products/${product.productId}`}
-                    className="mt-2 block font-bold text-foreground transition-colors hover:text-primary"
-                  >
-                    <h3 className="line-clamp-1 text-base">{product.name}</h3>
-                  </Link>
+                  <h3 className="mt-2 line-clamp-1 text-base font-bold text-foreground transition-colors group-hover:text-primary">
+                    {product.name}
+                  </h3>
 
                   <p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">
                     {product.activeIngredient}
