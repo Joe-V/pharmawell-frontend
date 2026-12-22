@@ -39,6 +39,7 @@ export function useCreateProduct() {
     mutationFn: (payload: CreateProductRequest) => productApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.medicationLists.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.categories.all })
     },
@@ -58,6 +59,7 @@ export function useUpdateProduct() {
     }) => productApi.update(productId, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.medicationLists.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
     },
   })
@@ -76,6 +78,7 @@ export function useAdjustProductStock() {
     }) => productApi.adjustStock(productId, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.medicationLists.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
     },
   })
@@ -88,6 +91,7 @@ export function useDeleteProduct() {
     mutationFn: (productId: string) => productApi.remove(productId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.medicationLists.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.categories.all })
     },

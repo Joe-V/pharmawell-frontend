@@ -42,6 +42,7 @@ export function useCreateOrder() {
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.cart.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.medicationLists.all })
     },
   })
 }
@@ -55,6 +56,7 @@ export function useCancelOrder() {
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.medicationLists.all })
     },
   })
 }
@@ -74,6 +76,7 @@ export function useReviewOrder() {
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.medicationLists.all })
     },
   })
 }

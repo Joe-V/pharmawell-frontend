@@ -183,9 +183,6 @@ export function ProfileCard({
               <h3 className="text-base font-bold text-foreground">
                 Personal Information
               </h3>
-              <p className="text-xs text-muted-foreground">
-                Read-only account details synced from your profile.
-              </p>
             </div>
           </div>
 

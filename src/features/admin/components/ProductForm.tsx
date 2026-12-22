@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm, useWatch } from 'react-hook-form'
-import { Info, Upload } from 'lucide-react'
+import { Upload } from 'lucide-react'
 import { Input } from '../../../components/ui/Input'
 import { Select } from '../../../components/ui/Select'
 import { PrescriptionBadge } from '../../../components/shared'
@@ -126,12 +126,10 @@ export function ProductForm({
         {...register('categoryId')}
       />
 
-      {/* Read-only Inherited Prescription Requirement */}
       <div className="rounded-xl border border-border bg-primary-soft/60 p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-foreground">
-            <Info className="h-4 w-4 text-primary shrink-0" />
-            <span>Prescription Requirement (Inherited from Category)</span>
+          <div className="text-xs font-bold text-foreground">
+            Prescription Requirement
           </div>
           {selectedCategory ? (
             <PrescriptionBadge
@@ -139,11 +137,6 @@ export function ProductForm({
             />
           ) : null}
         </div>
-        <p className="mt-1.5 text-xs text-muted-foreground">
-          {selectedCategory
-            ? `Inherited from "${selectedCategory.name}". This cannot be changed on individual products.`
-            : 'Select a category to see its prescription requirement.'}
-        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -15,6 +15,7 @@ import { Button } from '../../../components/ui/Button'
 import { useCart } from '../hooks/useCart.ts'
 import { useProductDetail } from '../hooks/useProducts.ts'
 import { DEFAULT_LOW_STOCK_THRESHOLD, formatEgp } from '../../../lib/formatters'
+import { AddToMedicationListDialog } from '../../medication-lists/components/AddToMedicationListDialog.tsx'
 
 export function MedicineDetailsPage() {
   const { productId } = useParams<{ productId: string }>()
@@ -214,6 +215,7 @@ export function MedicineDetailsPage() {
                   </Button>
                 </div>
               )}
+              <AddToMedicationListDialog product={product} />
             </div>
 
             {/* Trust Assurances */}

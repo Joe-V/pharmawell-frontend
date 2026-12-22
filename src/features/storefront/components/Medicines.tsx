@@ -4,6 +4,7 @@ import { PrescriptionBadge, StockBadge } from '../../../components/shared'
 import { useCart } from '../hooks/useCart.ts'
 import { useProductsList } from '../hooks/useProducts.ts'
 import { DEFAULT_LOW_STOCK_THRESHOLD, formatEgp } from '../../../lib/formatters'
+import { AddToMedicationListDialog } from '../../medication-lists/components/AddToMedicationListDialog.tsx'
 
 export function Medicines() {
   const navigate = useNavigate()
@@ -127,7 +128,7 @@ export function Medicines() {
                 </div>
 
                 {/* Cart Action */}
-                <div className="mt-5 pt-1">
+                <div className="mt-5 space-y-1 pt-1">
                   {!product.inStock ? (
                     <div className="flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-disabled text-xs font-bold text-disabled-foreground">
                       <AlertTriangle className="h-3.5 w-3.5" /> Out of Stock
@@ -170,6 +171,9 @@ export function Medicines() {
                       <ShoppingCart className="h-4 w-4" /> Add to Cart
                     </button>
                   )}
+                  <div className="flex justify-end">
+                    <AddToMedicationListDialog product={product} compact />
+                  </div>
                 </div>
               </article>
             )

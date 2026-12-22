@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { Info, Layers, Package } from 'lucide-react'
+import { Layers, Package } from 'lucide-react'
 import { Sheet, StockBadge } from '../../../components/shared'
 import { Button } from '../../../components/ui/Button'
 import { Input } from '../../../components/ui/Input'
@@ -130,14 +130,6 @@ export function StockAdjustmentSheet({
             {...register('stockQuantity')}
           />
 
-          {/* Absolute Update Explanation Callout */}
-          <div className="flex items-start gap-2.5 rounded-xl border border-info-border bg-info-soft p-3.5 text-xs text-info-soft-foreground">
-            <Info className="mt-0.5 h-4 w-4 shrink-0" />
-            <p>
-              This endpoint sets the <strong>final absolute stock quantity</strong> for the
-              product, replacing the current stock with the new value you provide.
-            </p>
-          </div>
         </form>
       ) : null}
     </Sheet>

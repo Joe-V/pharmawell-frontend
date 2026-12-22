@@ -130,10 +130,14 @@ The existing vercel.json supplies the SPA fallback rewrite:
 - Backend: allow the Vercel origin through ASP.NET Core CORS.
 - Google OAuth: authorize the Vercel origin.
 
+Medication list routes use the same SPA fallback and API base URL. They require a verified Customer session; no additional environment variable is needed. The public crawler rules disallow `/medication-lists`, and the private routes are intentionally absent from `public/sitemap.xml`.
+
 After deployment, verify:
 
 - https://pharmawell-frontend.vercel.app/robots.txt
 - https://pharmawell-frontend.vercel.app/sitemap.xml
+
+For a customer-session smoke check, verify `/medication-lists`, `/medication-lists/:listId`, and `/medication-lists/:listId/checkout` after login. Confirm that saving from a product, saving the cart, editing, deleting, and ordering a list use the medication-list API paths documented in [MEDICATION_LISTS.md](MEDICATION_LISTS.md). Do not place a real order against the deployed backend without explicit authorization.
 
 ## 13. Troubleshooting
 
@@ -164,6 +168,8 @@ Copy .env.example to .env.local, fill values, and restart Vite. Google sign-in i
 ### Production route refresh returns 404
 
 Confirm the Vercel deployment uses the committed vercel.json rewrite. Static files should still be served directly.
+
+If a medication-list deep link returns 404, check the same rewrite first; the route is handled by the existing React SPA and does not require a separate Vercel function.
 
 ### Incorrect Node.js or dependency versions
 

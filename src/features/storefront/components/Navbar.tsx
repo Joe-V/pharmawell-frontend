@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   ClipboardList,
   LayoutDashboard,
+  ListChecks,
   LogOut,
   Menu,
   Moon,
@@ -105,6 +106,19 @@ export function Navbar() {
               }
             >
               My Orders
+            </NavLink>
+          )}
+
+          {isAuthenticated && !isAdmin && (
+            <NavLink
+              to="/medication-lists"
+              className={({ isActive }) =>
+                `rounded-full px-5 py-2.5 text-base font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-soft hover:text-primary ${
+                  isActive ? 'bg-primary-soft text-primary shadow-2xs' : 'text-foreground'
+                }`
+              }
+            >
+              Medication Lists
             </NavLink>
           )}
 
@@ -247,6 +261,21 @@ export function Navbar() {
               >
                 <ClipboardList className="h-4 w-4" />
                 My Orders
+              </NavLink>
+            )}
+
+            {isAuthenticated && !isAdmin && (
+              <NavLink
+                to="/medication-lists"
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center gap-2 rounded-lg px-4 py-3 font-bold transition-colors ${
+                    isActive ? 'bg-primary-soft text-primary' : 'text-foreground hover:bg-muted'
+                  }`
+                }
+              >
+                <ListChecks className="h-4 w-4" />
+                Medication Lists
               </NavLink>
             )}
 

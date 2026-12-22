@@ -22,6 +22,9 @@ import { MyOrdersPage } from '../features/orders/pages/MyOrdersPage.tsx'
 import { OrderDetailPage } from '../features/orders/pages/OrderDetailPage.tsx'
 import { MedicineDetailsPage } from "../features/storefront/pages/MedicineDetailsPage.tsx";
 import { MedicinesCatalog } from "../features/storefront/pages/MedicinesCatalog.tsx";
+import { MedicationListsPage } from "../features/medication-lists/pages/MedicationListsPage.tsx";
+import { MedicationListDetailPage } from "../features/medication-lists/pages/MedicationListDetailPage.tsx";
+import { MedicationListCheckoutPage } from "../features/medication-lists/pages/MedicationListCheckoutPage.tsx";
 import { DASHBOARD_ROLES, UserRole } from "../features/auth/types/auth.ts";
 import { GuestRoute } from "./GuestRoute.tsx";
 import { RoleRoute } from "./RoleRoute.tsx";
@@ -47,6 +50,9 @@ export function AppRouter() {
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="my-orders" element={<MyOrdersPage />} />
           <Route path="my-orders/:orderId" element={<OrderDetailPage />} />
+          <Route path="medication-lists" element={<MedicationListsPage />} />
+          <Route path="medication-lists/:listId" element={<MedicationListDetailPage />} />
+          <Route path="medication-lists/:listId/checkout" element={<MedicationListCheckoutPage />} />
         </Route>
       </Route>
 

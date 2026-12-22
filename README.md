@@ -2,7 +2,7 @@
 
 ![PharmaWell logo](public/pharmawell-logo.png)
 
-PharmaWell is a responsive online pharmacy and healthcare storefront created for a university Web Engineering project. Customers browse medicines, manage a persistent cart, submit prescription references, place orders, track delivery, and download receipts. Admin users manage products, categories, inventory, prescription reviews, fulfillment, and revenue metrics.
+PharmaWell is a responsive online pharmacy and healthcare storefront created for a university Web Engineering project. Customers browse medicines, manage a persistent cart, save reusable medication lists, submit prescription references, place orders, track delivery, and download receipts. Admin users manage products, categories, inventory, prescription reviews, fulfillment, and revenue metrics.
 
 The project uses a decoupled client-server architecture:
 
@@ -31,6 +31,7 @@ The project uses a decoupled client-server architecture:
 ### Customer
 
 - Profile management and persistent, stock-aware shopping cart.
+- Customer-only medication lists with create, edit, delete, reorder, and save-from-product/cart flows.
 - Checkout with delivery details and prescription references.
 - Server-authoritative order pricing.
 - Order history, delivery tracking, and pending-order cancellation.
@@ -56,6 +57,7 @@ Admin and Pharmacist are one privileged backend role. The frontend represents th
 - Loading, empty, error, and operation-feedback states.
 - Selectable-text PDF receipts with automatic pagination.
 - Legacy-order pricing compatibility when historical pricing fields are absent.
+- Medication Lists are integrated with the deployed customer API and preserve the ordinary cart flow.
 
 ## Technology Stack
 
@@ -110,6 +112,7 @@ src/components/                 # Layout, profile, shared, and UI primitives
 src/context/                    # Auth, cart, and theme providers
 src/features/auth/              # Auth API, schemas, components, and pages
 src/features/storefront/        # Catalog, cart, checkout, and product features
+src/features/medication-lists/  # Saved medication lists, editor, picker, and list checkout
 src/features/orders/            # Orders, tracking, actions, and PDF receipts
 src/features/admin/             # Dashboard and management features
 src/routes/                     # Browser router and route guards
@@ -135,6 +138,9 @@ There is no separate `src/layouts/` directory; layout components are under `src/
 | `/checkout` | Customer | Delivery and order submission |
 | `/my-orders` | Customer | Personal order history |
 | `/my-orders/:orderId` | Customer | Order details, tracking, and receipt actions |
+| `/medication-lists` | Customer | Saved medication lists |
+| `/medication-lists/:listId` | Customer | List details, editing, deletion, and ordering |
+| `/medication-lists/:listId/checkout` | Customer | Direct saved-list checkout |
 | `/admin` | Admin | Dashboard and revenue |
 | `/admin/products` | Admin | Product and inventory management |
 | `/admin/categories` | Admin | Category management |
@@ -149,6 +155,7 @@ There is no separate `src/layouts/` directory; layout components are under `src/
 | `/password-reset-success` | Public | Reset confirmation |
 
 `RoleRoute` protects customer and Admin routes; the backend remains the final authorization authority.
+Medication list routes are customer-only. Guests are redirected to login, Admin users are redirected to their admin portal, and no medication-list link or action is rendered for Admin users.
 
 ## Quick Start
 
@@ -185,6 +192,28 @@ Configure these in `.env.local` and Vercel Project Settings. Vite embeds `VITE_`
 - The backend calculates `subtotal`, `deliveryFee`, and `totalPrice`; the frontend displays them and supports historical-order fallbacks.
 - Dashboard `revenue` is consumed directly from the backend and covers up to 10 recent delivered orders by creation date.
 - Checkout uses the saved-cart flow by omitting explicit order items. Cart refresh is separate; the frontend does not claim cart cleanup is atomic.
+- Medication list API paths are `/medication-lists`, `/medication-lists/{listId}`, and `/medication-lists/{listId}/order`; the shared Axios client supplies `/api`.
+- Saved-list checkout posts only delivery and prescription fields to `/medication-lists/{listId}/order`. It does not copy items into the cart, clear the cart, duplicate an order, or delete the saved list.
+- The backend controls current stock, prescription rules, final prices, and created-order totals. `estimatedTotal` and the delivery fee shown before submission are explicitly estimates.
+- Product/category mutations, normal order mutations, and medication-list order creation invalidate medication-list data. A medication-list order also invalidates order, admin, product, and cart queries so the existing cart is refetched without being cleared.
+
+### Medication Lists
+
+Customers can create lists from `/medication-lists`, save a product from the catalog or product details, or save the current cart without changing it. The reusable editor uses server-paginated medicine search, category filtering, debounced queries, duplicate-quantity merging, React Hook Form, and Zod validation. List details use the collection endpoint because the backend does not expose an individual-list GET endpoint.
+
+The feature uses these reusable components: `MedicationListCard`, `MedicationListEditor`, `MedicationListForm`, `MedicationProductPicker`, `MedicationListItemRow`, `MedicationListPricingSummary`, `AddToMedicationListDialog`, and `SaveCartAsMedicationListDialog`.
+
+The deployed API contracts are:
+
+| Method | Relative path | Purpose |
+| --- | --- | --- |
+| GET | `/medication-lists` | Retrieve the authenticated customer's lists |
+| POST | `/medication-lists` | Create a list with a title and product/quantity items |
+| PATCH | `/medication-lists/{listId}` | Update the title and/or replace the complete item collection |
+| DELETE | `/medication-lists/{listId}` | Delete an owned list |
+| POST | `/medication-lists/{listId}/order` | Create an order directly from an owned saved list |
+
+See [Medication Lists Technical Guide](docs/MEDICATION_LISTS.md) for request models, validation rules, route permissions, manual demonstration steps, and known limitations.
 
 ## Development Commands
 
@@ -204,6 +233,8 @@ Vite copies `public/robots.txt` and `public/sitemap.xml` to the build output; ex
 ## Supporting Documentation
 
 - [Local Setup and Configuration](docs/SETUP.md)
+- [Medication Lists Technical Guide](docs/MEDICATION_LISTS.md)
+- [Medication Lists Report Addendum](docs/MEDICATION_LISTS_REPORT_ADDENDUM.md)
 - [Frontend repository](https://github.com/Joe-V/pharmawell-frontend)
 
 The separate university report will contain any contributor roster, requirements matrix, testing report, or demo guide.

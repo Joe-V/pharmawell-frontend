@@ -17,6 +17,7 @@ import { useCart } from '../hooks/useCart.ts'
 import { useCategoryOptions, useProductsList } from '../hooks/useProducts.ts'
 import { DEFAULT_LOW_STOCK_THRESHOLD, formatEgp } from '../../../lib/formatters'
 import type { Product } from '../types/product.ts'
+import { AddToMedicationListDialog } from '../../medication-lists/components/AddToMedicationListDialog.tsx'
 
 const PAGE_SIZE = 8
 
@@ -91,7 +92,7 @@ function MedicineCatalogCard({ product }: { product: Product }) {
         </div>
       </div>
 
-      <div className="mt-4 pt-2">
+      <div className="mt-4 space-y-2 pt-2">
         {!product.inStock ? (
           <div className="flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-disabled text-xs font-bold text-disabled-foreground">
             <AlertTriangle className="h-3.5 w-3.5" /> Out of Stock
@@ -134,6 +135,9 @@ function MedicineCatalogCard({ product }: { product: Product }) {
             <ShoppingCart className="h-4 w-4" /> Add to Cart
           </button>
         )}
+        <div className="flex justify-end">
+          <AddToMedicationListDialog product={product} compact />
+        </div>
       </div>
     </article>
   )
@@ -204,7 +208,7 @@ export function MedicinesCatalog() {
             Medicines Catalog
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Browse our full pharmacy catalog with live server-side search and category filtering.
+            Browse our full pharmacy catalog with search and category filtering.
           </p>
         </div>
       </section>

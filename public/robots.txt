@@ -6,6 +6,7 @@ Disallow: /profile
 Disallow: /cart
 Disallow: /checkout
 Disallow: /my-orders
+Disallow: /medication-lists
 Disallow: /login
 Disallow: /register
 Disallow: /forgot-password

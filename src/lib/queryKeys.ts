@@ -20,6 +20,11 @@ export const queryKeys = {
     detail: (orderId: string | number) =>
       [...queryKeys.orders.all, 'detail', String(orderId)] as const,
   },
+  medicationLists: {
+    all: ['medication-lists'] as const,
+    detail: (listId: number | string) =>
+      [...queryKeys.medicationLists.all, 'detail', String(listId)] as const,
+  },
   admin: {
     all: ['admin'] as const,
     summary: () => [...queryKeys.admin.all, 'summary'] as const,

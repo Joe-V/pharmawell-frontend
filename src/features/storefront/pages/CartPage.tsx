@@ -15,6 +15,7 @@ import { PrescriptionBadge } from '../../../components/shared'
 import { useCart } from '../hooks/useCart.ts'
 import { formatEgp } from '../../../lib/formatters'
 import { ESTIMATED_DELIVERY_FEE } from '../../../lib/commerce.ts'
+import { SaveCartAsMedicationListDialog } from '../../medication-lists/components/SaveCartAsMedicationListDialog.tsx'
 
 export function CartPage() {
   const {
@@ -79,15 +80,18 @@ export function CartPage() {
                   </span>
                 </h2>
 
-                <button
-                  type="button"
-                  onClick={() => void clearCart()}
-                  disabled={isPending}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-destructive-border bg-card px-3.5 py-2 text-sm font-semibold text-destructive transition-colors hover:bg-destructive-soft disabled:opacity-50"
-                >
-                  <Trash2 className="h-4 w-4" />
-                  Clear Cart
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <SaveCartAsMedicationListDialog items={items} />
+                  <button
+                    type="button"
+                    onClick={() => void clearCart()}
+                    disabled={isPending}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-destructive-border bg-card px-3.5 py-2 text-sm font-semibold text-destructive transition-colors hover:bg-destructive-soft disabled:opacity-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Clear Cart
+                  </button>
+                </div>
               </div>
 
               {/* Items List */}
