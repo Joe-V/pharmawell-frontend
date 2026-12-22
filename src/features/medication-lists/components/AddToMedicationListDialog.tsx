@@ -8,7 +8,11 @@ import { ApiException } from '../../../types/api.ts'
 import { useAuth } from '../../auth/hooks/useAuth.ts'
 import { hasDashboardAccess } from '../../auth/types/auth.ts'
 import { useMedicationLists, useCreateMedicationList, useUpdateMedicationList } from '../hooks/useMedicationLists.ts'
-import { isMedicationProductId } from '../schemas/medicationListSchema.ts'
+import {
+  getMedicationQuantityError,
+  isMedicationProductId,
+  MEDICATION_LIST_MAX_QUANTITY,
+} from '../schemas/medicationListSchema.ts'
 import type { MedicationListItemRequest } from '../types/medicationList.ts'
 import type { Product } from '../../storefront/types/product.ts'
 
@@ -32,7 +36,8 @@ export function AddToMedicationListDialog({
   const [mode, setMode] = useState<'existing' | 'new'>('existing')
   const [selectedListId, setSelectedListId] = useState<number | null>(null)
   const [title, setTitle] = useState('')
-  const [quantity, setQuantity] = useState(1)
+  const [quantityInput, setQuantityInput] = useState('1')
+  const [modeInitialized, setModeInitialized] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [success, setSuccess] = useState<{ listId: number; title: string } | null>(null)
   const listsQuery = useMedicationLists()
@@ -40,7 +45,14 @@ export function AddToMedicationListDialog({
   const updateMutation = useUpdateMedicationList()
   const isSubmitting = createMutation.isPending || updateMutation.isPending
   const lists = useMemo(() => listsQuery.data ?? [], [listsQuery.data])
-  const effectiveSelectedListId = selectedListId ?? lists[0]?.listId ?? null
+  const hasListData = listsQuery.data !== undefined
+  const modeReady = modeInitialized || hasListData
+  const activeMode = modeInitialized ? mode : lists.length ? 'existing' : 'new'
+  const effectiveSelectedListId = lists.some((list) => list.listId === selectedListId)
+    ? selectedListId
+    : !modeInitialized && lists.length
+      ? lists[0].listId
+      : null
 
   const selectedList = useMemo(
     () => lists.find((list) => list.listId === effectiveSelectedListId),
@@ -54,9 +66,10 @@ export function AddToMedicationListDialog({
       navigate('/login', { state: { from: location } })
       return
     }
-    setMode(lists.length ? 'existing' : 'new')
-    setSelectedListId(lists[0]?.listId ?? null)
-    setQuantity(1)
+    setMode(listsQuery.data?.length ? 'existing' : 'new')
+    setSelectedListId(listsQuery.data?.[0]?.listId ?? null)
+    setModeInitialized(Boolean(listsQuery.data))
+    setQuantityInput('1')
     setTitle('')
     setErrorMessage(null)
     setSuccess(null)
@@ -69,21 +82,23 @@ export function AddToMedicationListDialog({
 
   const handleSave = async () => {
     setErrorMessage(null)
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
-      setErrorMessage('Quantity must be a whole number between 1 and 100.')
+    const quantity = Number(quantityInput)
+    const quantityError = getMedicationQuantityError(quantity)
+    if (quantityError) {
+      setErrorMessage(quantityError)
       return
     }
     if (!isMedicationProductId(product.productId)) {
       setErrorMessage('This medicine cannot be saved because it has an invalid identifier.')
       return
     }
-    if (mode === 'new' && (!title.trim() || title.trim().length > 100)) {
+    if (activeMode === 'new' && (!title.trim() || title.trim().length > 100)) {
       setErrorMessage('Enter a list name between 1 and 100 characters.')
       return
     }
 
     try {
-      if (mode === 'new') {
+      if (activeMode === 'new') {
         const list = await createMutation.mutateAsync({
           title: title.trim(),
           items: [toItem(product, quantity)],
@@ -104,10 +119,20 @@ export function AddToMedicationListDialog({
         return
       }
       const existing = selectedList.items.find((item) => item.productId === product.productId)
+      const combinedQuantity = (existing?.quantity ?? 0) + quantity
+      if (existing && combinedQuantity > MEDICATION_LIST_MAX_QUANTITY) {
+        const remaining = MEDICATION_LIST_MAX_QUANTITY - existing.quantity
+        setErrorMessage(
+          remaining > 0
+            ? `This list already contains ${existing.quantity} units of this medicine. You can add up to ${remaining} more.`
+            : 'This medicine has reached the maximum quantity of 100.'
+        )
+        return
+      }
       const items = existing
         ? selectedList.items.map((item) =>
             item.productId === product.productId
-              ? { productId: item.productId, quantity: Math.min(100, item.quantity + quantity) }
+              ? { productId: item.productId, quantity: combinedQuantity }
               : { productId: item.productId, quantity: item.quantity }
           )
         : [
@@ -165,7 +190,7 @@ export function AddToMedicationListDialog({
           ) : (
             <>
               <Button variant="secondary" onClick={close} disabled={isSubmitting}>Cancel</Button>
-              <Button onClick={() => void handleSave()} isLoading={isSubmitting} leftIcon={<ListPlus className="h-4 w-4" />}>
+              <Button onClick={() => void handleSave()} isLoading={isSubmitting} disabled={!modeReady || (listsQuery.isError && !listsQuery.data)} leftIcon={<ListPlus className="h-4 w-4" />}>
                 Save Medicine
               </Button>
             </>
@@ -190,22 +215,31 @@ export function AddToMedicationListDialog({
                 type="number"
                 min={1}
                 max={100}
-                value={quantity}
-                onChange={(event) => setQuantity(Math.max(1, Math.min(100, Number(event.target.value) || 1)))}
+                value={quantityInput}
+                onChange={(event) => setQuantityInput(event.target.value)}
                 className="w-20 text-center"
               />
             </div>
 
-            <div className="flex rounded-xl border border-border bg-muted/30 p-1">
-              <button type="button" onClick={() => setMode('existing')} disabled={!lists.length} className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold ${mode === 'existing' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground'}`}>
+            {listsQuery.isError && !listsQuery.data ? (
+              <div className="rounded-xl border border-destructive-border bg-destructive-soft px-3.5 py-2.5 text-xs font-medium text-destructive-soft-foreground" role="alert">
+                <p>Could not load your medication lists. Please try again.</p>
+                <button type="button" onClick={() => void listsQuery.refetch().catch(() => undefined)} className="mt-2 cursor-pointer font-bold underline">Retry</button>
+              </div>
+            ) : null}
+
+            {modeReady ? (
+              <div className="flex rounded-xl border border-border bg-muted/30 p-1">
+              <button type="button" onClick={() => { setMode('existing'); setModeInitialized(true) }} disabled={!lists.length} className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold ${mode === 'existing' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground'}`}>
                 Existing list
               </button>
-              <button type="button" onClick={() => setMode('new')} className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold ${mode === 'new' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground'}`}>
+              <button type="button" onClick={() => { setMode('new'); setModeInitialized(true) }} className={`flex-1 rounded-lg px-3 py-2 text-xs font-bold ${mode === 'new' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground'}`}>
                 New list
               </button>
-            </div>
+              </div>
+            ) : null}
 
-            {mode === 'new' ? (
+            {modeReady && activeMode === 'new' ? (
               <Input
                 label="List name"
                 required
@@ -223,7 +257,7 @@ export function AddToMedicationListDialog({
                     <input type="radio" name="medication-list" checked={effectiveSelectedListId === list.listId} onChange={() => setSelectedListId(list.listId)} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-bold text-foreground">{list.title}</span>
-                      <span className="block text-xs text-muted-foreground">{list.items.length} medicines · {list.estimatedTotal.toFixed(2)} EGP</span>
+                      <span className="block text-xs text-muted-foreground">{list.items.length} {list.items.length === 1 ? 'medicine' : 'medicines'} · {list.estimatedTotal.toFixed(2)} EGP</span>
                     </span>
                   </label>
                 ))}

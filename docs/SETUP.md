@@ -137,7 +137,7 @@ After deployment, verify:
 - https://pharmawell-frontend.vercel.app/robots.txt
 - https://pharmawell-frontend.vercel.app/sitemap.xml
 
-For a customer-session smoke check, verify `/medication-lists`, `/medication-lists/:listId`, and `/medication-lists/:listId/checkout` after login. Confirm that saving from a product, saving the cart, editing, deleting, and ordering a list use the medication-list API paths documented in [MEDICATION_LISTS.md](MEDICATION_LISTS.md). Do not place a real order against the deployed backend without explicit authorization.
+For a customer-session smoke check, verify `/medication-lists`, `/medication-lists/:listId`, and `/medication-lists/:listId/checkout` after login. Confirm that saving from a product, saving the cart, editing, deleting, and ordering a list use the medication-list API paths documented in [MEDICATION_LISTS.md](MEDICATION_LISTS.md). Also verify that a delayed cart request shows a skeleton, an initial cart/list failure offers Retry, a background cart refresh keeps existing items visible, and a duplicate quantity that would exceed 100 is rejected without changing the list. Do not place a real order against the deployed backend without explicit authorization.
 
 ## 13. Troubleshooting
 

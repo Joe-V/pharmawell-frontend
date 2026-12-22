@@ -60,7 +60,7 @@ export function MedicationListItemRow({
             type="button"
             aria-label={`Increase ${item.productName} quantity`}
             disabled={item.quantity >= 100}
-            onClick={() => onQuantityChange(Math.min(100, item.quantity + 1))}
+            onClick={() => onQuantityChange(item.quantity + 1)}
             className="grid h-8 w-8 cursor-pointer place-items-center rounded-lg text-primary hover:bg-primary-soft disabled:opacity-40"
           >
             <Plus className="h-3.5 w-3.5" />

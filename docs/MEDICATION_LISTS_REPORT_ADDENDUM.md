@@ -30,7 +30,9 @@ The list estimate is merchandise-only. Current stock, final prices, prescription
 
 Titles are trimmed and limited to 100 characters. Lists require at least one item, product IDs use the 24-character ObjectId format, and quantities are integers from 1 to 100. Address, optional phone, and prescription note validation matches the deployed order contract. Duplicate titles surface the backend 409 response.
 
-Medication-list mutations invalidate the list collection. Product and order mutations invalidate lists when prices, availability, or prescription state may change. Saved-list order creation invalidates orders, admin order/dashboard data, products, cart, and lists. Logout clears all TanStack Query state.
+Medication-list mutations invalidate the list collection. Product and order mutations invalidate lists when prices, availability, or prescription state may change. Saved-list order creation invalidates orders, admin order/dashboard data, products, cart, and lists. Logout clears all TanStack Query state. Initial medication-list and product-picker failures provide retry actions; the save dialog does not treat a failed list request as an empty collection.
+
+The cart provider exposes initial loading, load errors, and background-refresh state. Cart loading uses a responsive skeleton, failed initial loads offer retry, and a background failure keeps the last successful cart visible. Cart mutations preserve cached data and surface safe recovery messages without clearing the cart or creating unhandled promise rejections.
 
 ## Suggested screenshots
 
@@ -44,4 +46,3 @@ Medication-list mutations invalidate the list collection. Product and order muta
 8. Customer mobile navigation containing Medication Lists.
 9. Guest redirect and Admin route restriction evidence.
 10. Existing order detail page after an authorized saved-list order.
-

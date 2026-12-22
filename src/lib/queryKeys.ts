@@ -33,5 +33,6 @@ export const queryKeys = {
   },
   cart: {
     all: ['cart'] as const,
+    user: (userId: string) => [...queryKeys.cart.all, userId] as const,
   },
 }

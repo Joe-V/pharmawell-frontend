@@ -8,7 +8,12 @@ export type CartContextValue = {
   subtotal: number
   requiresPrescription: boolean
   isLoading: boolean
+  isRefreshing: boolean
   isPending: boolean
+  hasData: boolean
+  loadError: unknown | null
+  actionError: string | null
+  clearActionError: () => void
   addItem: (productId: string, quantity?: number) => Promise<void>
   updateQuantity: (productId: string, quantity: number) => Promise<void>
   removeItem: (productId: string) => Promise<void>

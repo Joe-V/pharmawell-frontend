@@ -194,6 +194,7 @@ Configure these in `.env.local` and Vercel Project Settings. Vite embeds `VITE_`
 - Checkout uses the saved-cart flow by omitting explicit order items. Cart refresh is separate; the frontend does not claim cart cleanup is atomic.
 - Medication list API paths are `/medication-lists`, `/medication-lists/{listId}`, and `/medication-lists/{listId}/order`; the shared Axios client supplies `/api`.
 - Saved-list checkout posts only delivery and prescription fields to `/medication-lists/{listId}/order`. It does not copy items into the cart, clear the cart, duplicate an order, or delete the saved list.
+- Medication-list quantities are whole numbers from 1 to 100; duplicate saves merge without silent truncation and reject over-limit totals. Initial cart/list loading has explicit skeleton, retry, and cached-data recovery states.
 - The backend controls current stock, prescription rules, final prices, and created-order totals. `estimatedTotal` and the delivery fee shown before submission are explicitly estimates.
 - Product/category mutations, normal order mutations, and medication-list order creation invalidate medication-list data. A medication-list order also invalidates order, admin, product, and cart queries so the existing cart is refetched without being cleared.
 

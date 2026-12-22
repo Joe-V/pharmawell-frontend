@@ -1,9 +1,27 @@
 import { z } from 'zod'
 
 export const PRODUCT_ID_PATTERN = /^[0-9a-fA-F]{24}$/
+export const MEDICATION_LIST_MAX_QUANTITY = 100
 
 export function isMedicationProductId(productId: string) {
   return PRODUCT_ID_PATTERN.test(productId)
+}
+
+export function isValidMedicationQuantity(value: unknown): value is number {
+  return (
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    Number.isInteger(value) &&
+    value >= 1 &&
+    value <= MEDICATION_LIST_MAX_QUANTITY
+  )
+}
+
+export function getMedicationQuantityError(value: unknown) {
+  if (!Number.isFinite(value) || !Number.isInteger(value)) return 'Quantity must be a whole number.'
+  if ((value as number) < 1) return 'Quantity must be at least 1.'
+  if ((value as number) > MEDICATION_LIST_MAX_QUANTITY) return 'Quantity cannot exceed 100.'
+  return null
 }
 
 export const medicationListItemSchema = z.object({
@@ -12,7 +30,7 @@ export const medicationListItemSchema = z.object({
     .number()
     .int('Quantity must be a whole number.')
     .min(1, 'Quantity must be at least 1.')
-    .max(100, 'Quantity cannot exceed 100.'),
+    .max(MEDICATION_LIST_MAX_QUANTITY, 'Quantity cannot exceed 100.'),
 })
 
 export const medicationListFormSchema = z.object({

@@ -79,9 +79,10 @@ export function MedicationProductPicker({
       </div>
 
       {productsQuery.isError ? (
-        <p className="rounded-xl border border-destructive-border bg-destructive-soft px-3 py-2 text-xs font-medium text-destructive-soft-foreground">
-          Could not load medicines. Try again after saving the list.
-        </p>
+        <div className="rounded-xl border border-destructive-border bg-destructive-soft px-3 py-2 text-xs font-medium text-destructive-soft-foreground" role="alert">
+          <p>Could not load medicines. Please try again.</p>
+          <button type="button" onClick={() => void productsQuery.refetch().catch(() => undefined)} className="mt-1 cursor-pointer font-bold underline">Retry</button>
+        </div>
       ) : productsQuery.isLoading ? (
         <div className="space-y-2" aria-label="Loading medicines">
           {Array.from({ length: 3 }).map((_, index) => (

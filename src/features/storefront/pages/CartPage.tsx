@@ -16,6 +16,23 @@ import { useCart } from '../hooks/useCart.ts'
 import { formatEgp } from '../../../lib/formatters'
 import { ESTIMATED_DELIVERY_FEE } from '../../../lib/commerce.ts'
 import { SaveCartAsMedicationListDialog } from '../../medication-lists/components/SaveCartAsMedicationListDialog.tsx'
+import { CartSkeleton } from '../components/CartSkeleton.tsx'
+
+function CartHeader() {
+  return (
+    <section className="border-b border-border bg-linear-to-r from-primary-soft/80 via-navbar to-primary-soft/40">
+      <div className="mx-auto max-w-[1600px] px-5 py-8 sm:px-8 xl:px-10">
+        <p className="flex items-center gap-2 text-sm font-medium text-primary">
+          <ShoppingCart className="h-4 w-4" />
+          <Link to="/" className="hover:underline">Home</Link>
+          <span className="text-muted-foreground">&gt;</span> Shopping Cart
+        </p>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Shopping Cart</h1>
+        <p className="mt-2 text-sm text-muted-foreground">Review your selected medicines, check stock availability, and proceed to checkout.</p>
+      </div>
+    </section>
+  )
+}
 
 export function CartPage() {
   const {
@@ -27,34 +44,70 @@ export function CartPage() {
     removeItem,
     clearCart,
     isPending,
+    isLoading,
+    isRefreshing,
+    hasData,
+    loadError,
+    actionError,
+    clearActionError,
+    refreshCart,
   } = useCart()
+
+  const retryCart = () => {
+    void refreshCart().catch(() => undefined)
+  }
 
   const deliveryAmount = items.length ? ESTIMATED_DELIVERY_FEE : 0
   const grandTotal = subtotal + deliveryAmount
 
+  if (isLoading) {
+    return (
+      <main className="pb-12">
+        <CartHeader />
+        <CartSkeleton />
+      </main>
+    )
+  }
+
+  if (loadError && !hasData) {
+    return (
+      <main className="pb-12">
+        <CartHeader />
+        <section className="mx-auto grid min-h-96 max-w-3xl place-items-center px-5 py-16 text-center sm:px-8">
+          <div>
+            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-destructive-soft text-destructive">
+              <ShoppingCart className="h-8 w-8" />
+            </span>
+            <h2 className="mt-4 text-2xl font-bold text-foreground">We couldn&apos;t load your cart</h2>
+            <p className="mt-1.5 text-sm text-muted-foreground">Please try again.</p>
+            <button type="button" onClick={retryCart} className="mt-6 inline-flex rounded-xl bg-primary px-6 py-3 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary-hover">
+              Retry
+            </button>
+          </div>
+        </section>
+      </main>
+    )
+  }
+
   return (
     <main className="pb-12">
-      {/* Hero Breadcrumb */}
-      <section className="border-b border-border bg-linear-to-r from-primary-soft/80 via-navbar to-primary-soft/40">
-        <div className="mx-auto max-w-[1600px] px-5 py-8 sm:px-8 xl:px-10">
-          <p className="flex items-center gap-2 text-sm font-medium text-primary">
-            <ShoppingCart className="h-4 w-4" />
-            <Link to="/" className="hover:underline">
-              Home
-            </Link>
-            <span className="text-muted-foreground">›</span> Shopping Cart
-          </p>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Shopping Cart
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Review your selected medicines, check stock availability, and proceed to checkout.
-          </p>
-        </div>
-      </section>
+      <CartHeader />
 
       {/* Main Grid */}
       <section className="mx-auto grid max-w-[1600px] grid-cols-1 gap-7 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_380px] xl:px-10">
+        {actionError || loadError ? (
+          <div className="lg:col-span-2 flex items-start gap-2 rounded-2xl border border-destructive-border bg-destructive-soft p-4 text-sm font-medium text-destructive-soft-foreground" role="alert">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+            <div className="flex-1">
+              <p>{actionError ?? 'Your cart could not be refreshed. Showing the last saved cart.'}</p>
+              <div className="mt-2 flex flex-wrap gap-3 text-xs font-bold">
+                {loadError ? <button type="button" onClick={retryCart} className="cursor-pointer underline">Retry refresh</button> : null}
+                {actionError ? <button type="button" onClick={clearActionError} className="cursor-pointer underline">Dismiss</button> : null}
+              </div>
+            </div>
+          </div>
+        ) : null}
+        {isRefreshing ? <p className="lg:col-span-2 text-xs font-medium text-muted-foreground" role="status">Refreshing your cart...</p> : null}
         {items.length ? (
           <div className="space-y-4">
             {/* Prescription Banner if Rx items are present */}

@@ -6,6 +6,7 @@ import { Button } from '../../../components/ui/Button'
 import { Input } from '../../../components/ui/Input'
 import { ApiException } from '../../../types/api.ts'
 import { useCreateMedicationList } from '../hooks/useMedicationLists.ts'
+import { getMedicationQuantityError, isMedicationProductId } from '../schemas/medicationListSchema.ts'
 import type { CartItem } from '../../storefront/types/cart.ts'
 
 type SaveCartAsMedicationListDialogProps = {
@@ -32,6 +33,13 @@ export function SaveCartAsMedicationListDialog({
     setErrorMessage(null)
     if (!title.trim() || title.trim().length > 100) {
       setErrorMessage('Enter a list name between 1 and 100 characters.')
+      return
+    }
+    const invalidItem = items.find(
+      (item) => !isMedicationProductId(item.productId) || getMedicationQuantityError(item.quantity)
+    )
+    if (invalidItem) {
+      setErrorMessage('One or more cart medicines has an invalid quantity or identifier. Refresh your cart and try again.')
       return
     }
     try {
@@ -106,7 +114,7 @@ export function SaveCartAsMedicationListDialog({
               placeholder="e.g., Weekly essentials"
             />
             <p className="text-xs text-muted-foreground">
-              {items.length} {items.length === 1 ? 'medicine' : 'medicines'} will be saved with their current quantities.
+              {items.length} {items.length === 1 ? 'medicine will be saved with its current quantity.' : 'medicines will be saved with their current quantities.'}
             </p>
             {errorMessage ? (
               <p role="alert" className="rounded-xl border border-destructive-border bg-destructive-soft px-3.5 py-2.5 text-xs font-medium text-destructive-soft-foreground">

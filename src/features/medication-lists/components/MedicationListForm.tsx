@@ -3,7 +3,11 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Input } from '../../../components/ui/Input'
 import { formatEgp } from '../../../lib/formatters'
-import { isMedicationProductId } from '../schemas/medicationListSchema.ts'
+import {
+  getMedicationQuantityError,
+  isMedicationProductId,
+  MEDICATION_LIST_MAX_QUANTITY,
+} from '../schemas/medicationListSchema.ts'
 import {
   medicationListFormSchema,
   type MedicationListFormValues,
@@ -58,12 +62,16 @@ export function MedicationListForm({
 
   const addProduct = (product: Product) => {
     clearErrors('root')
+    const existing = selectedItems.find((item) => item.productId === product.productId)
+    if ((existing?.quantity ?? 0) >= MEDICATION_LIST_MAX_QUANTITY) {
+      setError('root', { type: 'manual', message: 'This medicine has reached the maximum quantity of 100.' })
+      return
+    }
     setSelectedItems((current) => {
-      const existing = current.find((item) => item.productId === product.productId)
       if (existing) {
         return current.map((item) =>
           item.productId === product.productId
-            ? { ...item, quantity: Math.min(100, item.quantity + 1) }
+            ? { ...item, quantity: item.quantity + 1 }
             : item
         )
       }
@@ -93,6 +101,14 @@ export function MedicationListForm({
       setError('root', {
         type: 'manual',
         message: 'Remove unavailable medicines before updating this list.',
+      })
+      return
+    }
+    const invalidQuantity = selectedItems.find((item) => getMedicationQuantityError(item.quantity))
+    if (invalidQuantity) {
+      setError('root', {
+        type: 'manual',
+        message: getMedicationQuantityError(invalidQuantity.quantity) ?? 'Enter valid medicine quantities.',
       })
       return
     }

@@ -146,18 +146,21 @@ Client validation mirrors the deployed contract:
 - Title is trimmed, required, and at most 100 characters.
 - A created list requires at least one item.
 - Product IDs must match the 24-character MongoDB ObjectId format.
-- Quantities are whole numbers from 1 through 100.
+- Quantities are whole numbers from 1 through 100. Quantity fields remain editable while typing, including temporarily empty values, and are validated before submission.
+- Adding a duplicate medicine merges quantities without truncation. If the combined quantity would exceed 100, the save is rejected with the remaining capacity and the existing list is left unchanged.
 - Shipping addresses are 5–300 characters.
 - Phone is optional, but when entered it is limited to 20 characters and checked as a phone format.
 - Prescription notes are limited to 1000 characters and required when list data indicates restricted products.
 
-The API remains authoritative for product existence, duplicate titles, current stock, category restrictions, and order validation. Existing `ApiException` conversion exposes 400, 401, 403, 404, 409, network, and server messages through the feature UI. Duplicate-title conflicts are not swallowed. Failed mutations do not automatically retry and do not discard unsaved editor form state.
+The API remains authoritative for product existence, duplicate titles, current stock, category restrictions, and order validation. Existing `ApiException` conversion exposes 400, 401, 403, 404, 409, network, and server messages through the feature UI. Duplicate-title conflicts are not swallowed. Failed mutations do not automatically retry and do not discard unsaved editor form state. Product-list and saved-list fetch failures show a retry action and are never treated as an empty list.
 
 Unavailable response items remain visible in detail/editor views and can be removed. A saved list is not a reservation.
 
 ## 8. Query caching and invalidation
 
-`queryKeys.medicationLists.all` is centralized in `src/lib/queryKeys.ts`. The list query only runs for the authenticated Customer role. Logout and unauthorized-session cleanup already clear the entire QueryClient, which removes private medication-list state.
+`queryKeys.medicationLists.all` is centralized in `src/lib/queryKeys.ts`. The list query only runs for the authenticated Customer role. Logout and unauthorized-session cleanup already clear the entire QueryClient, which removes private medication-list state. The reusable product-save dialog waits for the initial list request before choosing Existing List or New List, preserves manual choices during refetches, and requires a valid selection if a list disappears.
+
+The cart has its own customer-scoped query key. Its initial request displays a skeleton and a retry state rather than a false empty cart. Background refresh failures retain the last successful cart, while cart and medication-list data remain independent.
 
 Successful create, update, and delete mutations invalidate only the medication-list collection. Product and category create/update/stock/delete mutations and order mutations also invalidate medication lists because prices, availability, or prescription requirements may change. A direct medication-list order invalidates customer orders, Admin order/dashboard data, product data, cart data, and medication lists. Cart invalidation refetches the existing cart; it does not clear or replace it.
 
