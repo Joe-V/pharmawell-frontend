@@ -24,19 +24,7 @@ import { MedicineDetailsPage } from "../features/storefront/pages/MedicineDetail
 import { MedicinesCatalog } from "../features/storefront/pages/MedicinesCatalog.tsx";
 import { DASHBOARD_ROLES, UserRole } from "../features/auth/types/auth.ts";
 import { GuestRoute } from "./GuestRoute.tsx";
-import { ProtectedRoute } from "./ProtectedRoute.tsx";
 import { RoleRoute } from "./RoleRoute.tsx";
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <div className="flex min-h-[calc(100vh-65px)] items-center justify-center bg-background p-6 text-foreground">
-      <div className="rounded-xl border border-border bg-card px-6 py-4 text-center shadow-sm">
-        <h1 className="text-xl font-bold text-primary">{title}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Page coming soon</p>
-      </div>
-    </div>
-  );
-}
 
 export function AppRouter() {
   return (
@@ -48,8 +36,8 @@ export function AppRouter() {
         <Route path="products" element={<MedicinesCatalog />} />
         <Route path="products/:productId" element={<MedicineDetailsPage />} />
 
-        {/* Any Authenticated User (Profile) */}
-        <Route element={<ProtectedRoute />}>
+        {/* Customer-only profile */}
+        <Route element={<RoleRoute allowedRoles={[UserRole.Customer]} />}>
           <Route path="profile" element={<ProfilePage />} />{" "}
         </Route>
 
@@ -77,7 +65,7 @@ export function AppRouter() {
         element={<PasswordResetSuccessPage />}
       />
 
-      {/* Admin & Pharmacist Routes */}
+      {/* Admin Routes (Admin includes pharmacist responsibilities) */}
       <Route element={<RoleRoute allowedRoles={DASHBOARD_ROLES} />}>
         <Route element={<AdminLayout />}>
           <Route path="/admin" element={<AdminDashboardPage />} />
@@ -91,10 +79,6 @@ export function AppRouter() {
           <Route
             path="/admin/orders/:orderId"
             element={<AdminOrderDetailsPage />}
-          />
-          <Route
-            path="/admin/profile"
-            element={<PlaceholderPage title="Admin Profile" />}
           />
         </Route>
       </Route>

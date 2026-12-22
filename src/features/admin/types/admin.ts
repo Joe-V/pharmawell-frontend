@@ -11,6 +11,7 @@ export type AdminDashboardResponse = {
   totalOrders: number
   pendingApprovalOrders: number
   prescriptionOrders: number
+  revenue: number
   recentOrders: Order[]
   products: Product[]
 }

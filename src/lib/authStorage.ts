@@ -1,4 +1,4 @@
-import type { AuthResponse, AuthUser } from '../features/auth/types/auth.ts'
+import { UserRole, type AuthResponse, type AuthUser } from '../features/auth/types/auth.ts'
 
 const ACCESS_TOKEN_KEY = 'pharmawell_access_token'
 const REFRESH_TOKEN_KEY = 'pharmawell_refresh_token'
@@ -48,6 +48,10 @@ export const authStorage = {
 
     try {
       const user = JSON.parse(rawUser) as AuthUser
+      if (user.role !== UserRole.Customer && user.role !== UserRole.Admin) {
+        this.clear()
+        return null
+      }
       return { accessToken, refreshToken, expiresAt, user }
     } catch {
       this.clear()

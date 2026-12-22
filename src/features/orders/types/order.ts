@@ -28,6 +28,8 @@ export type Order = {
   requiresPrescription: boolean
   status: OrderStatus
   rejectionReason: string | null
+  subtotal?: number | null
+  deliveryFee?: number | null
   totalPrice: number
   items: OrderItem[]
   createdAt: string

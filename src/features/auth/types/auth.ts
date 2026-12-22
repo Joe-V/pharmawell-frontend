@@ -1,19 +1,16 @@
 export const UserRole = {
   Customer: 'Customer',
-  Pharmacist: 'Pharmacist',
   Admin: 'Admin',
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
-// Both Admin & Pharmacist share dashboard access right now
 export const DASHBOARD_ROLES: readonly UserRole[] = [
   UserRole.Admin,
-  UserRole.Pharmacist,
 ]
 
 export function hasDashboardAccess(role?: UserRole | string | null): boolean {
-  return role === UserRole.Admin || role === UserRole.Pharmacist
+  return role === UserRole.Admin
 }
 
 export function isCustomerRole(role?: UserRole | string | null): boolean {

@@ -24,8 +24,7 @@ import {
   type CheckoutFormValues,
 } from '../../../schemas/checkoutSchema'
 import { ApiException } from '../../../types/api'
-
-const DELIVERY_FEE = 25
+import { ESTIMATED_DELIVERY_FEE } from '../../../lib/commerce.ts'
 
 export function CheckoutPage() {
   const { user } = useAuth()
@@ -35,7 +34,7 @@ export function CheckoutPage() {
     subtotal,
     requiresPrescription,
     removeItem,
-    clearCart,
+    refreshCart,
     isPending: cartPending,
   } = useCart()
 
@@ -60,24 +59,22 @@ export function CheckoutPage() {
     },
   })
 
-  const deliveryAmount = items.length ? DELIVERY_FEE : 0
+  const deliveryAmount = items.length ? ESTIMATED_DELIVERY_FEE : 0
   const grandTotal = subtotal + deliveryAmount
 
   const handlePlaceOrder = async (values: CheckoutFormValues) => {
-    if (!items.length) return
+    if (!items.length || createOrderMutation.isPending) return
 
     try {
       const order = await createOrderMutation.mutateAsync({
         shippingAddress: values.shippingAddress.trim(),
         phoneNumber: values.phoneNumber.trim(),
         prescriptionNote: values.prescriptionNote?.trim() || undefined,
-        items: items.map((item) => ({
-          productId: item.productId,
-          quantity: item.quantity,
-        })),
       })
 
-      await clearCart()
+      // Omitting items asks the backend to place the saved cart and clear it atomically.
+      // Refresh separately so a refresh failure never turns a successful order into a failure.
+      void refreshCart().catch(() => undefined)
       navigate(`/my-orders/${order.orderId}`, {
         replace: true,
         state: { orderPlaced: true },

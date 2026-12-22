@@ -50,7 +50,7 @@ export function OrderItemsList({ items, totalPrice }: OrderItemsListProps) {
       </div>
 
       <div className="flex items-center justify-between border-t border-border bg-primary-soft/50 px-5 py-4">
-        <span className="text-sm font-bold text-foreground">Total Amount</span>
+        <span className="text-sm font-bold text-foreground">Final Total</span>
         <span className="text-lg font-extrabold text-primary tabular-nums">
           {formatEgp(totalPrice)}
         </span>

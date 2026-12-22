@@ -8,7 +8,6 @@ import {
   FileText,
   MapPin,
   Phone,
-  Printer,
   ShieldCheck,
   Truck,
   User,
@@ -17,12 +16,13 @@ import {
 } from 'lucide-react'
 import { ConfirmDialog } from '../../admin/components/ConfirmDialog.tsx'
 import { OrderItemsList } from '../components/OrderItemsList.tsx'
+import { OrderPricingSummary } from '../components/OrderPricingSummary.tsx'
+import { ReceiptActions } from '../components/ReceiptActions.tsx'
 import { OrderProgress } from '../components/OrderProgress.tsx'
 import { OrderStatusBadge } from '../components/OrderStatusBadge.tsx'
 import { PrescriptionBadge } from '../../../components/shared'
 import { Button } from '../../../components/ui/Button'
 import { useCancelOrder, useOrderDetail } from '../hooks/useOrders.ts'
-import { formatEgp } from '../../../lib/formatters'
 import { ApiException } from '../../../types/api'
 import { OrderStatus } from '../types/order.ts'
 
@@ -66,10 +66,6 @@ export function OrderDetailPage() {
     }
   }
 
-  const handlePrint = () => {
-    window.print()
-  }
-
   if (orderQuery.isLoading) {
     return (
       <main className="mx-auto max-w-350 px-5 py-12 sm:px-8 space-y-6">
@@ -100,15 +96,9 @@ export function OrderDetailPage() {
   }
 
   const isPending = order.status === OrderStatus.PendingApproval
-  const deliveryFee = 25
-  const subtotal = Math.max(0, order.totalPrice - deliveryFee)
-
   return (
     <>
-      {/* ============================================================ */}
-      {/* 1. SCREEN VIEW (Hidden completely when printing)             */}
-      {/* ============================================================ */}
-      <div className="pb-16 print:hidden">
+      <div className="pb-16">
         {/* Just Placed Success Banner */}
         {isJustPlaced && (
           <section className="border-b border-success-border bg-success-soft px-5 py-4 text-success-soft-foreground animate-dialog-in">
@@ -154,14 +144,7 @@ export function OrderDetailPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  leftIcon={<Printer className="h-4 w-4" />}
-                  onClick={handlePrint}
-                >
-                  Print Receipt
-                </Button>
+                <ReceiptActions order={order} />
 
                 {isPending && (
                   <Button
@@ -238,6 +221,9 @@ export function OrderDetailPage() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <OrderItemsList items={order.items} totalPrice={order.totalPrice} />
+              <div className="mt-5">
+                <OrderPricingSummary order={order} />
+              </div>
             </div>
 
             <aside className="space-y-5 lg:col-span-4">
@@ -327,135 +313,6 @@ export function OrderDetailPage() {
         />
       </div>
 
-      {/* ============================================================ */}
-      {/* 2. DEDICATED PRINT RECEIPT (Only visible when printing)      */}
-      {/* ============================================================ */}
-      <section className="hidden print:block p-8 bg-white text-foreground font-sans">
-        {/* Pharmacy Header & Order Metadata */}
-        <div className="flex items-start justify-between border-b-2 border-foreground pb-5">
-          <div className="flex items-center gap-3">
-            <img
-              src="/pharmawell-logo.png"
-              alt="PharmaWell Logo"
-              className="h-14 w-14 object-contain"
-            />
-            <div>
-              <h1 className="text-2xl font-black tracking-tight text-foreground">
-                PharmaWell
-              </h1>
-              <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
-                Online Pharmacy &amp; Healthcare Store
-              </p>
-              <p className="text-xs text-subtle-foreground">Official Pharmacy Receipt</p>
-            </div>
-          </div>
-
-          <div className="text-right">
-            <p className="text-xl font-bold text-foreground">Order #{order.orderId}</p>
-            <p className="text-xs text-muted-foreground">Date: {formatDateTime(order.createdAt)}</p>
-            <p className="text-xs font-semibold text-foreground uppercase mt-1">
-              Status: {order.status}
-            </p>
-          </div>
-        </div>
-
-        {/* Customer & Shipping Summary */}
-        <div className="mt-5 grid grid-cols-1 gap-6 border-b border-border pb-5 text-xs sm:grid-cols-2">
-          <div>
-            <h2 className="font-bold text-foreground uppercase tracking-wider text-[11px] mb-1">
-              Customer Information
-            </h2>
-            <p className="font-semibold text-foreground text-sm">{order.customerName}</p>
-            <p className="text-muted-foreground">Email: {order.customerEmail}</p>
-            <p className="text-muted-foreground">Phone: {order.phoneNumber}</p>
-          </div>
-
-          <div>
-            <h2 className="font-bold text-foreground uppercase tracking-wider text-[11px] mb-1">
-              Shipping &amp; Delivery
-            </h2>
-            <p className="font-semibold text-foreground">{order.shippingAddress}</p>
-            <p className="text-muted-foreground mt-0.5">Method: Standard Courier Delivery</p>
-            <p className="text-muted-foreground">Payment: Cash on Delivery</p>
-          </div>
-        </div>
-
-        {/* Prescription Reference Note (if present) */}
-        {(order.requiresPrescription || order.prescriptionNote) && (
-          <div className="mt-4 rounded border border-border bg-muted p-3 text-xs">
-            <p className="font-bold text-foreground">Prescription Verification Reference:</p>
-            <p className="mt-0.5 italic text-foreground">
-              {order.prescriptionNote || 'Standard Prescription on file.'}
-            </p>
-          </div>
-        )}
-
-        {/* Items Table */}
-        <div className="mt-6">
-          <table className="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr className="border-b-2 border-foreground bg-grid-header">
-                <th className="py-2 px-3 font-bold text-foreground">Item</th>
-                <th className="py-2 px-3 font-bold text-foreground">Type</th>
-                <th className="py-2 px-3 text-right font-bold text-foreground">Unit Price</th>
-                <th className="py-2 px-3 text-center font-bold text-foreground">Qty</th>
-                <th className="py-2 px-3 text-right font-bold text-foreground">Total</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-grid-divider">
-              {order.items.map((item) => (
-                <tr key={item.productId}>
-                  <td className="py-2 px-3 font-semibold text-foreground">{item.name}</td>
-                  <td className="py-2 px-3 text-muted-foreground">
-                    {item.requiresPrescription ? 'Rx Required' : 'OTC'}
-                  </td>
-                  <td className="py-2 px-3 text-right tabular-nums text-foreground">
-                    {formatEgp(item.unitPrice)}
-                  </td>
-                  <td className="py-2 px-3 text-center tabular-nums text-foreground">
-                    {item.quantity}
-                  </td>
-                  <td className="py-2 px-3 text-right font-bold tabular-nums text-foreground">
-                    {formatEgp(item.lineTotal)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Totals */}
-        <div className="mt-5 flex justify-end">
-          <div className="w-64 space-y-1.5 text-xs border-t border-border pt-3">
-            <div className="flex justify-between text-muted-foreground">
-              <span>Subtotal:</span>
-              <span className="font-semibold text-foreground tabular-nums">
-                {formatEgp(subtotal)}
-              </span>
-            </div>
-            <div className="flex justify-between text-muted-foreground">
-              <span>Delivery Fee:</span>
-              <span className="font-semibold text-foreground tabular-nums">
-                {formatEgp(deliveryFee)}
-              </span>
-            </div>
-            <div className="flex justify-between text-sm font-black text-foreground border-t-2 border-foreground pt-2">
-              <span>Grand Total:</span>
-              <span className="tabular-nums">{formatEgp(order.totalPrice)}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer Note */}
-        <div className="mt-12 border-t border-border pt-4 text-center text-[10px] text-subtle-foreground">
-          <p>
-            Thank you for shopping with <strong>PharmaWell Online Pharmacy</strong>.
-          </p>
-          <p className="mt-0.5">
-            For medical advice or prescription inquiries, contact your physician or our pharmacy support team.
-          </p>
-        </div>
-      </section>
     </>
   )
 }

@@ -5,6 +5,7 @@ import type {
   AdminDashboardResponse,
 } from '../types/admin.ts'
 import type { Order, OrdersListParams } from '../../orders/types/order.ts'
+import { normalizeOrder } from '../../orders/api/orderApi.ts'
 import type { Product, ProductsListParams } from '../../storefront/types/product.ts'
 
 export const adminApi = {
@@ -20,7 +21,12 @@ export const adminApi = {
         },
       }
     )
-    return unwrapApiData(data)
+    const dashboard = unwrapApiData(data)
+    return {
+      ...dashboard,
+      recentOrders: (dashboard.recentOrders ?? []).map(normalizeOrder),
+      products: dashboard.products ?? [],
+    }
   },
 
   async getDashboardOrders(
@@ -39,7 +45,8 @@ export const adminApi = {
       '/admin/dashboard/orders',
       { params: query }
     )
-    return unwrapApiData(data)
+    const page = unwrapApiData(data)
+    return { ...page, items: (page.items ?? []).map(normalizeOrder) }
   },
 
   async getDashboardProducts(

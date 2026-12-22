@@ -8,6 +8,14 @@ import type {
   UpdateOrderStatusRequest,
 } from '../types/order.ts'
 
+export function normalizeOrder(order: Order): Order {
+  return { ...order, items: order.items ?? [] }
+}
+
+function normalizePage(page: PaginatedData<Order>): PaginatedData<Order> {
+  return { ...page, items: (page.items ?? []).map(normalizeOrder) }
+}
+
 function buildOrderQuery(params: OrdersListParams = {}) {
   const query: Record<string, string | number | boolean> = {
     PageNumber: params.pageNumber ?? 1,
@@ -23,7 +31,7 @@ function buildOrderQuery(params: OrdersListParams = {}) {
 export const orderApi = {
   async create(payload: CreateOrderRequest): Promise<Order> {
     const { data } = await apiClient.post<ApiWrapper<Order>>('/orders', payload)
-    return unwrapApiData(data)
+    return normalizeOrder(unwrapApiData(data))
   },
 
   async getAdminOrders(params: OrdersListParams = {}): Promise<PaginatedData<Order>> {
@@ -31,7 +39,7 @@ export const orderApi = {
       '/orders',
       { params: buildOrderQuery(params) }
     )
-    return unwrapApiData(data)
+    return normalizePage(unwrapApiData(data))
   },
 
   async getMyOrders(params: OrdersListParams = {}): Promise<PaginatedData<Order>> {
@@ -39,19 +47,19 @@ export const orderApi = {
       '/orders/my-orders',
       { params: buildOrderQuery(params) }
     )
-    return unwrapApiData(data)
+    return normalizePage(unwrapApiData(data))
   },
 
   async getById(orderId: number | string): Promise<Order> {
     const { data } = await apiClient.get<ApiWrapper<Order>>(`/orders/${orderId}`)
-    return unwrapApiData(data)
+    return normalizeOrder(unwrapApiData(data))
   },
 
   async cancel(orderId: number | string): Promise<Order> {
     const { data } = await apiClient.patch<ApiWrapper<Order>>(
       `/orders/${orderId}/cancel`
     )
-    return unwrapApiData(data)
+    return normalizeOrder(unwrapApiData(data))
   },
 
   async review(
@@ -62,7 +70,7 @@ export const orderApi = {
       `/orders/${orderId}/review`,
       payload
     )
-    return unwrapApiData(data)
+    return normalizeOrder(unwrapApiData(data))
   },
 
   async updateStatus(
@@ -73,6 +81,6 @@ export const orderApi = {
       `/orders/${orderId}/status`,
       payload
     )
-    return unwrapApiData(data)
+    return normalizeOrder(unwrapApiData(data))
   },
 }

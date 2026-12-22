@@ -40,6 +40,7 @@ export function useCreateOrder() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.orders.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.admin.all })
+      queryClient.invalidateQueries({ queryKey: queryKeys.cart.all })
       queryClient.invalidateQueries({ queryKey: queryKeys.products.all })
     },
   })

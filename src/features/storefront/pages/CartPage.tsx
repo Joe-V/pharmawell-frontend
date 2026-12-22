@@ -14,8 +14,7 @@ import { Link } from 'react-router'
 import { PrescriptionBadge } from '../../../components/shared'
 import { useCart } from '../hooks/useCart.ts'
 import { formatEgp } from '../../../lib/formatters'
-
-const DELIVERY_FEE = 25
+import { ESTIMATED_DELIVERY_FEE } from '../../../lib/commerce.ts'
 
 export function CartPage() {
   const {
@@ -29,7 +28,7 @@ export function CartPage() {
     isPending,
   } = useCart()
 
-  const deliveryAmount = items.length ? DELIVERY_FEE : 0
+  const deliveryAmount = items.length ? ESTIMATED_DELIVERY_FEE : 0
   const grandTotal = subtotal + deliveryAmount
 
   return (
@@ -240,7 +239,7 @@ export function CartPage() {
               </div>
 
               <div className="flex justify-between text-muted-foreground">
-                <span>Standard Delivery</span>
+                <span>Estimated Delivery</span>
                 <strong className="text-foreground tabular-nums">
                   {formatEgp(deliveryAmount)}
                 </strong>

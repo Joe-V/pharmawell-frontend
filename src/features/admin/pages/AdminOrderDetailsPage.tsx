@@ -17,6 +17,8 @@ import {
 } from 'lucide-react'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { OrderItemsList } from '../../orders/components/OrderItemsList.tsx'
+import { OrderPricingSummary } from '../../orders/components/OrderPricingSummary.tsx'
+import { ReceiptActions } from '../../orders/components/ReceiptActions.tsx'
 import { OrderProgress } from '../../orders/components/OrderProgress.tsx'
 import { OrderReviewDialog } from '../../orders/components/OrderReviewDialog.tsx'
 import { OrderStatusBadge } from '../../orders/components/OrderStatusBadge.tsx'
@@ -168,6 +170,7 @@ export function AdminOrderDetailsPage() {
 
         {/* Contextual Pharmacist Actions */}
         <div className="flex flex-wrap items-center gap-2.5">
+          <ReceiptActions order={order} />
           {order.status === OrderStatus.PendingApproval ? (
             <>
               <Button
@@ -268,6 +271,9 @@ export function AdminOrderDetailsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <OrderItemsList items={order.items} totalPrice={order.totalPrice} />
+          <div className="mt-5">
+            <OrderPricingSummary order={order} />
+          </div>
         </div>
 
         <aside className="space-y-4 lg:col-span-4">

@@ -1,0 +1,1 @@
+export const ESTIMATED_DELIVERY_FEE = 25

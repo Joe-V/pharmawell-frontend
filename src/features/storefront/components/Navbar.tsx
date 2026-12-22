@@ -69,7 +69,7 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', handleShortcut)
   }, [])
 
-  const isAdminOrPharmacist = hasDashboardAccess(user?.role)
+  const isAdmin = hasDashboardAccess(user?.role)
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-navbar/90 backdrop-blur-md">
@@ -95,7 +95,7 @@ export function Navbar() {
             </NavLink>
           ))}
 
-          {isAuthenticated && !isAdminOrPharmacist && (
+          {isAuthenticated && !isAdmin && (
             <NavLink
               to="/my-orders"
               className={({ isActive }) =>
@@ -108,7 +108,7 @@ export function Navbar() {
             </NavLink>
           )}
 
-          {isAdminOrPharmacist && (
+          {isAdmin && (
             <Link
               to="/admin"
               className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-4 py-2 text-sm font-bold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground"
@@ -146,7 +146,7 @@ export function Navbar() {
             )}
           </button>
 
-          {!isAdminOrPharmacist && (
+          {!isAdmin && (
             <Link
               to="/cart"
               aria-label="Shopping cart"
@@ -235,7 +235,7 @@ export function Navbar() {
               </NavLink>
             ))}
 
-            {isAuthenticated && !isAdminOrPharmacist && (
+            {isAuthenticated && !isAdmin && (
               <NavLink
                 to="/my-orders"
                 onClick={() => setMenuOpen(false)}
@@ -250,7 +250,7 @@ export function Navbar() {
               </NavLink>
             )}
 
-            {isAdminOrPharmacist && (
+            {isAdmin && (
               <Link
                 to="/admin"
                 onClick={() => setMenuOpen(false)}

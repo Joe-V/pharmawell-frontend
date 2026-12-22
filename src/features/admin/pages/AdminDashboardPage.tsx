@@ -59,13 +59,6 @@ export function AdminDashboardPage() {
     }
   }, [data?.recentOrders])
 
-  const recentRevenue = useMemo(() => {
-    const orders = data?.recentOrders ?? []
-    return orders
-      .filter((o) => o.status !== OrderStatus.Cancelled)
-      .reduce((sum, o) => sum + o.totalPrice, 0)
-  }, [data?.recentOrders])
-
   const errorMessage =
     dashboardQuery.error instanceof ApiException
       ? dashboardQuery.error.message
@@ -113,7 +106,7 @@ export function AdminDashboardPage() {
       ) : null}
 
       {/* 4 Server KPI Cards */}
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <Link
           to="/admin/products"
           className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
@@ -193,6 +186,26 @@ export function AdminDashboardPage() {
             Orders with Rx items
           </p>
         </Link>
+
+        <Link
+          to="/admin/orders"
+          className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              Recent Delivered Revenue
+            </span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-success-soft text-success">
+              <ShoppingBag className="h-4 w-4" />
+            </span>
+          </div>
+          <p className="mt-3 text-2xl font-extrabold text-foreground tabular-nums">
+            {dashboardQuery.isLoading ? '—' : data ? formatEgp(data.revenue) : '—'}
+          </p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Up to 10 delivered orders by creation date
+          </p>
+        </Link>
       </section>
 
       {/* Main Content Split */}
@@ -203,8 +216,7 @@ export function AdminDashboardPage() {
             <div>
               <h2 className="text-base font-bold text-foreground">Recent Orders</h2>
               <p className="text-xs text-muted-foreground">
-                Latest {data?.recentOrders.length ?? 0} orders · Non-cancelled value:{' '}
-                <strong className="text-foreground">{formatEgp(recentRevenue)}</strong>
+                Latest {data?.recentOrders.length ?? 0} orders · recent-order status statistics
               </p>
             </div>
             <Link to="/admin/orders">
