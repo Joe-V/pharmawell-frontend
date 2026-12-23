@@ -97,7 +97,7 @@ export function GoogleSignInButton() {
 
       <div
         ref={containerRef}
-        className="flex min-h-11 w-full items-center justify-center"
+        className="flex h-11 min-h-11 w-full items-center justify-center overflow-hidden rounded-xl"
       >
         {googleMutation.isPending ? (
           <div
@@ -109,6 +109,7 @@ export function GoogleSignInButton() {
           </div>
         ) : (
           <GoogleLogin
+            key={theme}
             type="standard"
             theme={theme === 'dark' ? 'filled_black' : 'outline'}
             size="large"
