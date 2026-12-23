@@ -34,15 +34,15 @@ export function Pagination({
   const pages = totalPages > 0 ? getPageTokens(currentPage, totalPages) : []
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-muted-foreground">
         Showing {rangeStart.toLocaleString('en-US')}–{rangeEnd.toLocaleString('en-US')} of{' '}
         {totalCount.toLocaleString('en-US')}
         {itemLabel ? ` ${itemLabel}` : ''}
       </p>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <nav aria-label="Pagination" className="flex items-center gap-1">
+      <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-3">
+        <nav aria-label="Pagination" className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1">
           <Button
             variant="secondary"
             size="sm"

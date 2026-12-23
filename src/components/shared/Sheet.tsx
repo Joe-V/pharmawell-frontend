@@ -31,6 +31,11 @@ export function Sheet({
   const subtitleId = useId()
   const panelRef = useRef<HTMLDivElement>(null)
   const previouslyFocused = useRef<HTMLElement | null>(null)
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!open) return
@@ -41,7 +46,7 @@ export function Sheet({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
-        onClose()
+        onCloseRef.current()
         return
       }
 
@@ -82,7 +87,7 @@ export function Sheet({
       document.removeEventListener('keydown', onKeyDown)
       previouslyFocused.current?.focus()
     }
-  }, [open, onClose])
+  }, [open])
 
   if (!open) return null
 
@@ -101,7 +106,7 @@ export function Sheet({
         aria-describedby={subtitle ? subtitleId : undefined}
         tabIndex={-1}
         className={cx(
-          'relative flex h-full w-full max-w-[92vw] flex-col bg-card shadow-xl outline-none sm:max-w-md',
+          'relative flex h-full w-full min-w-0 max-w-[92vw] flex-col bg-card shadow-xl outline-none sm:max-w-md',
           'motion-safe:transition-transform motion-safe:duration-200 motion-safe:starting:translate-x-full animate-sheet-in',
           className,
         )}
@@ -135,7 +140,7 @@ export function Sheet({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-5">{children}</div>
 
         {footer ? (
           <div className="sticky bottom-0 flex items-center justify-end gap-3 border-t border-border bg-card px-6 py-4">

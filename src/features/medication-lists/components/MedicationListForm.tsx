@@ -122,7 +122,7 @@ export function MedicationListForm({
   }
 
   return (
-    <form id={formId} onSubmit={handleSubmit(submit)} noValidate className="space-y-5">
+    <form id={formId} onSubmit={handleSubmit(submit)} noValidate className="min-w-0 space-y-5">
       <Input
         label="List name"
         required

@@ -42,7 +42,7 @@ export function MedicationProductPicker({
   const totalCount = productsQuery.data?.totalCount ?? 0
 
   return (
-    <section className="space-y-3 rounded-2xl border border-border bg-muted/20 p-4">
+    <section className="min-w-0 space-y-3 rounded-2xl border border-border bg-muted/20 p-4">
       <div>
         <h3 className="text-sm font-bold text-foreground">Add medicines</h3>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -96,7 +96,7 @@ export function MedicationProductPicker({
             return (
               <div
                 key={product.productId}
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5"
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-2.5"
               >
                 <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-lg bg-muted/40 p-1">
                   {product.imageUrl ? (
